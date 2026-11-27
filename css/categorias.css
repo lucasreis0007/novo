@@ -15,7 +15,7 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -79,7 +79,7 @@ body{
 }
 
 .aba.ativa{
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
 }
 
@@ -130,14 +130,14 @@ input{
 select:focus,
 input:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .btnSalvar{
     height:54px;
     border:none;
     border-radius:16px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:16px;
     font-weight:bold;
@@ -199,7 +199,7 @@ input:focus{
 }
 
 .opcao-icone.selecionado{
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
     background:#EEF2FF;
 }
 
@@ -241,11 +241,11 @@ input:focus{
 }
 
 .tag-despesa{ background:#EF4444; }
-.tag-reserva{ background:#4F46E5; }
+.tag-reserva{ background:var(--brand-strong); }
 .tag-investimento{ background:#16A34A; }
 .tag-resgate{ background:#D97706; }
 .tag-meta{ background:#0D9488; }
-.tag-emprestimo{ background:#7C3AED; }
+.tag-emprestimo{ background:var(--brand-strong); }
 
 .meta-vinculada{
     margin-left:6px;
@@ -318,14 +318,14 @@ input:focus{
 }
 
 .bottom-nav a.active{
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .botao-centro{
     width:65px;
     height:65px;
     border-radius:50%;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white !important;
     display:flex;
     justify-content:center;

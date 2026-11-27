@@ -15,7 +15,7 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -77,8 +77,8 @@ body{
     height:40px;
     border:none;
     border-radius:12px;
-    background:#EEF0FD;
-    color:#4F46E5;
+    background:var(--brand-soft);
+    color:var(--brand-strong);
     font-size:22px;
     line-height:1;
     cursor:pointer;
@@ -197,12 +197,12 @@ body{
 }
 
 .dia-cel.dia-hoje .numero-dia{
-    color:#4F46E5;
+    color:var(--brand-strong);
     font-weight:bold;
 }
 
 .dia-cel.dia-selecionado{
-    background:#4F46E5;
+    background:var(--brand-strong);
 }
 
 .dia-cel.dia-selecionado .numero-dia{
@@ -258,7 +258,7 @@ body{
 }
 
 .btnAdicionarDia{
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     border:none;
     padding:10px 16px;
@@ -467,7 +467,7 @@ body{
 }
 
 .btnPagarLembrete{
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     border:none;
     padding:8px 12px;
@@ -582,11 +582,11 @@ body{
 }
 
 .movimentacaoDia .valor.emprestimo{
-    color:#7c3aed;
+    color:var(--brand-strong);
 }
 
 .movimentacaoDia .valor.investimento{
-    color:#6d28d9;
+    color:var(--brand-strong);
 }
 
 .acoesMovDia{
@@ -711,7 +711,7 @@ body{
 
 .btnPularMes{
     background:#EEF2FF;
-    color:#4F46E5;
+    color:var(--brand-strong);
     border:none;
     padding:8px 12px;
     border-radius:10px;

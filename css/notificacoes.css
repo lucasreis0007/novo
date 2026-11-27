@@ -5,9 +5,9 @@
 }
 
 .aviso-info{
-    background:#EEF0FB;
-    border:1px solid #d9dcf5;
-    color:#3730A3;
+    background:var(--brand-soft);
+    border:1px solid var(--border);
+    color:var(--brand-strong);
     padding:12px 14px;
     border-radius:12px;
     font-size:14px;
@@ -26,7 +26,7 @@
 .linha-opcao input{
     width:18px;
     height:18px;
-    accent-color:#4F46E5;
+    accent-color:var(--brand-strong);
 }
 
 .lista-avisos{
@@ -63,7 +63,7 @@
 
 .linha-aviso input:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .linha-aviso .rotulo-dias{
@@ -110,7 +110,7 @@
 }
 
 .chave input:checked + span{
-    background:#4F46E5;
+    background:var(--brand-strong);
 }
 
 .chave input:checked + span::after{
@@ -118,7 +118,7 @@
 }
 
 .chave input:focus-visible + span{
-    outline:2px solid #4F46E5;
+    outline:2px solid var(--brand-strong);
     outline-offset:2px;
 }
 
@@ -148,7 +148,7 @@
 }
 
 .cartao-lembrete.pagar{
-    border-left:4px solid #4F46E5;
+    border-left:4px solid var(--brand-strong);
 }
 
 .cartao-topo{
@@ -214,14 +214,14 @@
 }
 
 .btn-pequeno:hover{
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
     background:#eef0fb;
 }
 
 .editor-lembrete{
     margin-top:12px;
     padding-top:12px;
-    border-top:1px dashed #d9dcf5;
+    border-top:1px dashed var(--border);
 }
 
 .editor-lembrete .linha-opcao{

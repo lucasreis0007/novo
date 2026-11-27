@@ -15,7 +15,7 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -99,8 +99,8 @@ body{
 }
 
 .filtro-gasto-chip.ativo{
-    background:#4F46E5;
-    border-color:#4F46E5;
+    background:var(--brand-strong);
+    border-color:var(--brand-strong);
     color:white;
 }
 
@@ -143,7 +143,7 @@ body{
 .btn-limpar-categorias{
     border:none;
     background:none;
-    color:#4F46E5;
+    color:var(--brand-strong);
     font-size:13px;
     cursor:pointer;
     padding:4px 0;
@@ -185,12 +185,12 @@ body{
 
 .gasto-fixo strong{
     font-size:14px;
-    color:#4F46E5;
+    color:var(--brand-strong);
     word-break:break-word;
 }
 
 .gasto-total-card{
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     border-radius:16px;
     padding:18px;
@@ -268,7 +268,7 @@ body{
 }
 
 .progresso{
-    background:#4F46E5;
+    background:var(--brand-strong);
     height:100%;
     border-radius:50px;
 }
@@ -319,7 +319,7 @@ body{
 .btn-meta-gasto{
     border:none;
     background:white;
-    color:#4F46E5;
+    color:var(--brand-strong);
     font-size:12px;
     font-weight:bold;
     padding:6px 12px;
@@ -391,7 +391,7 @@ body{
     cursor:pointer;
 }
 
-.btn-meta-salvar{ background:#4F46E5; color:white; }
+.btn-meta-salvar{ background:var(--brand-strong); color:white; }
 .btn-meta-remover{ background:#fee2e2; color:#dc2626; }
 .btn-meta-cancelar{ background:#e5e7eb; color:#555; }
 

@@ -12,7 +12,7 @@ body{
 }
 
 .header{
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -195,19 +195,19 @@ body{
 .carousel-dica{margin-top:15px;font-size:12px;opacity:.78;}
 .financeiro-carousel-controles{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 0 2px;}
 .financeiro-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#cbd5e1;cursor:pointer;transition:width .2s,background .2s;}
-.financeiro-dot.ativo{width:22px;border-radius:8px;background:#4f46e5;}
-.financeiro-slide-bancos .bancos-slide-card{padding:18px;background:linear-gradient(135deg,#4f46e5,#6d28d9);color:#fff;}
+.financeiro-dot.ativo{width:22px;border-radius:8px;background:var(--brand-strong);}
+.financeiro-slide-bancos .bancos-slide-card{padding:18px;background:linear-gradient(135deg,var(--brand-strong),var(--brand-strong));color:#fff;}
 .bancos-slide-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-weight:700;}
 .bancos-slide-topo a{color:white;font-size:12px;text-decoration:underline;white-space:nowrap;}
 .bancos-slide-card .contas{margin:0;padding-bottom:4px;}
-.bancos-slide-card .conta{min-width:190px;box-shadow:0 5px 14px rgba(0,0,0,.22);color:#fff;opacity:1;background-color:#4f46e5;}
+.bancos-slide-card .conta{min-width:190px;box-shadow:0 5px 14px rgba(0,0,0,.22);color:#fff;opacity:1;background-color:var(--brand-strong);}
 .bancos-slide-card .conta h3,.bancos-slide-card .conta p,.bancos-slide-card .conta strong{color:#fff!important;}
-.bancos-slide-card .conta.cor-0{background:linear-gradient(135deg,#7B1FA2,#9C27B0)!important;}
+.bancos-slide-card .conta.cor-0{background:linear-gradient(135deg,#176b43,#20b86d)!important;}
 .bancos-slide-card .conta.cor-1{background:linear-gradient(135deg,#F97316,#FB923C)!important;}
 .bancos-slide-card .conta.cor-2{background:linear-gradient(135deg,#222,#444)!important;}
 .bancos-slide-card .conta.cor-3{background:linear-gradient(135deg,#16A34A,#22C55E)!important;}
 .bancos-slide-card .conta.cor-4{background:linear-gradient(135deg,#2563EB,#3B82F6)!important;}
-.bancos-slide-card .conta.cor-5{background:linear-gradient(135deg,#DB2777,#EC4899)!important;}
+.bancos-slide-card .conta.cor-5{background:linear-gradient(135deg,#159957,#42d98a)!important;}
 .bancos-slide-card .conta.cor-6{background:linear-gradient(135deg,#DC2626,#EF4444)!important;}
 .bancos-slide-card .conta.cor-7{background:linear-gradient(135deg,#CA8A04,#EAB308)!important;}
 .bancos-slide-card .vazio{background:rgba(255,255,255,.14);color:white;box-shadow:none;padding:18px;}
@@ -280,19 +280,19 @@ body{
 }
 
 .card.emprestimo-card{
-    border-left:6px solid #7c3aed;
+    border-left:6px solid var(--brand-strong);
 }
 
 .card.emprestimo-card.divida{
-    border-left-color:#db2777;
+    border-left-color:#159957;
 }
 
 .movimentacao .emprestimo-cor{
-    color:#7c3aed;
+    color:var(--brand-strong);
 }
 
 .card.investimento{
-    border-left:6px solid #6d28d9;
+    border-left:6px solid var(--brand-strong);
 }
 
 .titulo{
@@ -365,7 +365,7 @@ body{
 }
 
 .nubank{
-    background:linear-gradient(135deg,#7B1FA2,#9C27B0);
+    background:linear-gradient(135deg,#176b43,#20b86d);
 }
 
 .inter{
@@ -380,12 +380,12 @@ body{
     background:linear-gradient(135deg,#16A34A,#22C55E);
 }
 
-.cor-0{ background:linear-gradient(135deg,#7B1FA2,#9C27B0); }
+.cor-0{ background:linear-gradient(135deg,#176b43,#20b86d); }
 .cor-1{ background:linear-gradient(135deg,#F97316,#FB923C); }
 .cor-2{ background:linear-gradient(135deg,#222,#444); }
 .cor-3{ background:linear-gradient(135deg,#16A34A,#22C55E); }
 .cor-4{ background:linear-gradient(135deg,#2563EB,#3B82F6); }
-.cor-5{ background:linear-gradient(135deg,#DB2777,#EC4899); }
+.cor-5{ background:linear-gradient(135deg,#159957,#42d98a); }
 .cor-6{ background:linear-gradient(135deg,#DC2626,#EF4444); }
 .cor-7{ background:linear-gradient(135deg,#CA8A04,#EAB308); }
 
@@ -418,7 +418,7 @@ body{
 .progresso{
     height:100%;
     width:0%;
-    background:#4F46E5;
+    background:var(--brand-strong);
 }
 
 .ultimas{
@@ -485,7 +485,7 @@ body{
 }
 
 .movimentacao .investimento{
-    color:#6d28d9;
+    color:var(--brand-strong);
 }
 
 .acoesMov{
@@ -547,7 +547,7 @@ body{
     padding:16px;
     border:none;
     border-radius:14px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:16px;
     cursor:pointer;
@@ -581,14 +581,14 @@ body{
 }
 
 .bottom-nav a.active{
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .botao-centro{
     width:65px;
     height:65px;
     border-radius:50%;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white !important;
     display:flex;
     justify-content:center;
@@ -666,7 +666,7 @@ body{
 /* ---------------- CONTROLES (resumo — controle completo em controles.html/controles.css) ---------------- */
 
 .gasto-resumo-card{
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     border-radius:18px;
     padding:20px;
@@ -717,7 +717,7 @@ body{
     border:none;
     border-radius:12px;
     background:#eef2ff;
-    color:#4F46E5;
+    color:var(--brand-strong);
     font-size:13px;
     font-weight:600;
     cursor:pointer;
@@ -756,7 +756,7 @@ body{
     background:#f4f6fb;
     border-radius:14px;
     padding:12px 14px;
-    border-left:5px solid #4F46E5;
+    border-left:5px solid var(--brand-strong);
 }
 
 .lembrete-dash h3{
@@ -791,7 +791,7 @@ body{
     padding:12px;
     border:none;
     border-radius:12px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:14px;
     cursor:pointer;
@@ -825,7 +825,7 @@ body{
     height:58px;
     border:none;
     border-radius:50%;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:34px;
     line-height:1;
@@ -886,7 +886,7 @@ body{
 .rapido-fechar{
     border:none;
     background:#EEF2FF;
-    color:#4F46E5;
+    color:var(--brand-strong);
     width:36px;
     height:36px;
     border-radius:50%;
@@ -928,7 +928,7 @@ body{
     padding:14px;
     border:none;
     border-radius:14px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:16px;
     font-weight:bold;
@@ -940,13 +940,13 @@ body{
     margin-top:14px;
     text-align:center;
     font-size:13px;
-    color:#4F46E5;
+    color:var(--brand-strong);
     text-decoration:none;
 }
 
 /* ---------------- PREVISÃO FINANCEIRA ---------------- */
 .previsao-card{
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:#fff;
     border-radius:20px;
     padding:20px;

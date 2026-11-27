@@ -15,7 +15,7 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -101,14 +101,14 @@ input{
 select:focus,
 input:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .btnSalvar{
     height:54px;
     border:none;
     border-radius:16px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:16px;
     font-weight:bold;
@@ -199,7 +199,7 @@ input:focus{
 }
 
 .meta-valores strong{
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .barra{
@@ -214,7 +214,7 @@ input:focus{
 .progresso{
     height:100%;
     width:0%;
-    background:linear-gradient(90deg,#4F46E5,#6366F1);
+    background:linear-gradient(90deg,var(--brand-strong),var(--brand));
     transition:width .3s;
 }
 
@@ -313,14 +313,14 @@ input:focus{
 }
 
 .bottom-nav a.active{
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .botao-centro{
     width:65px;
     height:65px;
     border-radius:50%;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white !important;
     display:flex;
     justify-content:center;
@@ -373,7 +373,7 @@ input:focus{
 }
 
 .opcao-icone.selecionado{
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
     background:#EEF2FF;
 }
 

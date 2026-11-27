@@ -13,7 +13,7 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -70,7 +70,7 @@ body{
 
 .filtros select:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .exportar-pdf h2{
@@ -109,7 +109,7 @@ body{
 .exportar-pdf input:focus,
 .exportar-pdf select:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .btn-exportar{
@@ -117,7 +117,7 @@ body{
     padding:14px;
     border:none;
     border-radius:12px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:15px;
     font-weight:bold;
@@ -171,7 +171,7 @@ body{
 
 .resumo-card.entrada h3{ color:#16a34a; }
 .resumo-card.despesa h3{ color:#dc2626; }
-.resumo-card.saldo h3{ color:#4F46E5; }
+.resumo-card.saldo h3{ color:var(--brand-strong); }
 .resumo-card.guardado h3{ color:#D97706; }
 .resumo-card.guardado{ grid-column:1 / -1; }
 
@@ -249,7 +249,7 @@ body{
 .btn-limpar-categorias{
     border:none;
     background:none;
-    color:#4F46E5;
+    color:var(--brand-strong);
     font-size:13px;
     cursor:pointer;
     padding:4px 0;
@@ -280,8 +280,8 @@ body{
 }
 
 .filtro-gasto-chip.ativo{
-    background:#4F46E5;
-    border-color:#4F46E5;
+    background:var(--brand-strong);
+    border-color:var(--brand-strong);
     color:white;
 }
 

@@ -10,7 +10,7 @@
     border:none;
     border-radius:12px;
     background:white;
-    color:#4F46E5;
+    color:var(--brand-strong);
     cursor:pointer;
     display:flex;
     align-items:center;
@@ -20,7 +20,7 @@
 }
 
 .botao-menu:hover{
-    background:#EEF0FD;
+    background:var(--brand-soft);
 }
 
 .overlay-menu{
@@ -64,7 +64,7 @@
     align-items:center;
     justify-content:space-between;
     padding:24px 20px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     flex-shrink:0;
 }
@@ -146,8 +146,8 @@
 }
 
 .item-drawer.ativo{
-    background:#EEF0FD;
-    color:#4F46E5;
+    background:var(--brand-soft);
+    color:var(--brand-strong);
 }
 
 .item-sair{

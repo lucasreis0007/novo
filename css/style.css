@@ -39,7 +39,7 @@ h1{
 
     margin-bottom:20px;
 
-    color:#4F46E5;
+    color:var(--brand-strong);
 
 }
 
@@ -89,7 +89,7 @@ button{
 
     border-radius:10px;
 
-    background:#4F46E5;
+    background:var(--brand-strong);
 
     color:white;
 
@@ -120,7 +120,7 @@ button:hover{
 
 .tela input:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .tela .erro{
@@ -158,7 +158,7 @@ button:hover{
 
 .toggle-senha:hover{
     background:transparent;
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .toggle-senha svg{
@@ -194,7 +194,7 @@ button:hover{
     display:block;
     margin-top:18px;
     font-size:13px;
-    color:#4F46E5;
+    color:var(--brand-strong);
     text-decoration:none;
 }
 

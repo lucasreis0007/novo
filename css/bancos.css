@@ -15,7 +15,7 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -101,14 +101,14 @@ input{
 select:focus,
 input:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .btnSalvar{
     height:54px;
     border:none;
     border-radius:16px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:16px;
     font-weight:bold;
@@ -185,12 +185,12 @@ input:focus{
     background:rgba(255,255,255,.35);
 }
 
-.cor-0{ background:linear-gradient(135deg,#7B1FA2,#9C27B0); }
+.cor-0{ background:linear-gradient(135deg,#176b43,#20b86d); }
 .cor-1{ background:linear-gradient(135deg,#F97316,#FB923C); }
 .cor-2{ background:linear-gradient(135deg,#222,#444); }
 .cor-3{ background:linear-gradient(135deg,#16A34A,#22C55E); }
 .cor-4{ background:linear-gradient(135deg,#2563EB,#3B82F6); }
-.cor-5{ background:linear-gradient(135deg,#DB2777,#EC4899); }
+.cor-5{ background:linear-gradient(135deg,#159957,#42d98a); }
 .cor-6{ background:linear-gradient(135deg,#DC2626,#EF4444); }
 .cor-7{ background:linear-gradient(135deg,#CA8A04,#EAB308); }
 
@@ -229,14 +229,14 @@ input:focus{
 }
 
 .bottom-nav a.active{
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .botao-centro{
     width:65px;
     height:65px;
     border-radius:50%;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white !important;
     display:flex;
     justify-content:center;

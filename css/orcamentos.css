@@ -15,7 +15,7 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    background:linear-gradient(135deg,var(--brand-strong),var(--brand));
     color:white;
     padding:25px;
     border-radius:0 0 25px 25px;
@@ -101,14 +101,14 @@ input{
 select:focus,
 input:focus{
     outline:none;
-    border-color:#4F46E5;
+    border-color:var(--brand-strong);
 }
 
 .btnSalvar{
     height:54px;
     border:none;
     border-radius:16px;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white;
     font-size:16px;
     font-weight:bold;
@@ -199,7 +199,7 @@ input:focus{
     display:inline-block;
     font-size:11.5px;
     font-weight:600;
-    color:#4F46E5;
+    color:var(--brand-strong);
     background:#EEF2FF;
     padding:3px 10px;
     border-radius:50px;
@@ -240,7 +240,7 @@ input:focus{
 }
 
 .orcamento-valores strong{
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .barra{
@@ -307,14 +307,14 @@ input:focus{
 }
 
 .bottom-nav a.active{
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .botao-centro{
     width:65px;
     height:65px;
     border-radius:50%;
-    background:#4F46E5;
+    background:var(--brand-strong);
     color:white !important;
     display:flex;
     justify-content:center;
@@ -369,8 +369,8 @@ input:focus{
 }
 
 .limite-chip.ativo{
-    background:#4F46E5;
-    border-color:#4F46E5;
+    background:var(--brand-strong);
+    border-color:var(--brand-strong);
     color:white;
 }
 
@@ -445,7 +445,7 @@ input:focus{
 
 .limite-valor{
     font-size:18px;
-    color:#4F46E5;
+    color:var(--brand-strong);
 }
 
 .limite-valor.zerado{
@@ -484,7 +484,7 @@ input:focus{
 .btn-dias{
     border:none;
     background:#EEF2FF;
-    color:#4F46E5;
+    color:var(--brand-strong);
     padding:8px 14px;
     border-radius:999px;
     font-size:13px;
@@ -525,8 +525,8 @@ input:focus{
 }
 
 .dia-celula.marcado{
-    background:#4F46E5;
-    border-color:#4F46E5;
+    background:var(--brand-strong);
+    border-color:var(--brand-strong);
     color:white;
     font-weight:bold;
 }
