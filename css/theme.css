@@ -214,3 +214,254 @@ body .conta.cor-5{background:linear-gradient(135deg,#159957,#42d98a)!important;c
 body .conta.cor-6{background:linear-gradient(135deg,#DC2626,#EF4444)!important;color:#fff!important}
 body .conta.cor-7{background:linear-gradient(135deg,#CA8A04,#EAB308)!important;color:#fff!important}
 body .conta.cor-1 *,body .conta.cor-2 *,body .conta.cor-3 *,body .conta.cor-4 *,body .conta.cor-5 *,body .conta.cor-6 *,body .conta.cor-7 *{color:#fff!important}
+
+
+/* ==========================================================
+   CONTRASTE GLOBAL — ajuste visual, sem alterar comportamento
+   Cards verdes nos dois temas; textos sempre legíveis.
+   ========================================================== */
+html[data-theme="dark"]{
+  --card-green-start:#103a26;
+  --card-green-end:#1b6943;
+  --card-green-border:#286b49;
+  --card-text:#ffffff;
+  --card-muted:#d0ddd5;
+}
+html[data-theme="light"]{
+  /* Verde mais claro que o tema escuro, mas ainda escuro o bastante
+     para manter contraste legível com texto branco. */
+  --card-green-start:#20784b;
+  --card-green-end:#258451;
+  --card-green-border:#3a9664;
+  --card-text:#ffffff;
+  --card-muted:#f0fff6;
+}
+
+/* Superfícies que eram brancas em algumas telas tornam-se verdes.
+   Não inclui elementos de navegação nem os cartões bancários .conta. */
+body .card-form,
+body .card,
+body .card-principal,
+body .bloco,
+body .painel,
+body .secao,
+body .resumo-card,
+body .lista-card,
+body .cartao,
+body .meta-card,
+body .transacao-card,
+body .banco-card,
+body .form-card,
+body .filtro-periodo,
+body .filtro-campos,
+body .previsao-card,
+body .gasto-resumo-card,
+body .resumo-item,
+body .item-transacao,
+body .cardLembrete,
+body .movimentacao,
+body .movimentacaoDia,
+body .lembrete-dash,
+body .contas-pagar-card,
+body .emprestimo,
+body .categoria,
+body .orcamento,
+body .compra,
+body .meta,
+body .seletor-mes,
+body .calendario,
+body .painelLembrete,
+body .modalPagamento,
+body .bloco-grafico,
+body .filtros,
+body .filtro-gasto-chip,
+body .bloco-gastos,
+body .limite-chip,
+body .dia-celula,
+body .cartao-lembrete,
+body .tipo,
+body .vazio,
+body .ultimas,
+body .acesso,
+body .alerta,
+body .rapido-sheet,
+body .dash-resumo-completo,
+body .cards-resumo,
+body [class*="-card"]:not(.conta):not(.cartao-banco),
+body [class*="_card"]:not(.conta):not(.cartao-banco){
+  background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
+  background-color:var(--card-green-start)!important;
+  color:var(--card-text)!important;
+  border-color:var(--card-green-border)!important;
+}
+
+/* Texto dos cards: branco para informação principal e cinza muito claro
+   para descrições, sem usar tons apagados. */
+body .card-form,
+body .card,
+body .card-principal,
+body .bloco,
+body .painel,
+body .secao,
+body .resumo-card,
+body .lista-card,
+body .cartao,
+body .meta-card,
+body .transacao-card,
+body .banco-card,
+body .form-card,
+body .filtro-periodo,
+body .filtro-campos,
+body .previsao-card,
+body .gasto-resumo-card,
+body .resumo-item,
+body .item-transacao,
+body .cardLembrete,
+body .movimentacao,
+body .movimentacaoDia,
+body .lembrete-dash,
+body .contas-pagar-card,
+body .emprestimo,
+body .categoria,
+body .orcamento,
+body .compra,
+body .meta,
+body .seletor-mes,
+body .calendario,
+body .painelLembrete,
+body .modalPagamento,
+body .bloco-grafico,
+body .filtros,
+body .filtro-gasto-chip,
+body .bloco-gastos,
+body .limite-chip,
+body .dia-celula,
+body .cartao-lembrete,
+body .tipo,
+body .vazio,
+body .ultimas,
+body .acesso,
+body .alerta,
+body .rapido-sheet,
+body .dash-resumo-completo,
+body .cards-resumo,
+body [class*="-card"]:not(.conta):not(.cartao-banco),
+body [class*="_card"]:not(.conta):not(.cartao-banco){
+  color:var(--card-text)!important;
+}
+body .card-form p,body .card-form small,body .card-form label,
+body .card p,body .card small,body .card label,
+body .card-principal p,body .card-principal small,
+body .bloco p,body .bloco small,body .painel p,body .painel small,
+body .resumo-card p,body .resumo-card small,
+body .meta-card p,body .meta-card small,
+body .previsao-card p,body .previsao-card small,
+body .gasto-resumo-card small,body .lembrete-dash small,
+body .cardLembrete small,body .cartao-lembrete small,
+body [class*="-card"] p,body [class*="-card"] small,
+body [class*="_card"] p,body [class*="_card"] small{
+  color:var(--card-muted)!important;
+}
+
+/* Campos continuam com fundo próprio e texto de alto contraste. */
+body input,body select,body textarea,
+body .card input,body .card select,body .card textarea,
+body .card-form input,body .card-form select,body .card-form textarea,
+body .modal input,body .modal select,body .modal textarea{
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+body input::placeholder,body textarea::placeholder{
+  color:var(--muted)!important;opacity:1!important;
+}
+
+/* Não apagar cores semânticas de erro, sucesso ou avisos. */
+body .erro,body .texto-erro,body .botao-perigo,body .btn-perigo{color:var(--danger)!important}
+body .sucesso,body .texto-sucesso{color:var(--brand-strong)!important}
+
+/* Preservar o roxo do Nubank e as cores próprias dos bancos. */
+body .conta.cor-0,body .conta.nubank,body .nubank{
+  background:linear-gradient(135deg,#4b167d 0%,#820ad1 55%,#a855f7 100%)!important;
+  color:#fff!important;border-color:rgba(168,85,247,.45)!important;
+}
+body .conta.cor-0 *,body .conta.nubank *,body .nubank *{
+  color:#fff!important;border-color:rgba(255,255,255,.22)!important;
+}
+
+/* Aplicar contraste também a elementos internos que tinham cor fixa no CSS de cada tela. */
+body .card-form *:not(input):not(select):not(textarea):not(button),
+body .card *:not(input):not(select):not(textarea):not(button),
+body .card-principal *:not(input):not(select):not(textarea):not(button),
+body .bloco *:not(input):not(select):not(textarea):not(button),
+body .painel *:not(input):not(select):not(textarea):not(button),
+body .secao *:not(input):not(select):not(textarea):not(button),
+body .resumo-card *:not(input):not(select):not(textarea):not(button),
+body .meta-card *:not(input):not(select):not(textarea):not(button),
+body .previsao-card *:not(input):not(select):not(textarea):not(button),
+body .gasto-resumo-card *:not(input):not(select):not(textarea):not(button),
+body .lembrete-dash *:not(input):not(select):not(textarea):not(button),
+body .cardLembrete *:not(input):not(select):not(textarea):not(button),
+body .cartao-lembrete *:not(input):not(select):not(textarea):not(button),
+body [class*="-card"] *:not(input):not(select):not(textarea):not(button),
+body [class*="_card"] *:not(input):not(select):not(textarea):not(button){
+  color:var(--card-text)!important;
+}
+/* Descrições secundárias nos cards ficam em cinza/branco suave. */
+body .card-form p,body .card-form small,body .card-form label,
+body .card p,body .card small,body .card label,
+body .card-principal p,body .card-principal small,
+body .bloco p,body .bloco small,body .painel p,body .painel small,
+body .resumo-card p,body .resumo-card small,
+body .meta-card p,body .meta-card small,
+body .previsao-card p,body .previsao-card small,
+body .gasto-resumo-card small,body .lembrete-dash small,
+body .cardLembrete small,body .cartao-lembrete small,
+body [class*="-card"] p,body [class*="-card"] small,
+body [class*="_card"] p,body [class*="_card"] small{
+  color:var(--card-muted)!important;
+}
+
+/* Últimos detalhes de superfícies claras que apareciam em telas específicas. */
+body .bloco-lembretes-dash,
+body .vazioDia,
+body .lembrete-dash.hoje,
+body .contas-pagar-card,
+body .avisoRendimento{
+  background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
+  background-color:var(--card-green-start)!important;
+  color:var(--card-text)!important;
+  border-color:var(--card-green-border)!important;
+}
+body .bloco-lembretes-dash *,
+body .vazioDia *,
+body .lembrete-dash.hoje *,
+body .contas-pagar-card *{
+  color:var(--card-text)!important;
+}
+body .avisoRendimento *{color:var(--card-text)!important}
+
+/* Controles neutros: no tema escuro não ficam com superfície branca. */
+body .abas,
+body .btnCancelar,
+body .alternador button.ativo,
+body .btnLembreteToggle,
+body .logo-header,
+body .logo-drawer{
+  background:var(--surface-3)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+html[data-theme="dark"] body .avisoRendimento{
+  background:var(--surface-3)!important;
+  color:var(--warning)!important;
+}
+html[data-theme="dark"] body .avisoRendimento *{color:var(--warning)!important}
+
+/* Texto dentro de botões conserva contraste com o verde do próprio botão. */
+body button *:not(svg):not(path),
+body .btn *:not(svg):not(path),
+body input[type="button"] *:not(svg):not(path),
+body input[type="submit"] *:not(svg):not(path){
+  color:#082416!important;
+}
