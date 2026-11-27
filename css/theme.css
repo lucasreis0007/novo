@@ -1,0 +1,71 @@
+/* Identidade visual Verde Financeiro — camada visual isolada */
+:root{
+ --brand:#42d98a;--brand-strong:#20b86d;--brand-soft:#d9fbe9;
+ --bg:#f2f7f4;--surface:#ffffff;--surface-2:#f7faf8;--surface-3:#eaf1ed;
+ --text:#17231c;--muted:#6b7b70;--border:#e1e9e3;
+ --danger:#e34e5a;--danger-soft:#fff0f1;--warning:#d89a25;
+ --shadow:0 10px 28px rgba(18,45,29,.08);--shadow-soft:0 4px 14px rgba(18,45,29,.06);
+ --radius:20px; color-scheme:light;
+}
+html[data-theme="dark"]{
+ --brand:#4be092;--brand-strong:#31c97b;--brand-soft:#123d2a;
+ --bg:#090d0b;--surface:#151a18;--surface-2:#1c2220;--surface-3:#252c29;
+ --text:#f3f7f4;--muted:#a1afa6;--border:#2b3430;
+ --danger:#ff6570;--danger-soft:#3a1c20;--warning:#f0b84b;
+ --shadow:0 12px 32px rgba(0,0,0,.28);--shadow-soft:0 5px 18px rgba(0,0,0,.22);color-scheme:dark;
+}
+html,body{background:var(--bg)!important;color:var(--text)!important;transition:background-color .18s,color .18s}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
+body p,body label,body small,body .descricao,body .subtitulo{color:var(--muted)}
+body .container{color:var(--text)}
+body .header{background:linear-gradient(135deg,#10291d 0%,#174b31 55%,#20a963 100%)!important;color:#fff!important;box-shadow:0 10px 28px rgba(15,80,44,.18)!important}
+body .header h1,body .header p,body .header-texto,body .header-texto p{color:#fff!important}
+body .container .card,body .container .bloco,body .container .card-principal,body .container .filtro-periodo,body .container .acesso,body .container .item,body .container .resumo-card,body .container .secao,body .container .painel,body .container .lista-card,body .container .cartao,body .container .meta-card,body .container .transacao-card,body .container .banco-card,body .container .conta-card{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow-soft)!important}
+body .container .card-principal,body .container .saldo,body .container .patrimonio{background:linear-gradient(145deg,#10291d,#174b31 58%,#1d6842)!important;color:#fff!important;border:1px solid rgba(75,224,146,.18)!important;box-shadow:0 14px 30px rgba(14,76,43,.2)!important}
+body .container .card-principal *,body .container .saldo *,body .container .patrimonio *{color:inherit}
+body button,body .btn,body .botao-primario,body .btn-filtrar,body button[type="submit"]{background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;color:#082416!important;border:0!important;border-radius:14px!important;font-weight:700!important;box-shadow:0 5px 14px rgba(32,184,109,.16)!important}
+body button:hover,body .btn:hover,body .botao-primario:hover{filter:brightness(1.04)}
+body .botao-secundario,body .btn-filtro-sec,body .btn-secundario{background:var(--surface-3)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+body .botao-perigo,body .btn-perigo{background:var(--danger-soft)!important;color:var(--danger)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+body input,body select,body textarea{background:var(--surface-2)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:12px!important}
+body input::placeholder,body textarea::placeholder{color:var(--muted)!important;opacity:.8}
+body input:focus,body select:focus,body textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent)!important;border-color:var(--brand)!important}
+body table{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+body th{background:var(--surface-3)!important;color:var(--text)!important}
+body td,body th{border-color:var(--border)!important}
+body a{color:var(--brand-strong)}
+body .acesso{color:var(--text)!important}
+body .acesso span{color:var(--brand-strong)}
+body .filtro-campos label,body .filtro-periodo summary{color:var(--muted)!important}
+body .financeiro-dot.ativo{background:var(--brand-strong)!important}
+body .patrimonio-detalhe{color:rgba(255,255,255,.8)!important}
+body .bancos-slide-card{background:linear-gradient(135deg,#103a26,#17643d)!important;color:#fff!important}
+body .bancos-slide-card *{color:inherit}
+body .conta.cor-0,body .conta.cor-1,body .conta.cor-2,body .conta.cor-3,body .conta.cor-4,body .conta.cor-5,body .conta.cor-6,body .conta.cor-7{background:linear-gradient(135deg,#143c29,#1b6a43)!important;color:#fff!important}
+body .conta.cor-0 *,body .conta.cor-1 *,body .conta.cor-2 *,body .conta.cor-3 *,body .conta.cor-4 *,body .conta.cor-5 *,body .conta.cor-6 *,body .conta.cor-7 *{color:inherit!important}
+body .erro{color:var(--danger)!important}
+body .sucesso,body .aviso-periodo{color:var(--brand-strong)!important}
+body .oculto{display:none!important}
+/* Navegação: manter posições/ações atuais, apenas trocar acabamento */
+body .nav-lateral,body .bottom-nav,body .menu-inferior,body .nav-bottom{background:var(--surface)!important;border-color:var(--border)!important;box-shadow:0 -6px 22px rgba(0,0,0,.05)!important}
+body .nav-lateral a,body .bottom-nav a,body .menu-inferior a,body .nav-bottom a{color:var(--muted)!important}
+body .nav-lateral a.ativo,body .bottom-nav a.ativo,body .menu-inferior a.ativo,body .nav-bottom a.ativo{color:var(--brand-strong)!important}
+/* Entrada/login */
+body .container .logo-app{object-fit:contain}
+body .container .tela p{color:var(--muted)!important}
+body .link-secundario{color:var(--brand-strong)!important}
+@media(prefers-reduced-motion:reduce){html,body,*{transition:none!important;scroll-behavior:auto!important}}
+
+.tema-config .tema-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tema-config .tema-opcoes button{min-height:48px;padding:10px 12px;font-size:14px}
+.tema-config .tema-opcoes button:not(.tema-ativo){background:var(--surface-3)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+.tema-config .tema-opcoes button.tema-ativo{outline:2px solid var(--brand);outline-offset:2px}
+/* Menu lateral existente: mesma navegação, acabamento novo */
+body .drawer-menu{background:var(--surface)!important;color:var(--text)!important;border-right:1px solid var(--border)!important}
+body .drawer-topo{background:linear-gradient(135deg,#10291d,#1b6a43)!important;color:#fff!important}
+body .item-drawer{color:var(--text)!important;background:transparent!important;box-shadow:none!important}
+body .item-drawer:hover{background:var(--surface-3)!important}
+body .item-drawer.ativo{background:var(--brand-soft)!important;color:var(--brand-strong)!important}
+body .item-sair{border-top:1px solid var(--border)!important;color:var(--danger)!important}
+body .botao-menu{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none!important}
+body .voltar{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none!important}
