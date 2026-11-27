@@ -112,11 +112,11 @@ export const ICONES_DISPONIVEIS = [
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.5C.6 8.9 2.4 5 6 5c2 0 3.2 1 4 2.1C10.8 6 12 5 14 5c3.6 0 5.4 3.9 3.5 7.5C19 16.65 12 21 12 21z"/><path d="M9 11h6M12 8v6"/></svg>`
     },
     {
-        id: "academia", rotulo: "Academia", cor: "#7C3AED",
+        id: "academia", rotulo: "Academia", cor: "#20b86d",
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7v10M17.5 7v10M3 10v4M21 10v4M6.5 12h11"/></svg>`
     },
     {
-        id: "lazer", rotulo: "Lazer", cor: "#DB2777",
+        id: "lazer", rotulo: "Lazer", cor: "#159957",
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2z"/><path d="M19 14l.7 2.3L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.7L19 14z"/><path d="M5 14l.7 2.3L8 17l-2.3.7L5 20l-.7-2.3L2 17l2.3-.7L5 14z"/></svg>`
     },
     {
@@ -148,7 +148,7 @@ export const ICONES_DISPONIVEIS = [
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="5" y="12" width="14" height="9" rx="1"/><path d="M12 8v13"/><path d="M12 8c-1.5 0-4-.8-4-3s2-3 4-1c2-2 4 1 4 3s-2.5 1-4 1z"/></svg>`
     },
     {
-        id: "cartao", rotulo: "Cartão/Financiamento", cor: "#7C3AED",
+        id: "cartao", rotulo: "Cartão/Financiamento", cor: "#20b86d",
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`
     },
     {
@@ -164,7 +164,7 @@ export const ICONES_DISPONIVEIS = [
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 21l1.5-6-8.5-3 2-2 9 1.5L20 6a1.4 1.4 0 0 1 2 2l-5.5 5.5 1.5 9-2-2-3-8.5-6 8-2-2z"/></svg>`
     },
     {
-        id: "beleza", rotulo: "Beleza/Estética", cor: "#DB2777",
+        id: "beleza", rotulo: "Beleza/Estética", cor: "#159957",
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 12M20 4L8 16"/></svg>`
     },
     {
@@ -200,11 +200,11 @@ export const ICONES_DISPONIVEIS = [
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg>`
     },
     {
-        id: "compras", rotulo: "Compras Online", cor: "#9333EA",
+        id: "compras", rotulo: "Compras Online", cor: "#31c97b",
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`
     },
     {
-        id: "festa", rotulo: "Festa/Aniversário", cor: "#F472B6",
+        id: "festa", rotulo: "Festa/Aniversário", cor: "#31c97b",
         svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5c0 3-2 5-4 6.5L13 16h-2l.5-2.5C9.5 12 7 10 7 7a5 5 0 0 1 5-5z"/><path d="M11 16l-1 6"/></svg>`
     },
     {

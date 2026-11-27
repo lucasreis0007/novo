@@ -507,8 +507,8 @@ function desenharBarras() {
 // ---------------- GRÁFICO DE ROSCA (categorias) ----------------
 
 const coresRosca = [
-    "#4F46E5", "#DC2626", "#16A34A", "#D97706", "#0EA5E9",
-    "#DB2777", "#7C3AED", "#65A30D", "#EA580C", "#0891B2"
+    "#20b86d", "#DC2626", "#16A34A", "#D97706", "#0EA5E9",
+    "#159957", "#31c97b", "#65A30D", "#EA580C", "#0891B2"
 ];
 
 function prepararDadosRosca() {
