@@ -113,60 +113,31 @@ function moeda(valor) {
     });
 }
 
-// ---------------- PREVISÃO DA META ----------------
-// "Guardando cerca de R$ X por mês, você chega lá em <mês>."
-// X = média dos aportes dos últimos 3 meses (ou dos meses que já existem,
-// se o primeiro aporte for mais recente que isso).
+// ---------------- SIMULAÇÃO DE APORTE MENSAL ----------------
+// Simulação baseada exclusivamente no valor informado pelo usuário,
+// sem usar média de aportes anteriores.
+function resultadoSimulacaoMeta(meta, aporteMensal) {
+    const faltando = Math.max(0, Number(meta.valorObjetivo) - Number(meta.valorAtual));
+    const aporte = Number(aporteMensal);
 
-function previsaoMeta(meta, movs) {
-
-    const faltando = Number(meta.valorObjetivo) - Number(meta.valorAtual);
-
-    if (!(faltando > 0)) return "";
-
-    const aportes = movs.filter(m =>
-        m.natureza === "Meta" && String(m.metaId) === String(meta.id) && m.data
-    );
-
-    if (aportes.length === 0) {
-        return "Faça um aporte para ver quando você chega lá.";
+    if (faltando <= 0) return "🎉 Esta meta já foi alcançada!";
+    if (!Number.isFinite(aporte) || aporte <= 0) {
+        return "Digite quanto pretende guardar por mês para simular.";
     }
 
-    const hoje = new Date();
+    const meses = Math.ceil(faltando / aporte);
+    const dataAlvo = new Date();
+    dataAlvo.setDate(1);
+    dataAlvo.setMonth(dataAlvo.getMonth() + meses);
+    const previsao = dataAlvo.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
 
-    const [anoPrimeiro, mesPrimeiro] = aportes.map(m => m.data).sort()[0].split("-").map(Number);
+    const anos = Math.floor(meses / 12);
+    const mesesRestantes = meses % 12;
+    let duracao = anos > 0 ? `${anos} ${anos === 1 ? "ano" : "anos"}` : "";
+    if (mesesRestantes > 0) duracao += `${duracao ? " e " : ""}${mesesRestantes} ${mesesRestantes === 1 ? "mês" : "meses"}`;
+    if (!duracao) duracao = "menos de 1 mês";
 
-    const mesesDesdePrimeiro =
-        (hoje.getFullYear() - anoPrimeiro) * 12 + (hoje.getMonth() + 1 - mesPrimeiro) + 1;
-
-    const meses = Math.max(1, Math.min(3, mesesDesdePrimeiro));
-
-    const inicioJanela = new Date(hoje.getFullYear(), hoje.getMonth() - (meses - 1), 1);
-
-    const inicioISO = inicioJanela.toLocaleDateString("en-CA");
-
-    const somaJanela = aportes
-        .filter(m => m.data >= inicioISO)
-        .reduce((total, m) => total + Number(m.valor), 0);
-
-    const media = somaJanela / meses;
-
-    if (!(media > 0)) {
-        return "Faça um aporte para ver quando você chega lá.";
-    }
-
-    const mesesRestantes = Math.ceil(faltando / media);
-
-    const origemMedia = meses === 1 ? "deste mês" : `dos últimos ${meses} meses`;
-
-    if (mesesRestantes > 120) {
-        return `No ritmo atual (média ${origemMedia}: ${moeda(media)} por mês), ainda faltam mais de 10 anos. Aumentar o aporte ajuda.`;
-    }
-
-    const previsao = new Date(hoje.getFullYear(), hoje.getMonth() + mesesRestantes, 1)
-        .toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
-
-    return `Guardando cerca de ${moeda(media)} por mês (média ${origemMedia}), você chega lá em ${previsao}.`;
+    return `Guardando ${moeda(aporte)} por mês, você alcançaria esta meta em aproximadamente ${duracao} (por volta de ${previsao}).`;
 }
 
 // ---------------- RENDERIZAÇÃO ----------------
@@ -229,7 +200,15 @@ function renderizarMetas() {
                 <div class="progresso ${completa ? "completa" : ""}" style="width:${percentual}%"></div>
             </div>
 
-            ${completa ? "" : `<p class="meta-previsao">${previsaoMeta(meta, movsParaPrevisao)}</p>`}
+            ${completa ? "" : `
+                <div class="meta-simulacao">
+                    <label for="simulacao-meta-${meta.id}">Simular quanto guardar por mês</label>
+                    <div class="meta-simulacao-campo">
+                        <span>R$</span>
+                        <input id="simulacao-meta-${meta.id}" type="number" min="0.01" step="0.01" placeholder="Valor mensal" data-id="${meta.id}" class="inputSimulacaoMeta">
+                    </div>
+                    <p class="resultadoSimulacaoMeta" data-id="${meta.id}">Informe um valor mensal para ver a previsão.</p>
+                </div>`}
 
             ${completa
                 ? `<p class="meta-parabens">🎉 Meta concluída!</p>`
@@ -261,6 +240,16 @@ function renderizarMetas() {
     document.querySelectorAll(".meta-excluir").forEach(botao => {
         botao.addEventListener("click", () => {
             excluirMeta(Number(botao.dataset.id));
+        });
+    });
+
+    // Simulação: calcula a previsão conforme o valor mensal digitado, sem média histórica.
+    document.querySelectorAll(".inputSimulacaoMeta").forEach(input => {
+        const metaId = Number(input.dataset.id);
+        const meta = carregarMetas().find(m => Number(m.id) === metaId);
+        const resultado = document.querySelector(`.resultadoSimulacaoMeta[data-id="${metaId}"]`);
+        input.addEventListener("input", () => {
+            if (meta && resultado) resultado.textContent = resultadoSimulacaoMeta(meta, input.value);
         });
     });
 
