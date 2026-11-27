@@ -187,3 +187,55 @@ button{
 .oculto{
     display:none;
 }
+
+
+/* Seletor de tema: controle segmentado amplo, alinhado e sem rebarbas. */
+.tema-config .tema-opcoes{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    width:100%;
+    margin-top:16px;
+    padding:5px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--surface-2);
+}
+.tema-config .tema-opcoes button[data-theme-choice]{
+    appearance:none;
+    -webkit-appearance:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    min-width:0;
+    min-height:50px;
+    padding:10px 12px;
+    margin:0;
+    border:1px solid transparent!important;
+    border-radius:12px!important;
+    background:transparent!important;
+    color:var(--text)!important;
+    box-shadow:none!important;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.2;
+    white-space:normal;
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.tema-config .tema-opcoes button[data-theme-choice].tema-ativo{
+    background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
+    color:#fff!important;
+    border-color:rgba(255,255,255,.2)!important;
+    box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
+}
+.tema-config .tema-opcoes button[data-theme-choice]:focus-visible{
+    outline:3px solid var(--brand)!important;
+    outline-offset:2px;
+}
+@media(max-width:380px){
+    .tema-config .tema-opcoes{gap:6px;padding:4px}
+    .tema-config .tema-opcoes button[data-theme-choice]{font-size:12px;padding:9px 6px}
+}

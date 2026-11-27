@@ -115,3 +115,149 @@ body .campo-senha .toggle-senha svg{width:18px!important;height:18px!important;m
 body .campo-senha .toggle-senha .oculto{display:none!important}
 body .oculto{display:none!important}
 @media(prefers-reduced-motion:reduce){html,body,*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* === Correções pontuais da revisão visual === */
+
+/* Superfícies próprias do Dashboard que antes mantinham fundo branco. */
+html[data-theme="dark"] body .bloco-lembretes-dash,
+html[data-theme="dark"] body .bloco-notificacoes,
+html[data-theme="dark"] body .dash-filtro,
+html[data-theme="dark"] body .filtro-periodo,
+html[data-theme="dark"] body .rapido-sheet,
+html[data-theme="dark"] body .rapido-topo,
+html[data-theme="dark"] body .previsao-expandir,
+html[data-theme="dark"] body .previsao-detalhes div,
+html[data-theme="dark"] body .bloco-lembretes-dash .lembrete-dash{
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+html[data-theme="light"] body .bloco-lembretes-dash,
+html[data-theme="light"] body .bloco-notificacoes,
+html[data-theme="light"] body .dash-filtro,
+html[data-theme="light"] body .filtro-periodo,
+html[data-theme="light"] body .rapido-sheet{
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+body .bloco-lembretes-dash *,
+body .bloco-notificacoes *,
+body .dash-filtro *,
+body .filtro-periodo *,
+body .rapido-sheet *,
+body .rapido-topo *{
+  color:inherit;
+}
+body .bloco-lembretes-dash .descricao,
+body .bloco-lembretes-dash p,
+body .bloco-notificacoes p,
+body .dash-filtro summary,
+body .filtro-periodo label,
+body .rapido-sheet label{
+  color:var(--muted)!important;
+}
+html[data-theme="dark"] body .rapido-sheet input,
+html[data-theme="dark"] body .rapido-sheet select,
+html[data-theme="dark"] body .rapido-sheet textarea{
+  background:var(--surface-2)!important;color:var(--text)!important;
+}
+body .previsao-card{
+  background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
+  color:#fff!important;
+}
+body .previsao-card *{color:#fff!important}
+body .previsao-detalhes div{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.16)}
+body .lembrete-dash.hoje{background:color-mix(in srgb,#d97706 16%,var(--surface))!important}
+body .lembrete-dash.atrasado{background:color-mix(in srgb,#dc2626 16%,var(--surface))!important}
+
+/* Preserva a identidade dos cartões bancários: Nubank roxo em qualquer tema. */
+body .conta.cor-0,
+body .bancos-slide-card .conta.cor-0,
+body .nubank,
+body .conta.nubank{
+  background:linear-gradient(135deg,#5b2ca0 0%,#820ad1 52%,#a45de8 100%)!important;
+  background-color:#820ad1!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+body .conta.cor-0 *,
+body .bancos-slide-card .conta.cor-0 *,
+body .nubank *{color:#fff!important}
+
+/* Trilhos e preenchimentos de progresso com contraste claro nos dois temas. */
+body .barra,
+body .progresso-trilho,
+body .progress-track,
+body [role="progressbar"]{
+  background:var(--surface-3)!important;
+  border:1px solid var(--border)!important;
+  border-radius:999px!important;
+  overflow:hidden;
+}
+body .progresso,
+body .progress-fill,
+body .barra .preenchimento,
+body .progress-bar-fill{
+  background:linear-gradient(90deg,#27ae70 0%,#42d392 100%)!important;
+  border-radius:999px!important;
+  min-height:6px;
+}
+html[data-theme="dark"] body .barra,
+html[data-theme="dark"] body .progresso-trilho,
+html[data-theme="dark"] body .progress-track,
+html[data-theme="dark"] body [role="progressbar"]{
+  background:#303a34!important;border-color:#46534b!important;
+}
+html[data-theme="dark"] body .progresso,
+html[data-theme="dark"] body .progress-fill,
+html[data-theme="dark"] body .barra .preenchimento,
+html[data-theme="dark"] body .progress-bar-fill{
+  background:linear-gradient(90deg,#2fc47d 0%,#63e6a7 100%)!important;
+}
+
+/* O seletor Entrada/Saída/Rendimento não herda o estilo genérico dos botões. */
+body .tipo-container{display:flex;gap:12px;flex-wrap:wrap}
+body .tipo-container .tipo{
+  flex:1 1 100px;min-width:0;min-height:54px;height:54px;
+  padding:10px 12px;border:2px solid var(--border)!important;
+  border-radius:14px!important;background:var(--surface-2)!important;
+  color:var(--text)!important;box-shadow:none!important;
+  font-weight:700;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+body .tipo-container .tipo:not(.ativo){background:#f3f6f4!important}
+html[data-theme="dark"] body main.container form#formMovimentacao .tipo-container button.tipo:not(.ativo){
+  background:#1b201e!important;background-color:#1b201e!important;background-image:none!important;
+}
+html[data-theme="light"] body .tipo-container .tipo:not(.ativo){background:#f3f6f4!important}
+body .tipo-container .tipo.entrada{border-color:#239b61!important;color:#239b61!important}
+body .tipo-container .tipo.saida{border-color:#d94b55!important;color:#d94b55!important}
+body .tipo-container .tipo.rendimento{border-color:#c28a24!important;color:#c28a24!important}
+body .tipo-container .tipo.ativo.entrada{
+  background:#16834d!important;border-color:#16834d!important;color:#fff!important;
+  box-shadow:0 0 0 3px rgba(22,131,77,.2)!important;
+}
+body .tipo-container .tipo.ativo.saida{
+  background:#c93643!important;border-color:#c93643!important;color:#fff!important;
+  box-shadow:0 0 0 3px rgba(201,54,67,.2)!important;
+}
+body .tipo-container .tipo.ativo.rendimento{
+  background:#a86e0b!important;border-color:#a86e0b!important;color:#fff!important;
+  box-shadow:0 0 0 3px rgba(168,110,11,.2)!important;
+}
+body .tipo-container .tipo:focus-visible{outline:3px solid var(--brand)!important;outline-offset:2px}
+
+/* Fallback de alta especificidade para os botões não selecionados da tela Adicionar. */
+html[data-theme="dark"] #btnSaida:not(.ativo),
+html[data-theme="dark"] #btnRendimento:not(.ativo){
+  background:#1b201e!important;
+  background-color:#1b201e!important;
+  background-image:none!important;
+}
+html[data-theme="light"] #btnSaida:not(.ativo),
+html[data-theme="light"] #btnRendimento:not(.ativo){
+  background:#f3f6f4!important;
+  background-color:#f3f6f4!important;
+  background-image:none!important;
+}

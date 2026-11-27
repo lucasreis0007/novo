@@ -204,7 +204,7 @@ body{
 .bancos-slide-card .contas{margin:0;padding-bottom:4px;}
 .bancos-slide-card .conta{min-width:190px;box-shadow:0 5px 14px rgba(0,0,0,.22);color:#fff;opacity:1;background-color:var(--brand-strong);}
 .bancos-slide-card .conta h3,.bancos-slide-card .conta p,.bancos-slide-card .conta strong{color:#fff!important;}
-.bancos-slide-card .conta.cor-0{background:linear-gradient(135deg,#176b43,#20b86d)!important;}
+.bancos-slide-card .conta.cor-0{background:linear-gradient(135deg,#5b2ca0,#820ad1)!important;}
 .bancos-slide-card .conta.cor-1{background:linear-gradient(135deg,#F97316,#FB923C)!important;}
 .bancos-slide-card .conta.cor-2{background:linear-gradient(135deg,#222,#444)!important;}
 .bancos-slide-card .conta.cor-3{background:linear-gradient(135deg,#16A34A,#22C55E)!important;}
@@ -367,7 +367,7 @@ body{
 }
 
 .nubank{
-    background:linear-gradient(135deg,#176b43,#20b86d);
+    background:linear-gradient(135deg,#5b2ca0,#820ad1);
 }
 
 .inter{
@@ -382,7 +382,7 @@ body{
     background:linear-gradient(135deg,#16A34A,#22C55E);
 }
 
-.cor-0{ background:linear-gradient(135deg,#176b43,#20b86d); }
+.cor-0{ background:linear-gradient(135deg,#5b2ca0,#820ad1); }
 .cor-1{ background:linear-gradient(135deg,#F97316,#FB923C); }
 .cor-2{ background:linear-gradient(135deg,#222,#444); }
 .cor-3{ background:linear-gradient(135deg,#16A34A,#22C55E); }
@@ -1011,3 +1011,13 @@ body{
     .dash-resumo-completo .cards-resumo{grid-template-columns:repeat(2,minmax(0,1fr));}
     .previsao-card h2{font-size:26px;}
 }
+
+
+/* Superfícies neutras do dashboard seguem o tema ativo. */
+.filtro-periodo,.dash-filtro,.bloco-lembretes-dash,.bloco-notificacoes,.rapido-sheet{
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+.barra{background:var(--surface-3);border:1px solid var(--border);}
+.progresso{background:linear-gradient(90deg,#27ae70,#42d392);border-radius:50px;}
