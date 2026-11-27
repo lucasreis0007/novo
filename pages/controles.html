@@ -96,14 +96,17 @@
         <!-- Meta de gasto do mês (não depende do filtro) -->
         <div class="meta-gasto-card" id="metaGastoCard">
             <div class="meta-gasto-topo">
-                <span>🎯 Meta de gasto do mês</span>
+                <span>🎯 Meta de gastos por mês</span>
                 <button type="button" id="btnEditarMetaGasto" class="btn-meta-gasto">✏️ Definir</button>
             </div>
+            <label class="meta-mes-seletor" for="metaGastoMes">Definir meta para o mês:
+                <input type="month" id="metaGastoMes">
+            </label>
 
             <div id="metaGastoConteudo"></div>
 
             <div class="meta-gasto-edicao" id="metaGastoEdicao" style="display:none;">
-                <input type="number" id="metaGastoInput" step="0.01" min="0.01" placeholder="Quanto quer gastar por mês? (R$)">
+                <input type="number" id="metaGastoInput" step="0.01" min="0.01" placeholder="Meta de gastos deste mês (R$)">
                 <div class="meta-gasto-acoes">
                     <button type="button" id="btnSalvarMetaGasto" class="btn-meta-salvar">💾 Salvar</button>
                     <button type="button" id="btnRemoverMetaGasto" class="btn-meta-remover">Remover</button>
