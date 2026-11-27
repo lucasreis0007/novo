@@ -9,6 +9,7 @@
     const PAGINAS = [
         { arquivo: "dashboard.html", icone: "🏠", nome: "Início" },
         { arquivo: "adicionar.html", icone: "➕", nome: "Adicionar" },
+        { arquivo: "parcelas.html", icone: "🛍️", nome: "Parcelas" },
         { arquivo: "transferencia.html", icone: "🔁", nome: "Transferir" },
         { arquivo: "calendario.html", icone: "🗓️", nome: "Calendário" },
         { arquivo: "historico.html", icone: "📜", nome: "Histórico" },

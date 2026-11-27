@@ -1,4 +1,5 @@
 import { protegerPagina, carregarDados, criarArmazenamento } from "./utils.js";
+import { tituloComParcela } from "./parcelas-core.js";
 import {
     FUSO_PADRAO, calcularAvisos, avisosEfetivos, avisosDaOcorrencia,
     proximaOcorrenciaPendente, somarDiasISO
@@ -296,7 +297,7 @@ function renderizarProgramados() {
             <article class="cartao-lembrete ${receber ? "receber" : "pagar"}" data-id="${escapar(lembrete.id)}">
                 <div class="cartao-topo">
                     <div>
-                        <h3>${receber ? "💰" : "🔔"} ${escapar(lembrete.titulo || "Lembrete")}</h3>
+                        <h3>${receber ? "💰" : "🔔"} ${escapar(tituloComParcela(lembrete, iso) || "Lembrete")}</h3>
                         <p class="sub">${lembrete.valor ? moeda(lembrete.valor) + " · " : ""}vence ${dia}/${mes}${lembrete.recorrente ? " · todo mês" : ""} · ${proprios ? "avisos próprios" : "avisos padrão"}</p>
                     </div>
                     <button type="button" class="btn-pequeno" data-acao="editar">Personalizar</button>

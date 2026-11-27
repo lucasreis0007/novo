@@ -1,4 +1,5 @@
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, ocorrenciaMensalValida, primeiraOcorrenciaMensal } from "./utils.js";
+import { ehParcelado, tituloComParcela, rotuloParcela } from "./parcelas-core.js";
 import {
     acharEmprestimo,
     categoriaDaDevolucao,
@@ -565,7 +566,7 @@ async function marcarComoPago(lembrete, dataISO) {
         categoria,
         valor,
         data: dataISO,
-        descricao: lembrete.titulo,
+        descricao: tituloComParcela(lembrete, dataISO),
         lembreteId: lembrete.id,
         lembreteChave: chave
     };
@@ -953,6 +954,7 @@ function abrirEdicaoLembrete(lembrete) {
 function podePularPrimeiroMes(lembrete, pago) {
 
     if (!lembrete.recorrente || pago) return false;
+    if (ehParcelado(lembrete)) return false;
     if (diaSelecionadoISO >= hojeISO) return false;
 
     return diaSelecionadoISO === primeiraOcorrenciaMensal(lembrete);
@@ -975,11 +977,13 @@ function renderizarLembretesDia() {
 
         card.innerHTML = `
             <div class="infoLembrete">
-                <h3>${lembrete.tipoLembrete === "receber" ? "💰" : "🔔"} ${lembrete.titulo}</h3>
+                <h3>${lembrete.tipoLembrete === "receber" ? "💰" : ehParcelado(lembrete) ? "🛍️" : "🔔"} ${tituloComParcela(lembrete, diaSelecionadoISO)}</h3>
                 ${lembrete.valor ? `<p>${formatarMoeda(lembrete.valor)}</p>` : ""}
-                <p>${lembrete.recorrente
-                    ? (lembrete.dataFim ? `Repete todo mês até ${formatarDataBrLembrete(lembrete.dataFim)}` : "Repete todo mês")
-                    : "Lembrete único"}</p>
+                <p>${ehParcelado(lembrete)
+                    ? `Compra parcelada · última parcela em ${formatarDataBrLembrete(lembrete.dataFim)}`
+                    : lembrete.recorrente
+                        ? (lembrete.dataFim ? `Repete todo mês até ${formatarDataBrLembrete(lembrete.dataFim)}` : "Repete todo mês")
+                        : "Lembrete único"}</p>
                 ${lembrete.observacao ? `<p>${lembrete.observacao}</p>` : ""}
                 <span class="selo ${pago ? "pago" : "pendente"}">${lembrete.tipoLembrete === "receber" ? (pago ? "Recebido" : "A receber") : (pago ? "Pago" : "Pendente")}</span>
             </div>
@@ -1043,6 +1047,12 @@ function renderizarLembretesDia() {
             const lembrete = lembretes.find(l => l.id === Number(btn.dataset.id));
             if (!lembrete) return;
 
+            // compra parcelada se edita na tela de Parcelas (valor, parcelas, fatura)
+            if (ehParcelado(lembrete)) {
+                window.location.href = `parcelas.html?editar=${lembrete.id}`;
+                return;
+            }
+
             abrirEdicaoLembrete(lembrete);
         });
     });
@@ -1050,7 +1060,13 @@ function renderizarLembretesDia() {
     listaLembretesDia.querySelectorAll(".btnExcluirLembrete").forEach(btn => {
         btn.addEventListener("click", async () => {
 
-            const confirmar = confirm("Tem certeza que deseja excluir esse lembrete?");
+            const alvo = lembretes.find(l => l.id === Number(btn.dataset.id));
+
+            const confirmar = confirm(
+                alvo && ehParcelado(alvo)
+                    ? `Excluir a compra parcelada "${alvo.titulo}" inteira? Todas as parcelas que faltam saem do calendário. Os pagamentos já lançados continuam no Histórico.`
+                    : "Tem certeza que deseja excluir esse lembrete?"
+            );
             if (!confirmar) return;
 
             const id = Number(btn.dataset.id);

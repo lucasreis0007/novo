@@ -1,4 +1,5 @@
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto, ocorrenciaMensalValida } from "./utils.js";
+import { tituloComParcela } from "./parcelas-core.js";
 
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
@@ -282,7 +283,7 @@ function renderizarContasAPagar(periodo, totalGastoPeriodo) {
 
         linha.innerHTML = `
             <div>
-                <strong>${escapar(lembrete.titulo)}</strong>
+                <strong>${escapar(tituloComParcela(lembrete, data))}</strong>
                 <small>${dataBr(data)}${atrasada ? " · atrasada" : ""}${lembrete.categoria ? ` · ${escapar(lembrete.categoria)}` : ""}</small>
             </div>
             <span>${Number(lembrete.valor) > 0 ? moeda(Number(lembrete.valor)) : "sem valor"}</span>

@@ -1,5 +1,6 @@
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, iconeCategoriaTexto, ocorrenciaMensalValida } from "./utils.js";
 import { ehMovEmprestimo, ehDividaPerdoada, totaisEmprestimos, NATUREZA_PERDAO, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO } from "./emprestimos-core.js";
+import { ehParcelado, tituloComParcela } from "./parcelas-core.js";
 
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
@@ -793,7 +794,7 @@ function renderizarLembretesDashboard() {
 
             card.innerHTML = `
                 <div>
-                    <h3>${lembrete.tipoLembrete === "receber" ? "💰" : "🔔"} ${lembrete.titulo}</h3>
+                    <h3>${lembrete.tipoLembrete === "receber" ? "💰" : ehParcelado(lembrete) ? "🛍️" : "🔔"} ${tituloComParcela(lembrete, lembrete.dataOcorrencia)}</h3>
                     <p>${rotuloData}</p>
                 </div>
                 ${lembrete.valor ? `<strong>${moeda(Number(lembrete.valor))}</strong>` : ""}
@@ -857,7 +858,7 @@ function calcularAlertasDashboard(infoLembretes) {
             prioridade: 0,
             icone: "🔴",
             texto: infoLembretes.atrasados.length === 1
-                ? `1 lembrete atrasado: "${infoLembretes.atrasados[0].titulo}".`
+                ? `1 lembrete atrasado: "${tituloComParcela(infoLembretes.atrasados[0], infoLembretes.atrasados[0].dataOcorrencia)}".`
                 : `${infoLembretes.atrasados.length} lembretes atrasados.`
         });
     }
@@ -883,7 +884,7 @@ function calcularAlertasDashboard(infoLembretes) {
                     ? "vence em 1 dia"
                     : `vence em ${diasParaVencer} dias`;
 
-            textoAlertaLembrete = `Lembrete "${proximosPertoDeVencer[0].titulo}" ${rotuloPrazo}.`;
+            textoAlertaLembrete = `Lembrete "${tituloComParcela(proximosPertoDeVencer[0], proximosPertoDeVencer[0].dataOcorrencia)}" ${rotuloPrazo}.`;
 
         } else {
             textoAlertaLembrete = `${proximosPertoDeVencer.length} lembretes vencendo nos próximos dias.`;
@@ -1023,10 +1024,10 @@ function notificarLembretesPendentesDash(itens) {
 
         if (navigator.serviceWorker && navigator.serviceWorker.ready) {
             navigator.serviceWorker.ready
-                .then(registro => registro.showNotification(`🔔 ${lembrete.titulo}`, opcoes))
+                .then(registro => registro.showNotification(`🔔 ${tituloComParcela(lembrete, lembrete.dataOcorrencia)}`, opcoes))
                 .catch(() => {});
         } else if (typeof Notification === "function") {
-            new Notification(`🔔 ${lembrete.titulo}`, opcoes);
+            new Notification(`🔔 ${tituloComParcela(lembrete, lembrete.dataOcorrencia)}`, opcoes);
         }
     });
 
