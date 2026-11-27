@@ -645,6 +645,27 @@ function atualizarResumoGastoDashboard() {
 
     document.getElementById("gastoResumoValor").textContent = moeda(totalMes);
 
+    // Meta de gastos definida separadamente para cada mês. Apenas leitura.
+    let limitesMensais = {};
+    try {
+        const salvo = JSON.parse(localStorage.getItem("limitesGastoMensais"));
+        if (salvo && typeof salvo === "object" && !Array.isArray(salvo)) limitesMensais = salvo;
+    } catch (_) {}
+    const chaveMesAtual = inicioMes.slice(0, 7);
+    let limiteMes = Number(limitesMensais[chaveMesAtual]) || 0;
+    if (!limiteMes) {
+        try { limiteMes = Number(JSON.parse(localStorage.getItem("metaGastoMensal"))) || 0; } catch (_) {}
+    }
+    const resumoMeta = document.getElementById("gastoResumoMetaMensal");
+    if (limiteMes > 0) {
+        const restante = limiteMes - totalMes;
+        resumoMeta.textContent = restante >= 0
+            ? `Meta do mês: ${moeda(limiteMes)} · Restam ${moeda(restante)} para gastar.`
+            : `Meta do mês: ${moeda(limiteMes)} · Você passou ${moeda(Math.abs(restante))} do limite.`;
+    } else {
+        resumoMeta.textContent = "Defina uma meta mensal em Controles para acompanhar quanto ainda pode gastar.";
+    }
+
     // comparação com o mesmo trecho (até hoje) do mês anterior
     const mesAnt = new Date(hojeDash.getFullYear(), hojeDash.getMonth() - 1, 1);
     const inicioMesAnt = primeiroDiaMesDash(mesAnt);
@@ -1080,11 +1101,92 @@ if (botaoAtivarNotificacoesDash) {
     });
 }
 
+// ---------------- PREVISÃO DO SALDO ATÉ O FIM DO MÊS ----------------
+// Calcula uma projeção somente para exibição. Não grava nem altera
+// movimentações, lembretes, metas, bancos ou qualquer dado do usuário.
+
+function valorLembretePrevisaoDash(lembrete, dataISO) {
+    const mes = dataISO.slice(0, 7);
+    const especificos = lembrete.valoresPorMes || {};
+    if (Object.prototype.hasOwnProperty.call(especificos, mes)) return Number(especificos[mes]) || 0;
+    const reajustes = (lembrete.reajustes || [])
+        .filter(r => r && r.aPartirDe <= mes && Number.isFinite(Number(r.valor)))
+        .sort((a, b) => a.aPartirDe.localeCompare(b.aPartirDe));
+    return Number(reajustes.length ? reajustes[reajustes.length - 1].valor : lembrete.valor) || 0;
+}
+
+function efeitoCaixaMovDash(mov) {
+    if (mov.natureza === "Rendimento" || mov.natureza === "RendimentoMeta") return 0;
+    if (mov.tipo === "Entrada" || mov.natureza === "Resgate") return Number(mov.valor) || 0;
+    return -(Number(mov.valor) || 0);
+}
+
+function renderizarPrevisaoFinanceiraDash() {
+    const hoje = new Date();
+    const hojeISO = formatarISODash(hoje);
+    const fimMesISO = ultimoDiaMesDash(hoje);
+    let saldoAtual = 0;
+    let entradasMovFuturas = 0;
+    let saidasMovFuturas = 0;
+
+    movimentacoes.forEach(mov => {
+        const data = mov.data || "";
+        if (!data || data <= hojeISO) {
+            saldoAtual += efeitoCaixaMovDash(mov);
+        } else if (data <= fimMesISO) {
+            const efeito = efeitoCaixaMovDash(mov);
+            if (efeito >= 0) entradasMovFuturas += efeito;
+            else saidasMovFuturas += Math.abs(efeito);
+        }
+    });
+
+    const lembretes = JSON.parse(localStorage.getItem("lembretes")) || [];
+    let entradasPrevistas = 0;
+    let saidasPrevistas = 0;
+
+    for (let data = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+         formatarISODash(data) <= fimMesISO; data.setDate(data.getDate() + 1)) {
+        const dataISO = formatarISODash(data);
+        const ano = data.getFullYear();
+        const mesIndex = data.getMonth();
+        const dia = data.getDate();
+
+        lembretes.forEach(lembrete => {
+            let ocorre = false;
+            if (lembrete.recorrente) {
+                const diaEfetivo = Math.min(Number(lembrete.diaDoMes) || 1, diasNoMesDash(data));
+                ocorre = diaEfetivo === dia && ocorrenciaMensalValida(lembrete, dataISO);
+            } else {
+                ocorre = lembrete.data === dataISO;
+            }
+            if (!ocorre || lembreteEstaPagoDash(lembrete, dataISO)) return;
+
+            const valor = valorLembretePrevisaoDash(lembrete, dataISO);
+            if (lembrete.tipoLembrete === "receber") entradasPrevistas += valor;
+            else saidasPrevistas += valor;
+        });
+    }
+
+    // Movimentações futuras já lançadas entram na projeção também.
+    // O lembrete correspondente, se pago/registrado, é ignorado acima.
+    const totalEntradasPrevistas = entradasPrevistas + entradasMovFuturas;
+    const totalSaidasPrevistas = saidasPrevistas + saidasMovFuturas;
+    const saldoFinal = saldoAtual + totalEntradasPrevistas - totalSaidasPrevistas;
+    document.getElementById("previsaoSaldoAtual").textContent = moeda(saldoAtual);
+    document.getElementById("previsaoEntradas").textContent = moeda(totalEntradasPrevistas);
+    document.getElementById("previsaoSaidas").textContent = moeda(totalSaidasPrevistas);
+    document.getElementById("previsaoSaldoFinal").textContent = moeda(saldoFinal);
+    document.getElementById("previsaoMesRotulo").textContent = `Estimativa para ${hoje.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}`;
+    document.getElementById("previsaoNota").textContent =
+        "Inclui saldo das movimentações até hoje, lançamentos futuros e lembretes pendentes até o último dia do mês. É uma estimativa; lembretes sem valor e gastos não cadastrados não entram.";
+}
+
 // ======================================================================
 // INICIALIZAÇÃO DOS NOVOS RECURSOS
 // ======================================================================
 
 atualizarResumoGastoDashboard();
+renderizarPrevisaoFinanceiraDash();
 
 const infoLembretesDashboard = renderizarLembretesDashboard();
 renderizarAlertasDashboard(infoLembretesDashboard);
