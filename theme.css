@@ -1,0 +1,679 @@
+/* Camada visual compartilhada — tema claro/escuro. Sem lógica ou dados. */
+:root{
+  color-scheme:light;
+  --brand:#258451; --brand-strong:#20784b; --brand-soft:#dcefe5;
+  --bg:#f9fafb; --surface:#ffffff; --surface-2:#f3f6f4; --surface-3:#e8eeea;
+  --text:#0f172a; --muted:#64748b; --border:#d8e1db;
+  --danger:#b42332; --danger-soft:#fff0f1; --warning:#92400e;
+  --card-green-start:#20784b; --card-green-end:#258451;
+  --btn-a:#258451; --btn-b:#1f7447;
+  --card-text:#ffffff; --card-muted:#e8f5ed;
+  --shadow:0 10px 28px rgba(15,23,42,.08); --shadow-soft:0 4px 14px rgba(15,23,42,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --brand:#3acb82; --brand-strong:#2db875; --brand-soft:#143b29;
+  --bg:#0b0b0b; --surface:#151817; --surface-2:#1b201e; --surface-3:#252b28;
+  --text:#ffffff; --muted:#a7b0b7; --border:#343b37;
+  --danger:#ff7b85; --danger-soft:#3a1d21; --warning:#f3c36b;
+  --card-green-start:#103a26; --card-green-end:#1b6943;
+  --btn-a:#1c9760; --btn-b:#157f4a;
+  --card-text:#ffffff; --card-muted:#d0ddd5;
+  --shadow:0 12px 32px rgba(0,0,0,.28); --shadow-soft:0 5px 18px rgba(0,0,0,.22);
+}
+html,body{min-height:100%;background:var(--bg)!important;color:var(--text)!important}
+body{font-family:Arial,Helvetica,sans-serif}
+body .container,body main,body .conteudo,body .conteudo-principal{background:transparent!important;color:var(--text)!important}
+
+/* Formulários, filtros, modais e menus são superfícies neutras. */
+body .card-form,body .formulario,body .form-container,body .form-card,
+body .painel-form,body .filtros,body .filtro-container,body .filtro-periodo,
+body .filtro-campos,body .modal,body .modal-content,body .drawer-menu,
+body .nav-lateral,body .bottom-nav,body .menu-inferior,body .nav-bottom,
+body .abas,body .lista-vazia,body .empty-state,body .estado-vazio{
+  background:var(--surface)!important;color:var(--text)!important;
+  border-color:var(--border)!important;box-shadow:var(--shadow-soft);
+}
+body .card-form *,body .formulario *,body .form-container *,body .form-card *,
+body .painel-form *,body .filtros *,body .filtro-container *,
+body .modal *,body .modal-content *,body .drawer-menu *,body .nav-lateral *{color:inherit}
+
+/* Cards de conteúdo e áreas de destaque. */
+body .card:not(.card-form),body .bloco,body .painel,body .secao,body .resumo-card,
+body .lista-card,body .meta-card,body .transacao-card,body .previsao-card,
+body .gasto-resumo-card,body .resumo-item,body .item-transacao,body .cardLembrete,
+body .movimentacao,body .movimentacaoDia,body .lembrete-dash,body .contas-pagar-card,
+body .emprestimo,body .categoria,body .orcamento,body .compra,body .meta,
+body .seletor-mes,body .calendario,body .painelLembrete,body .modalPagamento,
+body .bloco-grafico,body .bloco-gastos,body .limite-chip,body .dia-celula,
+body .cartao-lembrete,body .ultimas,body .acesso,body .alerta,
+body .dash-resumo-completo,body .cards-resumo,
+body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form),
+body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco){
+  background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
+  color:var(--card-text)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:var(--shadow-soft);
+}
+body .card:not(.card-form) *,body .bloco *,body .painel *,body .secao *,
+body .resumo-card *,body .lista-card *,body .meta-card *,body .transacao-card *,
+body .previsao-card *,body .gasto-resumo-card *,body .resumo-item *,
+body .item-transacao *,body .cardLembrete *,body .movimentacao *,
+body .movimentacaoDia *,body .lembrete-dash *,body .contas-pagar-card *,
+body .emprestimo *,body .categoria *,body .orcamento *,body .compra *,
+body .meta *,body .seletor-mes *,body .calendario *,body .painelLembrete *,
+body .modalPagamento *,body .bloco-grafico *,body .bloco-gastos *,
+body .limite-chip *,body .dia-celula *,body .cartao-lembrete *,
+body .ultimas *,body .acesso *,body .alerta *,body .dash-resumo-completo *,
+body .cards-resumo *{color:var(--card-text)!important}
+body .card p,body .card small,body .card label,body .bloco p,body .bloco small,
+body .painel p,body .painel small,body .secao p,body .secao small,
+body .resumo-card p,body .resumo-card small,body .meta-card p,body .meta-card small,
+body .form-card p,body [class*="-card"] p,body [class*="-card"] small{color:var(--card-muted)!important}
+body .card-principal,body .saldo,body .patrimonio{
+  background:linear-gradient(145deg,var(--card-green-start),var(--card-green-end))!important;color:#fff!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+body .card-principal *,body .saldo *,body .patrimonio *{color:#fff!important}
+body .header,body header.header{background:linear-gradient(135deg,#103a26 0%,#174b31 55%,#1b6943 100%)!important;color:#fff!important}
+body .header *,body header.header *{color:inherit}
+body .patrimonio-detalhe{color:rgba(255,255,255,.82)!important}
+
+/* Inputs, selects, botões e estados. */
+body input,body select,body textarea{background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--border)!important}
+body input::placeholder,body textarea::placeholder{color:var(--muted)!important;opacity:1!important}
+body input:focus,body select:focus,body textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent)!important;border-color:var(--brand)!important}
+body input:disabled,body select:disabled,body textarea:disabled{background:var(--surface-3)!important;color:var(--muted)!important;opacity:1}
+body button,body .btn,body input[type="button"],body input[type="submit"],body .botao-primario,body .btn-filtrar,body button[type="submit"]{
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b))!important;color:#fff!important;border-color:transparent!important;
+}
+body button *,body .btn *,body .botao-primario *{color:inherit!important}
+body .btn-secundario,body .botao-secundario,body .btn-filtro-sec,body button.secondary,body .btnCancelar,body .alternador button.ativo{
+  background:var(--surface-3)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important;
+}
+body .botao-perigo,body .btn-perigo{background:var(--danger-soft)!important;color:var(--danger)!important;border-color:var(--border)!important}
+body .erro,body .texto-erro{color:var(--danger)!important}
+body .sucesso,body .texto-sucesso{color:var(--brand-strong)!important}
+body a{color:var(--brand-strong)}
+body .nav-lateral a,body .bottom-nav a,body .menu-inferior a,body .nav-bottom a,body .drawer-menu a{color:var(--muted)!important}
+body .nav-lateral a.active,body .bottom-nav a.active,body .menu-inferior a.active,body .nav-bottom a.active,body .drawer-menu a.active,
+body .nav-lateral a.ativo,body .bottom-nav a.ativo,body .menu-inferior a.ativo,body .nav-bottom a.ativo,body .drawer-menu a.ativo{color:var(--brand-strong)!important}
+body .item-drawer{color:var(--text)!important;background:transparent!important}
+body .item-drawer:hover{background:var(--surface-3)!important}
+body .item-drawer.ativo{background:var(--brand-soft)!important;color:var(--brand-strong)!important}
+
+/* Não recolorir cartões bancários nem marcas (Nubank permanece roxo). */
+body .conta,body .conta-card,body .banco-card,body .cartao-banco{color:#fff!important}
+body .conta *,body .conta-card *,body .banco-card *,body .cartao-banco *{color:inherit}
+body .conta p,body .conta small,body .conta span{color:rgba(255,255,255,.9)!important}
+body .conta.nubank,body .nubank{color:#fff!important}
+
+/* Tela de acesso e controle de visibilidade de senha. */
+body .container .tela{background:var(--surface)!important;color:var(--text)!important}
+body .container .tela p{color:var(--muted)!important}
+body .container .logo-app{object-fit:contain}
+body .link-secundario{color:var(--brand-strong)!important}
+body .campo-senha .toggle-senha{width:40px!important;height:40px!important;min-height:40px!important;top:50%!important;right:2px!important;transform:translateY(-50%)!important;padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;color:var(--muted)!important;border:0!important;border-radius:10px!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+body .campo-senha .toggle-senha:hover{background:var(--surface-3)!important;color:var(--brand-strong)!important}
+body .campo-senha .toggle-senha svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;display:block!important}
+body .campo-senha .toggle-senha .oculto{display:none!important}
+body .oculto{display:none!important}
+@media(prefers-reduced-motion:reduce){html,body,*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* === Correções pontuais da revisão visual === */
+
+/* Superfícies próprias do Dashboard que antes mantinham fundo branco. */
+html[data-theme="dark"] body .bloco-lembretes-dash,
+html[data-theme="dark"] body .bloco-notificacoes,
+html[data-theme="dark"] body .dash-filtro,
+html[data-theme="dark"] body .filtro-periodo,
+html[data-theme="dark"] body .rapido-sheet,
+html[data-theme="dark"] body .rapido-topo,
+html[data-theme="dark"] body .previsao-expandir,
+html[data-theme="dark"] body .previsao-detalhes div,
+html[data-theme="dark"] body .bloco-lembretes-dash .lembrete-dash{
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+html[data-theme="light"] body .bloco-lembretes-dash,
+html[data-theme="light"] body .bloco-notificacoes,
+html[data-theme="light"] body .dash-filtro,
+html[data-theme="light"] body .filtro-periodo,
+html[data-theme="light"] body .rapido-sheet{
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+body .bloco-lembretes-dash *,
+body .bloco-notificacoes *,
+body .dash-filtro *,
+body .filtro-periodo *,
+body .rapido-sheet *,
+body .rapido-topo *{
+  color:inherit;
+}
+body .bloco-lembretes-dash .descricao,
+body .bloco-lembretes-dash p,
+body .bloco-notificacoes p,
+body .dash-filtro summary,
+body .filtro-periodo label,
+body .rapido-sheet label{
+  color:var(--muted)!important;
+}
+html[data-theme="dark"] body .rapido-sheet input,
+html[data-theme="dark"] body .rapido-sheet select,
+html[data-theme="dark"] body .rapido-sheet textarea{
+  background:var(--surface-2)!important;color:var(--text)!important;
+}
+body .previsao-card{
+  background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
+  color:#fff!important;
+}
+body .previsao-card *{color:#fff!important}
+body .previsao-detalhes div{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.16)}
+body .lembrete-dash.hoje{background:color-mix(in srgb,#d97706 16%,var(--surface))!important}
+body .lembrete-dash.atrasado{background:color-mix(in srgb,#dc2626 16%,var(--surface))!important}
+
+/* Preserva a identidade dos cartões bancários: Nubank roxo em qualquer tema. */
+body .conta.cor-0,
+body .bancos-slide-card .conta.cor-0,
+body .nubank,
+body .conta.nubank{
+  background:linear-gradient(135deg,#5b2ca0 0%,#820ad1 52%,#a45de8 100%)!important;
+  background-color:#820ad1!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+body .conta.cor-0 *,
+body .bancos-slide-card .conta.cor-0 *,
+body .nubank *{color:#fff!important}
+
+/* Trilhos e preenchimentos de progresso com contraste claro nos dois temas. */
+body .barra,
+body .progresso-trilho,
+body .progress-track,
+body [role="progressbar"]{
+  background:var(--surface-3)!important;
+  border:1px solid var(--border)!important;
+  border-radius:999px!important;
+  overflow:hidden;
+}
+body .progresso,
+body .progress-fill,
+body .barra .preenchimento,
+body .progress-bar-fill{
+  background:linear-gradient(90deg,#27ae70 0%,#42d392 100%)!important;
+  border-radius:999px!important;
+  min-height:6px;
+}
+html[data-theme="dark"] body .barra,
+html[data-theme="dark"] body .progresso-trilho,
+html[data-theme="dark"] body .progress-track,
+html[data-theme="dark"] body [role="progressbar"]{
+  background:#303a34!important;border-color:#46534b!important;
+}
+html[data-theme="dark"] body .progresso,
+html[data-theme="dark"] body .progress-fill,
+html[data-theme="dark"] body .barra .preenchimento,
+html[data-theme="dark"] body .progress-bar-fill{
+  background:linear-gradient(90deg,#2fc47d 0%,#63e6a7 100%)!important;
+}
+
+/* O seletor Entrada/Saída/Rendimento não herda o estilo genérico dos botões. */
+body .tipo-container{display:flex;gap:12px;flex-wrap:wrap}
+body .tipo-container .tipo{
+  flex:1 1 100px;min-width:0;min-height:54px;height:54px;
+  padding:10px 12px;border:2px solid var(--border)!important;
+  border-radius:14px!important;background:var(--surface-2)!important;
+  color:var(--text)!important;box-shadow:none!important;
+  font-weight:700;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+body .tipo-container .tipo:not(.ativo){background:#f3f6f4!important}
+html[data-theme="dark"] body main.container form#formMovimentacao .tipo-container button.tipo:not(.ativo){
+  background:#1b201e!important;background-color:#1b201e!important;background-image:none!important;
+}
+html[data-theme="light"] body .tipo-container .tipo:not(.ativo){background:#f3f6f4!important}
+body .tipo-container .tipo.entrada{border-color:#239b61!important;color:#239b61!important}
+body .tipo-container .tipo.saida{border-color:#d94b55!important;color:#d94b55!important}
+body .tipo-container .tipo.rendimento{border-color:#c28a24!important;color:#c28a24!important}
+body .tipo-container .tipo.ativo.entrada{
+  background:#16834d!important;border-color:#16834d!important;color:#fff!important;
+  box-shadow:0 0 0 3px rgba(22,131,77,.2)!important;
+}
+body .tipo-container .tipo.ativo.saida{
+  background:#c93643!important;border-color:#c93643!important;color:#fff!important;
+  box-shadow:0 0 0 3px rgba(201,54,67,.2)!important;
+}
+body .tipo-container .tipo.ativo.rendimento{
+  background:#a86e0b!important;border-color:#a86e0b!important;color:#fff!important;
+  box-shadow:0 0 0 3px rgba(168,110,11,.2)!important;
+}
+body .tipo-container .tipo:focus-visible{outline:3px solid var(--brand)!important;outline-offset:2px}
+
+/* Fallback de alta especificidade para os botões não selecionados da tela Adicionar. */
+html[data-theme="dark"] #btnSaida:not(.ativo),
+html[data-theme="dark"] #btnRendimento:not(.ativo){
+  background:#1b201e!important;
+  background-color:#1b201e!important;
+  background-image:none!important;
+}
+html[data-theme="light"] #btnSaida:not(.ativo),
+html[data-theme="light"] #btnRendimento:not(.ativo){
+  background:#f3f6f4!important;
+  background-color:#f3f6f4!important;
+  background-image:none!important;
+}
+
+/* === Revisão transversal: valores, estados pagos e botões de ícone === */
+
+/* Entrada/saída: o fundo do CARD inteiro é verde (entrada) ou vermelho (saída);
+   o número fica branco, sem retângulo próprio em volta. */
+body .valor.entrada,
+body .valor.despesa,
+body .movimentacao .valor.entrada,
+body .movimentacao .valor.despesa,
+body .movimentacaoDia .valor.entrada,
+body .movimentacaoDia .valor.despesa,
+body .resumo-item.entrada strong,
+body .resumo-item.despesa strong,
+body .resumo-item.despesa .valor,
+body .resumo-card.entrada h3,
+body .resumo-card.despesa h3,
+body .card.entrada h3,
+body .card.despesa h3 {
+  background:transparent!important;
+  background-image:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+html body .movimentacao:has(.valor.entrada),
+html body .movimentacaoDia:has(.valor.entrada),
+html body .resumo-item.entrada,
+html body .resumo-card.entrada,
+html body .card.entrada:not(button) {
+  background:linear-gradient(135deg,#126f41,#16834d)!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+html body .movimentacao:has(.valor.despesa),
+html body .movimentacaoDia:has(.valor.despesa),
+html body .resumo-item.despesa,
+html body .resumo-card.despesa,
+html body .card.despesa:not(button) {
+  background:linear-gradient(135deg,#a82836,#c93643)!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+html body .resumo-item.entrada *,
+html body .resumo-item.despesa *,
+html body .resumo-card.entrada *,
+html body .resumo-card.despesa * { color:#fff!important; }
+
+/* Não aplicar o visual de cartão a um texto/valor que reutilize a classe emprestimo. */
+body .movimentacao .emprestimo-cor,
+body .movimentacaoDia .valor.emprestimo,
+body .valor.emprestimo,
+body .movimentacao .valor.emprestimo-cor {
+  display:inline-block;
+  background:transparent!important;
+  color:var(--brand-strong)!important;
+  -webkit-text-fill-color:var(--brand-strong)!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+
+/* O cartão pago continua legível; não reduzir a opacidade de todo o conteúdo. */
+body .cardLembrete.pago { opacity:1!important; }
+body .cardLembrete.pago .infoLembrete h3,
+body .cardLembrete.pago .infoLembrete p { opacity:1!important; }
+body .selo.pago {
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  padding:5px 12px!important;
+  background:#16834d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #16834d!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+body .btnPagarLembrete.desfazer {
+  background:#16834d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #16834d!important;
+  opacity:1!important;
+}
+
+/* Ícones de editar/excluir: manter a área clicável, retirar quadrado, borda e sombra. */
+body .acoesMov button,
+body .acoesMovDia button,
+body .acoesMovDia .btnEditarDia,
+body .acoesMovDia .btnExcluirDia,
+body .meta-acoes button,
+body .orcamento-acoes button,
+body .categoria-acoes button,
+body .compra-acoes button,
+body .acoesLembreteCard button.icone,
+body .acoes-editor button,
+body button.btn-remover,
+body button.btnEditarLembrete,
+body button.btnExcluirLembrete,
+body button.btnEditar,
+body button.btnExcluir,
+body button.meta-editar,
+body button.meta-excluir,
+body button.orcamento-editar,
+body button.orcamento-excluir,
+body button.categoria-editar,
+body button.categoria-excluir,
+body button.compra-editar,
+body button.compra-excluir,
+body button.conta-excluir {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline-offset:3px;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  min-width:0;
+}
+body .acoesMov button:hover,
+body .acoesMovDia button:hover,
+body .acoesMovDia .btnEditarDia:hover,
+body .acoesMovDia .btnExcluirDia:hover,
+body .meta-acoes button:hover,
+body .orcamento-acoes button:hover,
+body .categoria-acoes button:hover,
+body .compra-acoes button:hover,
+body .acoesLembreteCard button.icone:hover,
+body .acoes-editor button:hover,
+body button.btn-remover:hover,
+body button.btnEditarLembrete:hover,
+body button.btnExcluirLembrete:hover,
+body button.btnEditar:hover,
+body button.btnExcluir:hover,
+body button.meta-editar:hover,
+body button.meta-excluir:hover,
+body button.orcamento-editar:hover,
+body button.orcamento-excluir:hover,
+body button.categoria-editar:hover,
+body button.categoria-excluir:hover,
+body button.compra-editar:hover,
+body button.compra-excluir:hover,
+body button.conta-excluir:hover {
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  opacity:1!important;
+}
+
+/* Botões e selos de estado precisam permanecer legíveis nos dois temas. */
+body .btnPagarLembrete,
+body .btnPagarLembrete.desfazer { color:#fff!important; -webkit-text-fill-color:#fff!important; }
+html[data-theme="dark"] body .selo.pago { background:#16834d!important; color:#fff!important; }
+html[data-theme="light"] body .selo.pago { background:#16834d!important; color:#fff!important; }
+
+
+/* === Correção v58: previsão, lembretes e orçamentos === */
+
+/* Previsão (Dashboard): sem retângulo escuro no tema preto; detalhes em vidro translúcido. */
+html[data-theme] body .previsao-card .previsao-expandir{
+  background:transparent!important;
+  border-color:rgba(255,255,255,.22)!important;
+  box-shadow:none!important;
+}
+html[data-theme] body .previsao-card .previsao-detalhes div{
+  background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  color:#fff!important;
+}
+html[data-theme] body .previsao-card .previsao-expandir>summary,
+html[data-theme] body .previsao-card .previsao-expandir>summary::after{color:#fff!important;background:transparent!important}
+
+/* Lembretes do Dashboard: data e título legíveis em ambos os temas. */
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash{
+  background:var(--surface-2)!important;
+  border:1px solid var(--border)!important;
+  border-left:5px solid var(--brand-strong)!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash.hoje{
+  background:color-mix(in srgb,#d97706 16%,var(--surface))!important;
+  border-left-color:#d97706!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash.atrasado{
+  background:color-mix(in srgb,#dc2626 16%,var(--surface))!important;
+  border-left-color:#dc2626!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash h3,
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash strong{
+  color:var(--text)!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash p{
+  color:var(--text)!important;
+  opacity:.82;
+  font-weight:600;
+}
+
+/* Orçamentos: caixas "Hoje / Próximos 7 dias" e selo do mês legíveis (texto branco em vidro translúcido). */
+html[data-theme] body .orcamento .orcamento-mes{
+  background:rgba(255,255,255,.22)!important;
+  border:1px solid rgba(255,255,255,.35);
+  color:#fff!important;
+  font-weight:700;
+}
+html[data-theme] body .orcamento .limite-bloco{
+  background:rgba(0,0,0,.22)!important;
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff!important;
+}
+html[data-theme] body .orcamento .limite-bloco *{color:#fff!important}
+html[data-theme] body .orcamento .limite-bloco .limite-rotulo,
+html[data-theme] body .orcamento .limite-bloco .limite-datas{opacity:.92}
+html[data-theme] body .orcamento .limite-valor.zerado{color:#ffd0d4!important}
+html[data-theme] body .orcamento .orcamento-limites{border-top-color:rgba(255,255,255,.28)!important}
+
+/* Relatórios: .resumo-card é pego pela regra genérica [class*="-card"]; precisa de mais especificidade. */
+html body [class*="-card"].resumo-card.entrada:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form){
+  background:linear-gradient(135deg,#126f41,#16834d)!important;
+}
+html body [class*="-card"].resumo-card.despesa:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form){
+  background:linear-gradient(135deg,#a82836,#c93643)!important;
+}
+
+/* === Correção v59: selo Pendente (Calendário) e tela de login === */
+
+/* Selo "Pendente / A receber": âmbar sólido com texto branco, legível nos dois temas. */
+html[data-theme] body .selo.pendente{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  padding:5px 12px!important;
+  background:#b45309!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #d97706!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+
+/* Login/cadastro: o formulário não cria um retângulo próprio; o card externo é o único contorno. */
+html[data-theme] body .container .tela{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+html[data-theme="dark"] body .container:has(> .tela){
+  background:var(--surface)!important;
+  border:1px solid var(--border);
+  box-shadow:none!important;
+}
+
+
+/* === Correção v60: varredura geral de contraste nos dois temas === */
+
+/* Botões em tons de verde-menta no tema escuro: fundo mais fechado para o texto branco ficar legível. */
+html[data-theme="dark"] body .tag-reserva,
+html[data-theme="dark"] body .tag-emprestimo,
+html[data-theme="dark"] body .chip.te-deve,
+html[data-theme="dark"] body .btn-meta-salvar,
+html[data-theme="dark"] body .limite-chip.ativo,
+html[data-theme="dark"] body .btn-ver-todos{
+  background:var(--btn-b)!important;color:#fff!important;
+}
+body .tag-resgate{background:#b45309!important;color:#fff!important}
+
+/* Campos dentro de cartões verdes: sempre superfície neutra com texto do tema (nunca branco sobre claro). */
+html[data-theme] body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(#_x),
+html[data-theme] body select:not(#_x),
+html[data-theme] body textarea:not(#_x){
+  color:var(--text)!important;
+  -webkit-text-fill-color:var(--text);
+}
+html[data-theme] body .meta-simulacao-campo span:not(#_x){color:var(--muted)!important}
+html[data-theme] body .meta-simulacao:not(#_x){
+  background:rgba(0,0,0,.2)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+}
+html[data-theme] body .meta-simulacao-campo:not(#_x){
+  background:var(--surface-2)!important;
+  border-color:var(--border)!important;
+}
+html[data-theme] body .meta-simulacao-campo input:not(#_x){background:transparent!important}
+
+/* Mini-cards "Hoje / 7 dias / Mês" do Controle: vidro translúcido, texto branco. */
+html[data-theme] body .gasto-fixo:not(#_x){
+  background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.2);
+}
+html[data-theme] body .gasto-fixo *:not(#_x){color:#fff!important}
+
+/* Estados vazios seguem o tema (antes ficavam brancos no escuro). */
+html[data-theme] body .vazio:not(#_x){
+  background:var(--surface)!important;
+  color:var(--muted)!important;
+  border:1px solid var(--border);
+}
+
+/* Cartões de conta: mesmo matiz de cada banco, um pouco mais fechado para o texto branco. */
+body .conta.cor-1,html body .bancos-slide-card .conta.cor-1{background:linear-gradient(135deg,#c94407,#e05a0e)!important}
+body .conta.cor-3,html body .bancos-slide-card .conta.cor-3{background:linear-gradient(135deg,#10773a,#168f40)!important}
+body .conta.cor-5,html body .bancos-slide-card .conta.cor-5{background:linear-gradient(135deg,#0d7a43,#1f9d5c)!important}
+body .conta.cor-7,html body .bancos-slide-card .conta.cor-7{background:linear-gradient(135deg,#8a5205,#a86c08)!important}
+body .conta *{text-shadow:0 1px 2px rgba(0,0,0,.28)}
+
+/* Seletor de tipo (Adicionar): cores de texto escuras o bastante no tema claro. */
+html[data-theme="light"] body .tipo-container .tipo.entrada:not(.ativo){color:#16834d!important}
+html[data-theme="light"] body .tipo-container .tipo.saida:not(.ativo){color:#c93643!important}
+html[data-theme="light"] body .tipo-container .tipo.rendimento:not(.ativo){color:#8f6208!important}
+
+/* Textos auxiliares claros demais no tema claro. */
+html[data-theme="light"] body .saldoBanco strong{color:var(--brand-strong)!important}
+html[data-theme="light"] body main p[style*="#aaa"],
+html[data-theme="light"] body p[style*="#aaa"]{color:var(--muted)!important}
+
+/* Menu lateral (topo) e botão de tema ativo: mesmo verde fechado dos demais botões. */
+html[data-theme] body .drawer-topo{background:linear-gradient(135deg,var(--btn-b),var(--btn-a))!important;color:#fff!important}
+html[data-theme] body .drawer-topo *{color:#fff!important}
+html[data-theme] body .tema-config .tema-opcoes button[data-theme-choice].tema-ativo{
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b))!important;color:#fff!important;
+}
+/* Detalhes do Controle de gastos: vidro translúcido igual aos mini-cards. */
+html[data-theme] body .gasto-detalhe:not(#_x){
+  background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.2);
+}
+html[data-theme] body .gasto-detalhe *:not(#_x){color:#fff!important}
+
+/* Sem "rebarbas": sombra do saldo cortada pelo carrossel e fundo verde atrás dos botões de ação. */
+html[data-theme] body .financeiro-slide .card-principal:not(#_x){box-shadow:none!important}
+html[data-theme] body .cards-resumo:not(.dash-resumo-completo .cards-resumo):not(#_x){
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+
+/* Calendário: células em vidro translúcido; hoje com contorno branco; dia selecionado em branco. */
+html[data-theme] body .dia-cel:not(#_x){
+  background:rgba(255,255,255,.13)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+}
+html[data-theme] body .dia-cel.dia-hoje:not(#_x){border:2px solid #fff!important}
+html[data-theme] body .dia-cel.dia-selecionado:not(#_x){background:#fff!important;border-color:#fff!important}
+html[data-theme] body .dia-cel.dia-selecionado .numero-dia:not(#_x){color:#14573a!important;font-weight:700}
+html[data-theme] body .dia-cel.dia-selecionado .ponto:not(#_x){background:#14573a!important}
+html[data-theme] body .dia-cel.dia-selecionado .ponto.despesa:not(#_x){background:#c93643!important}
+html[data-theme] body .dia-cel.dia-selecionado .ponto.rendimento:not(#_x){background:#a86e0b!important}
+/* Selo "Pago": pílula branca com texto verde escuro (aparecia verde sobre verde). */
+html[data-theme] body .selo.pago:not(#_x){
+  background:#fff!important;color:#0f6b3d!important;-webkit-text-fill-color:#0f6b3d!important;border:1px solid #fff!important;
+}
+
+/* === Abas e chips: o selecionado precisa se diferenciar do não selecionado === */
+/* Sobre superfície neutra (página/formulário): inativo neutro, ativo verde. */
+html[data-theme] body .aba:not(.ativa):not(#_x),
+html[data-theme] body .filtro-gasto-chip:not(.ativo):not(#_x),
+html[data-theme] body .limite-chip:not(.ativo):not(#_x){
+  background:var(--surface-3)!important;
+  color:var(--text)!important;
+  -webkit-text-fill-color:var(--text);
+  border:1px solid var(--border)!important;
+  box-shadow:none!important;
+}
+html[data-theme] body .aba.ativa:not(#_x),
+html[data-theme] body .filtro-gasto-chip.ativo:not(#_x),
+html[data-theme] body .limite-chip.ativo:not(#_x){
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b))!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff;
+  border:1px solid transparent!important;
+}
+/* Sobre o cartão verde do Controle: inativo em vidro, ativo em branco. */
+html[data-theme] body .bloco-gastos .filtro-gasto-chip:not(.ativo):not(#_x){
+  background:rgba(255,255,255,.14)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff;
+  border:1px solid rgba(255,255,255,.28)!important;
+}
+html[data-theme] body .bloco-gastos .filtro-gasto-chip.ativo:not(#_x){
+  background:#fff!important;
+  color:#14573a!important;-webkit-text-fill-color:#14573a;
+  border:1px solid #fff!important;
+}
+/* Linhas de categoria (Controle) são botões só para expandir: sem fundo de botão. */
+html[data-theme] body .linha-categoria-botao:not(#_x){
+  background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;
+}
+/* Faixa atrás das abas e do filtro de período: sem retângulo próprio. */
+html[data-theme] body .abas:not(#_x){
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+html[data-theme] body .filtro-periodo:has(.limite-chips):not(#_x){
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+/* Botões de ação dentro de cartões verdes no tema claro: vidro escuro para se destacarem do fundo. */
+html[data-theme="light"] body .meta .btnAporte:not(#_x),
+html[data-theme="light"] body .meta .btnRendimentoMeta:not(#_x),
+html[data-theme="light"] body .orcamento .btn-dias:not(#_x),
+html[data-theme="light"] body .emprestimo .btnRegistrar:not(#_x),
+html[data-theme="light"] body .emprestimo .btnPerdoar:not(#_x),
+html[data-theme="light"] body .cardLembrete .btnPagarLembrete:not(.desfazer):not(#_x),
+html[data-theme="light"] body .cardLembrete .btnPularMes:not(#_x){
+  background:rgba(0,0,0,.24)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  color:#fff!important;
+}
+/* Parcelas: sublinhado dos títulos de grupo segue o tema (era branco no escuro). */
+html[data-theme] body .grupo h3:not(#_x){border-bottom:2px solid var(--border)!important}
+html[data-theme="light"] body .card:not(.card-form) .botao-primario:not(#_x),
+html[data-theme="light"] body .bloco .botao-primario:not(#_x){
+  background:rgba(0,0,0,.24)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  color:#fff!important;
+}
