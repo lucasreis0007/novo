@@ -46,6 +46,8 @@ const listaLembretesDia = document.getElementById("listaLembretesDia");
 
 const lembreteTitulo = document.getElementById("lembreteTitulo");
 const lembreteValor = document.getElementById("lembreteValor");
+const campoEscopoValorLembrete = document.getElementById("campoEscopoValorLembrete");
+const lembreteEscopoValor = document.getElementById("lembreteEscopoValor");
 const lembreteRecorrente = document.getElementById("lembreteRecorrente");
 const lembreteObservacao = document.getElementById("lembreteObservacao");
 const lembreteInicio = document.getElementById("lembreteInicio");
@@ -268,6 +270,20 @@ function chaveOcorrencia(lembrete, dataISO) {
 
     const [ano, mes] = dataISO.split("-");
     return `${ano}-${mes}`;
+}
+
+// Valor efetivo da ocorrência: primeiro usa valor específico do mês;
+// caso contrário, aplica o reajuste mais recente válido e depois o valor base.
+function valorDaOcorrencia(lembrete, dataISO) {
+    const mes = dataISO.slice(0, 7);
+    const especificos = lembrete.valoresPorMes || {};
+    if (Object.prototype.hasOwnProperty.call(especificos, mes)) {
+        return Number(especificos[mes]) || 0;
+    }
+    const reajustes = (lembrete.reajustes || [])
+        .filter(r => r && r.aPartirDe <= mes && Number.isFinite(Number(r.valor)))
+        .sort((a, b) => a.aPartirDe.localeCompare(b.aPartirDe));
+    return Number(reajustes.length ? reajustes[reajustes.length - 1].valor : lembrete.valor) || 0;
 }
 
 function lembretesDoDia(dataISO) {
@@ -545,7 +561,7 @@ async function marcarComoPago(lembrete, dataISO) {
     // ---- Pagar / receber: cria o lançamento ----
     const receber = ehLembreteReceber(lembrete);
 
-    let valor = Number(lembrete.valor) || 0;
+    let valor = Number(valorDaOcorrencia(lembrete, dataISO)) || 0;
     let banco = lembrete.banco || "";
     let categoria = lembrete.categoria || "";
 
@@ -942,6 +958,8 @@ function fecharPainelLembrete() {
     lembreteEditandoId = null;
     lembreteTitulo.value = "";
     lembreteValor.value = "";
+    campoEscopoValorLembrete.style.display = "none";
+    lembreteEscopoValor.value = "mes";
     lembreteObservacao.value = "";
     lembreteRecorrente.checked = true;
     lembreteInicio.value = "";
@@ -957,7 +975,11 @@ function abrirEdicaoLembrete(lembrete) {
     lembreteEditandoId = lembrete.id;
 
     lembreteTitulo.value = lembrete.titulo;
-    lembreteValor.value = lembrete.valor || "";
+    lembreteValor.value = lembrete.recorrente
+        ? valorDaOcorrencia(lembrete, diaSelecionadoISO)
+        : (lembrete.valor || "");
+    campoEscopoValorLembrete.style.display = lembrete.recorrente ? "" : "none";
+    lembreteEscopoValor.value = "mes";
     lembreteObservacao.value = lembrete.observacao || "";
     lembreteRecorrente.checked = lembrete.recorrente;
 
@@ -1019,7 +1041,7 @@ function renderizarLembretesDia() {
         card.innerHTML = `
             <div class="infoLembrete">
                 <h3>${lembrete.tipoLembrete === "receber" ? "💰" : ehParcelado(lembrete) ? "🛍️" : "🔔"} ${tituloComParcela(lembrete, diaSelecionadoISO)}</h3>
-                ${lembrete.valor ? `<p>${formatarMoeda(lembrete.valor)}</p>` : ""}
+                ${valorDaOcorrencia(lembrete, diaSelecionadoISO) ? `<p>${formatarMoeda(valorDaOcorrencia(lembrete, diaSelecionadoISO))}</p>` : ""}
                 <p>${ehParcelado(lembrete)
                     ? `Compra parcelada · última parcela em ${formatarDataBrLembrete(lembrete.dataFim)}`
                     : lembrete.recorrente
@@ -1173,7 +1195,24 @@ btnSalvarLembrete.addEventListener("click", async () => {
 
         if (lembrete) {
             lembrete.titulo = titulo;
-            lembrete.valor = valor;
+            // Ao editar lembrete mensal já existente, salva o valor por ocorrência
+            // ou cria um reajuste a partir do mês selecionado, sem alterar meses passados.
+            if (lembrete.recorrente && recorrente) {
+                const mesSelecionado = diaSelecionadoISO.slice(0, 7);
+                if (lembreteEscopoValor.value === "futuros") {
+                    lembrete.reajustes = (lembrete.reajustes || [])
+                        .filter(r => r.aPartirDe < mesSelecionado);
+                    lembrete.reajustes.push({ aPartirDe: mesSelecionado, valor });
+                    lembrete.valoresPorMes = Object.fromEntries(
+                        Object.entries(lembrete.valoresPorMes || {}).filter(([mes]) => mes < mesSelecionado)
+                    );
+                } else {
+                    lembrete.valoresPorMes = lembrete.valoresPorMes || {};
+                    lembrete.valoresPorMes[mesSelecionado] = valor;
+                }
+            } else {
+                lembrete.valor = valor;
+            }
             lembrete.observacao = observacao;
             lembrete.recorrente = recorrente;
 
