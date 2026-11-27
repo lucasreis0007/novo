@@ -167,6 +167,43 @@ body{
     font-weight:bold;
 }
 
+/* Carrossel financeiro interativo */
+.financeiro-carousel{
+    width:100%;
+    margin:0 0 18px;
+    overflow:hidden;
+}
+.financeiro-carousel-trilho{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    touch-action:pan-x pan-y;
+}
+.financeiro-carousel-trilho::-webkit-scrollbar{display:none;}
+.financeiro-slide{
+    flex:0 0 100%;
+    min-width:0;
+    scroll-snap-align:center;
+    scroll-snap-stop:always;
+    padding:2px 1px;
+}
+.financeiro-slide .card-principal{margin:0;min-height:150px;display:flex;flex-direction:column;justify-content:center;}
+.financeiro-slide .card-principal h1{font-size:clamp(26px,7vw,38px);overflow-wrap:anywhere;}
+.carousel-dica{margin-top:15px;font-size:12px;opacity:.78;}
+.financeiro-carousel-controles{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 0 2px;}
+.financeiro-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#cbd5e1;cursor:pointer;transition:width .2s,background .2s;}
+.financeiro-dot.ativo{width:22px;border-radius:8px;background:#4f46e5;}
+.financeiro-slide-bancos .bancos-slide-card{padding:18px;}
+.bancos-slide-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-weight:700;}
+.bancos-slide-topo a{color:white;font-size:12px;text-decoration:underline;white-space:nowrap;}
+.bancos-slide-card .contas{margin:0;padding-bottom:4px;}
+.bancos-slide-card .conta{min-width:190px;box-shadow:0 5px 14px rgba(0,0,0,.12);}
+.bancos-slide-card .vazio{background:rgba(255,255,255,.14);color:white;box-shadow:none;padding:18px;}
+.bancos-slide-card .vazio h2{font-size:16px;}
+
 .card-principal{
     color:white;
     border-radius:20px;
