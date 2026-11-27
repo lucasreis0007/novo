@@ -41,11 +41,17 @@ function atualizarResumo(inicio, fim) {
 
     const filtrando = Boolean(inicio || fim);
 
+    const hojeResumo = new Date();
+    const hojeResumoISO = `${hojeResumo.getFullYear()}-${String(hojeResumo.getMonth() + 1).padStart(2, "0")}-${String(hojeResumo.getDate()).padStart(2, "0")}`;
+
     const lista = movimentacoes.filter(mov => {
 
-        if (!filtrando) return true;
-
         const dia = mov.data || "";
+
+        // Sem filtro, lançamentos futuros não alteram saldo/patrimônio disponível
+        // antes da data prevista. Eles passam a contar quando chega o dia.
+        if (!filtrando && dia && dia > hojeResumoISO) return false;
+        if (!filtrando) return true;
 
         if (inicio && dia < inicio) return false;
         if (fim && dia > fim) return false;
