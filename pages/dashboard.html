@@ -78,24 +78,41 @@
         </div>
     </details>
 
-    <!-- Patrimônio -->
-
-    <section class="card-principal patrimonio patrimonio-secundario">
-
-        <span id="rotuloPatrimonio">💎 Patrimônio Total</span>
-
-        <h1 id="patrimonioTotal">R$ 0,00</h1>
-
-    </section>
-
-    <!-- Saldo -->
-
-    <section class="card-principal saldo">
-
-        <span id="rotuloSaldo">💳 Saldo Disponível</span>
-
-        <h1 id="saldoDisponivel">R$ 0,00</h1>
-
+    <!-- Carrossel financeiro: deslize para ver saldo, patrimônio e bancos -->
+    <section class="financeiro-carousel" aria-label="Resumo financeiro" id="financeiroCarousel">
+        <div class="financeiro-carousel-trilho" id="financeiroTrilho">
+            <article class="financeiro-slide">
+                <section class="card-principal saldo">
+                    <span id="rotuloSaldo">💳 Saldo Disponível</span>
+                    <h1 id="saldoDisponivel">R$ 0,00</h1>
+                    <p class="carousel-dica">Deslize para ver seu patrimônio →</p>
+                </section>
+            </article>
+            <article class="financeiro-slide">
+                <section class="card-principal patrimonio patrimonio-secundario">
+                    <span id="rotuloPatrimonio">💎 Patrimônio Total</span>
+                    <h1 id="patrimonioTotal">R$ 0,00</h1>
+                    <p class="carousel-dica">Deslize para ver suas contas →</p>
+                </section>
+            </article>
+            <article class="financeiro-slide financeiro-slide-bancos">
+                <section class="card-principal bancos-slide-card">
+                    <div class="bancos-slide-topo">
+                        <span>🏦 Contas dos bancos</span>
+                        <a href="bancos.html">Gerenciar</a>
+                    </div>
+                    <div class="contas" id="listaContas">
+                        <!-- Contas geradas pelo dashboard.js -->
+                    </div>
+                    <p class="carousel-dica">Deslize nos cartões para ver suas contas</p>
+                </section>
+            </article>
+        </div>
+        <div class="financeiro-carousel-controles" aria-label="Navegação do resumo financeiro">
+            <button type="button" class="financeiro-dot ativo" data-slide="0" aria-label="Ver saldo disponível" aria-current="true"></button>
+            <button type="button" class="financeiro-dot" data-slide="1" aria-label="Ver patrimônio total"></button>
+            <button type="button" class="financeiro-dot" data-slide="2" aria-label="Ver cartões dos bancos"></button>
+        </div>
     </section>
 
     <!-- Previsão financeira do mês -->
@@ -244,18 +261,6 @@
             Ver todos →
         </button>
 
-    </section>
-
-    <!-- Contas -->
-
-    <section class="titulo">
-
-        <h2>💳 Contas</h2>
-
-    </section>
-
-    <section class="contas" id="listaContas">
-        <!-- Contas aparecerão aqui, geradas pelo dashboard.js -->
     </section>
 
     <!-- Metas -->
