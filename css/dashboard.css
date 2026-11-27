@@ -924,3 +924,41 @@ body{
     .previsao-detalhes span{font-size:10px;}
     .previsao-detalhes strong{font-size:12px;}
 }
+
+/* Dashboard minimalista: detalhes recolhidos por padrão, sem apagar recursos */
+.patrimonio-secundario{display:none;}
+.dash-filtro{padding:11px 14px;margin-bottom:14px;}
+.dash-filtro>summary,
+.dash-resumo-completo>summary,
+.previsao-expandir>summary{
+    cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#475569;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.dash-filtro>summary::-webkit-details-marker,
+.dash-resumo-completo>summary::-webkit-details-marker,
+.previsao-expandir>summary::-webkit-details-marker{display:none;}
+.dash-filtro>summary::after,
+.dash-resumo-completo>summary::after,
+.previsao-expandir>summary::after{content:"＋";font-size:17px;color:#64748B;}
+.dash-filtro[open]>summary::after,
+.dash-resumo-completo[open]>summary::after,
+.previsao-expandir[open]>summary::after{content:"−";}
+.filtro-conteudo{padding-top:12px;}
+.dash-resumo-completo{margin:0 0 18px;padding:12px 14px;background:#fff;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.045);}
+.dash-resumo-completo .cards-resumo{margin:12px 0 2px;gap:10px;}
+.dash-resumo-completo .card{padding:13px;border-radius:13px;box-shadow:none;border:1px solid #EEF2F7;}
+.dash-resumo-completo .card h3{font-size:19px;}
+.previsao-card{padding:17px 18px;margin-bottom:17px;border-radius:17px;box-shadow:none;}
+.previsao-card h2{font-size:29px;margin:8px 0 12px;}
+.previsao-expandir{border-top:1px solid rgba(255,255,255,.22);padding-top:10px;}
+.previsao-expandir>summary{color:#fff;font-size:12px;opacity:.92;}
+.previsao-expandir>summary::after{color:#fff;}
+.previsao-detalhes{margin-top:10px;}
+.previsao-nota{margin-bottom:0;}
+.container>.titulo{margin:20px 0 10px;}
+.container>.titulo h2{font-size:17px;}
+.gasto-resumo-card{padding:17px;border-radius:16px;box-shadow:none;}
+@media(max-width:480px){
+    .dash-resumo-completo .cards-resumo{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .previsao-card h2{font-size:26px;}
+}
