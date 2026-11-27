@@ -103,6 +103,15 @@
                 <input type="number" id="lembreteValor" step="0.01" min="0" placeholder="0,00">
             </div>
 
+            <div class="campoLembrete" id="campoEscopoValorLembrete" style="display:none">
+                <label>Aplicar valor alterado</label>
+                <select id="lembreteEscopoValor">
+                    <option value="mes">Somente este mês</option>
+                    <option value="futuros">Este mês e os próximos</option>
+                </select>
+                <p class="dicaLembrete">O valor dos outros meses anteriores não será alterado.</p>
+            </div>
+
             <div class="campoLembrete" id="campoLembreteBanco">
                 <label>Conta (de onde sai quando pagar)</label>
                 <select id="lembreteBanco">
