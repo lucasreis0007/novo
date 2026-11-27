@@ -186,17 +186,28 @@ function atualizarResumo(inicio, fim) {
     // Metas: sem filtro, é o que está guardado hoje em cada meta. Com
     // filtro, é quanto entrou (aportes) menos o que saiu (retiradas) no
     // período.
+    const metasSalvasResumo = JSON.parse(localStorage.getItem("metas") || "[]");
     const totalMetas = filtrando
         ? lista.reduce((soma, mov) => {
-            if (mov.natureza === "Meta" || mov.natureza === "RendimentoMeta") return soma + Number(mov.valor);
-            if (mov.natureza === "Transferência" && mov.metaId) return soma - Number(mov.valor);
+            if (mov.natureza === "Meta" || mov.natureza === "RendimentoMeta") return soma + Number(mov.valor || 0);
+            if (mov.natureza === "Transferência" && mov.metaId) return soma - Number(mov.valor || 0);
             return soma;
         }, 0)
-        : (JSON.parse(localStorage.getItem("metas")) || [])
-            .reduce((soma, meta) => soma + Number(meta.valorAtual || 0), 0);
+        : (Array.isArray(metasSalvasResumo) ? metasSalvasResumo : Object.values(metasSalvasResumo || {}))
+            .reduce((soma, meta) => soma + (Number(meta?.valorAtual) || 0), 0);
 
+    // Patrimônio inclui explicitamente o dinheiro guardado nas metas.
+    // Aporte em meta já foi descontado do saldo disponível; somamos aqui
+    // o saldo atual de cada meta para não deixar esse dinheiro de fora.
     patrimonioTotal =
         saldoDisponivel + reservas + investimentos + totalMetas + emprestimosLiquido;
+
+    const detalhePatrimonio = document.getElementById("detalhePatrimonio");
+    if (detalhePatrimonio) {
+        detalhePatrimonio.textContent = filtrando
+            ? "Variação no período selecionado"
+            : `Inclui ${moeda(totalMetas)} guardados nas metas`;
+    }
 
     // Cards "A receber" / "A pagar": situação de hoje, sem o filtro de período.
     const totaisEmp = totaisEmprestimos(movimentacoes);
