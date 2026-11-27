@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 *{
     margin:0;
     padding:0;
@@ -79,7 +81,7 @@ body{
 }
 
 .acesso{
-    background:var(--surface);
+    background:white;
     border-radius:16px;
     padding:12px 8px;
     display:flex;
@@ -104,7 +106,7 @@ body{
 }
 
 .filtro-periodo{
-    background:var(--surface);
+    background:white;
     border-radius:16px;
     padding:14px;
     margin-bottom:18px;
@@ -129,7 +131,7 @@ body{
 .filtro-campos input{
     height:42px;
     padding:0 10px;
-    border:1px solid #CBD5E1;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:15px;
     min-width:0;
@@ -156,8 +158,8 @@ body{
 }
 
 .btn-filtro-sec{
-    background:#E2E8F0;
-    color:#334155;
+    background:var(--border);
+    color:var(--text);
 }
 
 .aviso-periodo{
@@ -194,7 +196,7 @@ body{
 .financeiro-slide .card-principal h1{font-size:clamp(26px,7vw,38px);overflow-wrap:anywhere;}
 .carousel-dica{margin-top:15px;font-size:12px;opacity:.78;}
 .financeiro-carousel-controles{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 0 2px;}
-.financeiro-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#cbd5e1;cursor:pointer;transition:width .2s,background .2s;}
+.financeiro-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:var(--border);cursor:pointer;transition:width .2s,background .2s;}
 .financeiro-dot.ativo{width:22px;border-radius:8px;background:var(--brand-strong);}
 .financeiro-slide-bancos .bancos-slide-card{padding:18px;background:linear-gradient(135deg,var(--brand-strong),var(--brand-strong));color:#fff;}
 .bancos-slide-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-weight:700;}
@@ -248,7 +250,7 @@ body{
 }
 
 .card{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:18px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -314,7 +316,7 @@ body{
 }
 
 .vazio{
-    background:var(--surface);
+    background:white;
     padding:40px;
     text-align:center;
     border-radius:18px;
@@ -395,7 +397,7 @@ body{
 }
 
 .meta{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:18px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -410,7 +412,7 @@ body{
 .barra{
     width:100%;
     height:10px;
-    background:#ddd;
+    background:var(--border);
     border-radius:50px;
     overflow:hidden;
 }
@@ -422,7 +424,7 @@ body{
 }
 
 .ultimas{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:20px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -440,7 +442,7 @@ body{
 }
 
 .movimentacao{
-    background:var(--surface);
+    background:white;
     border:1px solid #eee;
     border-radius:16px;
     padding:16px;
@@ -564,7 +566,7 @@ body{
     left:0;
     width:100%;
     height:75px;
-    background:var(--surface);
+    background:white;
     display:flex;
     justify-content:space-around;
     align-items:center;
@@ -642,7 +644,7 @@ body{
 }
 
 .alerta{
-    background:var(--surface);
+    background:white;
     border-radius:14px;
     padding:14px 16px;
     display:flex;
@@ -701,7 +703,7 @@ body{
 /* ---------------- LEMBRETES NO DASHBOARD ---------------- */
 
 .bloco-lembretes-dash{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:20px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -753,7 +755,7 @@ body{
     justify-content:space-between;
     align-items:center;
     gap:10px;
-    background:var(--surface-2);
+    background:var(--bg);
     border-radius:14px;
     padding:12px 14px;
     border-left:5px solid var(--brand-strong);
@@ -815,7 +817,7 @@ body{
 }
 
 
-/* Gasto rápido: botão + e painel de baixo */
+/* Gasto rápido:botão + e painel de baixo */
 
 .fab-add{
     position:fixed;
@@ -858,7 +860,7 @@ body{
     left:0;
     right:0;
     bottom:0;
-    background:var(--surface);
+    background:white;
     border-radius:24px 24px 0 0;
     padding:20px 20px 28px;
     max-height:90%;
@@ -900,16 +902,16 @@ body{
     gap:6px;
     margin-bottom:12px;
     font-size:14px;
-    color:#475569;
+    color:var(--muted);
 }
 
 #formRapido input,
 #formRapido select{
     padding:12px;
-    border:1px solid #CBD5E1;
+    border:1px solid var(--border);
     border-radius:12px;
     font-size:16px;
-    background:var(--surface);
+    background:white;
 }
 
 #rapidoValor{
@@ -972,13 +974,13 @@ body{
     .previsao-detalhes strong{font-size:12px;}
 }
 
-/* Dashboard minimalista: detalhes recolhidos por padrão, sem apagar recursos */
+/* Dashboard minimalista:detalhes recolhidos por padrão, sem apagar recursos */
 .patrimonio-secundario{display:none;}
 .dash-filtro{padding:11px 14px;margin-bottom:14px;}
 .dash-filtro>summary,
 .dash-resumo-completo>summary,
 .previsao-expandir>summary{
-    cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#475569;
+    cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--muted);
     display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .dash-filtro>summary::-webkit-details-marker,

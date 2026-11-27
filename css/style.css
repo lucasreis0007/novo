@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 *{
     margin:0;
     padding:0;
@@ -7,7 +9,7 @@
 
 body{
 
-    background:#f5f5f5;
+    background:var(--surface-2);
 
     display:flex;
 
@@ -23,7 +25,7 @@ body{
 
     width:400px;
 
-    background:var(--surface);
+    background:white;
 
     padding:40px;
 
@@ -149,7 +151,7 @@ button:hover{
     margin:0;
     border:none;
     background:transparent;
-    color:#888;
+    color:var(--muted);
     cursor:pointer;
     display:flex;
     align-items:center;

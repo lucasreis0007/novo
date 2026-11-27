@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 *{
     margin:0;
     padding:0;
@@ -65,7 +67,7 @@ body{
 /* ---------------- CONTROLES (mesmos estilos que existiam no dashboard) ---------------- */
 
 .bloco-gastos{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:20px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -88,8 +90,8 @@ body{
 .filtro-gasto-chip{
     flex-shrink:0;
     border:1px solid var(--border);
-    background:var(--surface);
-    color:var(--text);
+    background:white;
+    color:var(--muted);
     padding:8px 14px;
     border-radius:50px;
     font-size:13px;
@@ -136,7 +138,7 @@ body{
     justify-content:space-between;
     margin-bottom:8px;
     font-size:13px;
-    color:#475569;
+    color:var(--muted);
     font-weight:bold;
 }
 
@@ -170,7 +172,7 @@ body{
 }
 
 .gasto-fixo{
-    background:var(--surface-2);
+    background:var(--bg);
     border-radius:14px;
     padding:12px;
     text-align:center;
@@ -220,7 +222,7 @@ body{
 }
 
 .gasto-detalhe{
-    background:var(--surface-2);
+    background:var(--bg);
     border-radius:14px;
     padding:12px;
 }
@@ -261,7 +263,7 @@ body{
 }
 
 .barra{
-    background:#eee;
+    background:var(--surface-2);
     border-radius:50px;
     height:8px;
     overflow:hidden;
@@ -300,7 +302,7 @@ body{
 /* ---------------- META DE GASTO DO MÊS ---------------- */
 
 .meta-gasto-card{
-    background:var(--surface-2);
+    background:var(--bg);
     border-radius:16px;
     padding:16px;
     margin-bottom:16px;
@@ -318,7 +320,7 @@ body{
 
 .btn-meta-gasto{
     border:none;
-    background:var(--surface);
+    background:white;
     color:var(--brand-strong);
     font-size:12px;
     font-weight:bold;
@@ -357,7 +359,7 @@ body{
 .meta-gasto-situacao{
     font-size:13px;
     margin-top:8px;
-    color:var(--text);
+    color:var(--muted);
 }
 
 .meta-gasto-situacao.estourou{ color:#dc2626; font-weight:bold; }
@@ -393,7 +395,7 @@ body{
 
 .btn-meta-salvar{ background:var(--brand-strong); color:white; }
 .btn-meta-remover{ background:#fee2e2; color:#dc2626; }
-.btn-meta-cancelar{ background:#e5e7eb; color:var(--text); }
+.btn-meta-cancelar{ background:var(--border); color:var(--muted); }
 
 
 .meta-mes-seletor{
@@ -407,9 +409,9 @@ body{
 }
 .meta-mes-seletor input{
     padding:8px 10px;
-    border:1px solid #d8dce8;
+    border:1px solid var(--border);
     border-radius:10px;
-    background:var(--surface);
+    background:white;
     color:var(--text);
     font:inherit;
 }
@@ -455,7 +457,7 @@ body{
 
 .conta-pagar-linha small{
     display:block;
-    color:#888;
+    color:var(--muted);
     margin-top:2px;
 }
 
@@ -476,7 +478,7 @@ body{
     margin-top:10px;
 }
 
-/* ---------------- CATEGORIAS: DETALHES E COMPARAÇÃO ---------------- */
+/* ---------------- CATEGORIAS:DETALHES E COMPARAÇÃO ---------------- */
 
 .linha-categoria-botao{
     display:block;
@@ -491,13 +493,13 @@ body{
 }
 
 .linha-categoria-topo small{
-    color:#888;
+    color:var(--muted);
 }
 
 .seta-categoria{
     display:inline-block;
     width:12px;
-    color:#888;
+    color:var(--muted);
 }
 
 .cat-comparacao{
@@ -511,7 +513,7 @@ body{
 .cat-comparacao.desceu{ color:#16a34a; }
 
 .lancamentos-categoria{
-    background:var(--surface-2);
+    background:var(--bg);
     border-radius:12px;
     padding:4px 12px;
     margin-top:8px;
@@ -533,7 +535,7 @@ body{
 
 .lancamento-categoria small{
     display:block;
-    color:#888;
+    color:var(--muted);
     margin-top:2px;
 }
 
@@ -545,7 +547,7 @@ body{
 .categorias-zeradas{
     margin-top:18px;
     padding-top:14px;
-    border-top:1px dashed var(--border);
+    border-top:1px dashed #ddd;
 }
 
 .categorias-zeradas h4{

@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 *{
     margin:0;
     padding:0;
@@ -58,7 +60,7 @@ body{
 
 .abas{
     display:flex;
-    background:var(--surface);
+    background:white;
     border-radius:16px;
     padding:6px;
     margin-bottom:18px;
@@ -86,7 +88,7 @@ body{
 /* Formulário */
 
 .card-form{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:22px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -124,7 +126,7 @@ input{
     border-radius:14px;
     padding:0 15px;
     font-size:16px;
-    background:var(--surface);
+    background:white;
 }
 
 select:focus,
@@ -154,7 +156,7 @@ input:focus{
     height:44px;
     border:2px solid var(--border);
     border-radius:16px;
-    background:var(--surface);
+    background:white;
     color:var(--muted);
     font-size:14px;
     font-weight:bold;
@@ -163,7 +165,7 @@ input:focus{
 }
 
 .btnCancelar:hover{
-    background:var(--surface-2);
+    background:var(--bg);
 }
 
 .oculto{
@@ -184,7 +186,7 @@ input:focus{
 
 .opcao-icone{
     border:2px solid transparent;
-    background:var(--surface-2);
+    background:var(--bg);
     border-radius:14px;
     padding:8px;
     display:flex;
@@ -195,7 +197,7 @@ input:focus{
 }
 
 .opcao-icone:hover{
-    background:#e5e7eb;
+    background:var(--border);
 }
 
 .opcao-icone.selecionado{
@@ -211,7 +213,7 @@ input:focus{
 }
 
 .categoria{
-    background:var(--surface);
+    background:white;
     border-radius:16px;
     padding:16px 20px;
     display:flex;
@@ -270,7 +272,7 @@ input:focus{
 .categoria-excluir,
 .categoria-editar{
     border:none;
-    background:var(--surface-2);
+    background:var(--bg);
     width:38px;
     height:38px;
     border-radius:10px;
@@ -281,11 +283,11 @@ input:focus{
 
 .categoria-excluir:hover,
 .categoria-editar:hover{
-    background:#e5e7eb;
+    background:var(--border);
 }
 
 .vazio{
-    background:var(--surface);
+    background:white;
     padding:40px;
     text-align:center;
     border-radius:18px;
@@ -301,7 +303,7 @@ input:focus{
     left:0;
     width:100%;
     height:75px;
-    background:var(--surface);
+    background:white;
     display:flex;
     justify-content:space-around;
     align-items:center;

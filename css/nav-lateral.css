@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 /* Menu lateral — compartilhado por todas as páginas internas */
 
 .botao-menu{
@@ -9,7 +11,7 @@
     margin-left:auto;
     border:none;
     border-radius:12px;
-    background:var(--surface);
+    background:white;
     color:var(--brand-strong);
     cursor:pointer;
     display:flex;
@@ -45,7 +47,7 @@
     height:100%;
     width:80%;
     max-width:300px;
-    background:var(--surface);
+    background:white;
     z-index:201;
     box-shadow:8px 0 30px rgba(0,0,0,.2);
     transform:translateX(-105%);

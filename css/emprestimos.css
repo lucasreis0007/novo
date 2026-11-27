@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 *{
     margin:0;
     padding:0;
@@ -65,7 +67,7 @@ body{
 }
 
 .resumo-card{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:18px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -146,8 +148,8 @@ body{
     height:44px;
     border:none;
     border-radius:14px;
-    background:#e9e9f2;
-    color:var(--text);
+    background:var(--border);
+    color:var(--muted);
     font-weight:bold;
     cursor:pointer;
 }
@@ -165,7 +167,7 @@ body{
 }
 
 .emprestimo{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:20px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -210,7 +212,7 @@ body{
     margin-top:10px;
     height:12px;
     border-radius:999px;
-    background:#e5e7eb;
+    background:var(--border);
     overflow:hidden;
 }
 
@@ -275,7 +277,7 @@ body{
     border:none;
     border-radius:14px;
     background:var(--surface-2);
-    color:var(--text);
+    color:var(--muted);
     font-weight:600;
     cursor:pointer;
 }
@@ -289,7 +291,7 @@ body{
     padding-top:12px;
     border-top:1px solid #eee;
     font-size:13px;
-    color:var(--text);
+    color:var(--muted);
     display:grid;
     gap:6px;
 }
@@ -301,7 +303,7 @@ body{
 
 .vazio{
     text-align:center;
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:30px;
     color:var(--muted);

@@ -1,4 +1,4 @@
-/* Camada exclusivamente visual. Não contém regras de comportamento ou dados. */
+/* Camada visual compartilhada — tema claro/escuro. Sem lógica ou dados. */
 :root{
   color-scheme:light;
   --brand:#258451; --brand-strong:#20784b; --brand-soft:#dcefe5;
@@ -7,8 +7,7 @@
   --danger:#b42332; --danger-soft:#fff0f1; --warning:#92400e;
   --card-green-start:#20784b; --card-green-end:#258451;
   --card-text:#ffffff; --card-muted:#e8f5ed;
-  --shadow:0 10px 28px rgba(15,23,42,.08);
-  --shadow-soft:0 4px 14px rgba(15,23,42,.06);
+  --shadow:0 10px 28px rgba(15,23,42,.08); --shadow-soft:0 4px 14px rgba(15,23,42,.06);
 }
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -18,318 +17,101 @@ html[data-theme="dark"]{
   --danger:#ff7b85; --danger-soft:#3a1d21; --warning:#f3c36b;
   --card-green-start:#103a26; --card-green-end:#1b6943;
   --card-text:#ffffff; --card-muted:#d0ddd5;
-  --shadow:0 12px 32px rgba(0,0,0,.28);
-  --shadow-soft:0 5px 18px rgba(0,0,0,.22);
+  --shadow:0 12px 32px rgba(0,0,0,.28); --shadow-soft:0 5px 18px rgba(0,0,0,.22);
 }
 html,body{min-height:100%;background:var(--bg)!important;color:var(--text)!important}
 body{font-family:Arial,Helvetica,sans-serif}
 body .container,body main,body .conteudo,body .conteudo-principal{background:transparent!important;color:var(--text)!important}
-body .container:has(.tela){background:var(--surface)!important;color:var(--text)!important;box-shadow:var(--shadow)!important}
-body h1,body h2,body h3,body h4,body h5,body h6,body strong,body .titulo,body .valor,body .nome{color:var(--text)}
-body p,body label,body small,body .descricao,body .subtitulo,body .texto-secundario{color:var(--muted)}
-/* Cartões de conteúdo recebem a identidade verde. Elementos de bancos ficam excluídos. */
-body .card,body .bloco,body .painel,body .secao,body .resumo-card,body .lista-card,
-body .meta-card,body .transacao-card,body .form-card,body .previsao-card,
+
+/* Formulários, filtros, modais e menus são superfícies neutras. */
+body .card-form,body .formulario,body .form-container,body .form-card,
+body .painel-form,body .filtros,body .filtro-container,body .filtro-periodo,
+body .filtro-campos,body .modal,body .modal-content,body .drawer-menu,
+body .nav-lateral,body .bottom-nav,body .menu-inferior,body .nav-bottom,
+body .abas,body .lista-vazia,body .empty-state,body .estado-vazio{
+  background:var(--surface)!important;color:var(--text)!important;
+  border-color:var(--border)!important;box-shadow:var(--shadow-soft);
+}
+body .card-form *,body .formulario *,body .form-container *,body .form-card *,
+body .painel-form *,body .filtros *,body .filtro-container *,
+body .modal *,body .modal-content *,body .drawer-menu *,body .nav-lateral *{color:inherit}
+
+/* Cards de conteúdo e áreas de destaque. */
+body .card:not(.card-form),body .bloco,body .painel,body .secao,body .resumo-card,
+body .lista-card,body .meta-card,body .transacao-card,body .previsao-card,
 body .gasto-resumo-card,body .resumo-item,body .item-transacao,body .cardLembrete,
 body .movimentacao,body .movimentacaoDia,body .lembrete-dash,body .contas-pagar-card,
 body .emprestimo,body .categoria,body .orcamento,body .compra,body .meta,
 body .seletor-mes,body .calendario,body .painelLembrete,body .modalPagamento,
 body .bloco-grafico,body .bloco-gastos,body .limite-chip,body .dia-celula,
-body .cartao-lembrete,body .vazio,body .ultimas,body .acesso,body .alerta,
-body .rapido-sheet,body .dash-resumo-completo,body .cards-resumo,
-body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco),
+body .cartao-lembrete,body .ultimas,body .acesso,body .alerta,
+body .dash-resumo-completo,body .cards-resumo,
+body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form),
 body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco){
   background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
-  background-color:var(--card-green-start)!important;
-  color:var(--card-text)!important;
-  border-color:rgba(255,255,255,.18)!important;
-  box-shadow:var(--shadow-soft);
+  color:var(--card-text)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:var(--shadow-soft);
 }
-/* Texto dentro das superfícies verdes: sempre branco/clarinho. */
-body .card *,body .bloco *,body .painel *,body .secao *,body .resumo-card *,
-body .lista-card *,body .meta-card *,body .transacao-card *,body .form-card *,
+body .card:not(.card-form) *,body .bloco *,body .painel *,body .secao *,
+body .resumo-card *,body .lista-card *,body .meta-card *,body .transacao-card *,
 body .previsao-card *,body .gasto-resumo-card *,body .resumo-item *,
 body .item-transacao *,body .cardLembrete *,body .movimentacao *,
 body .movimentacaoDia *,body .lembrete-dash *,body .contas-pagar-card *,
-body .emprestimo *,body .categoria *,body .orcamento *,body .compra *,body .meta *,
-body .seletor-mes *,body .calendario *,body .painelLembrete *,body .modalPagamento *,
-body .bloco-grafico *,body .bloco-gastos *,body .limite-chip *,body .dia-celula *,
-body .cartao-lembrete *,body .vazio *,body .ultimas *,body .acesso *,
-body .alerta *,body .rapido-sheet *,body .dash-resumo-completo *,body .cards-resumo *,
-body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco) *,
-body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco) *{
-  color:var(--card-text)!important;
-}
+body .emprestimo *,body .categoria *,body .orcamento *,body .compra *,
+body .meta *,body .seletor-mes *,body .calendario *,body .painelLembrete *,
+body .modalPagamento *,body .bloco-grafico *,body .bloco-gastos *,
+body .limite-chip *,body .dia-celula *,body .cartao-lembrete *,
+body .ultimas *,body .acesso *,body .alerta *,body .dash-resumo-completo *,
+body .cards-resumo *{color:var(--card-text)!important}
 body .card p,body .card small,body .card label,body .bloco p,body .bloco small,
 body .painel p,body .painel small,body .secao p,body .secao small,
 body .resumo-card p,body .resumo-card small,body .meta-card p,body .meta-card small,
-body .form-card p,body .form-card small,body [class*="-card"] p,body [class*="-card"] small,
-body [class*="_card"] p,body [class*="_card"] small{
-  color:var(--card-muted)!important;
-}
-/* Cards de saldo/patrimônio e cabeçalhos. */
+body .form-card p,body [class*="-card"] p,body [class*="-card"] small{color:var(--card-muted)!important}
 body .card-principal,body .saldo,body .patrimonio{
-  background:linear-gradient(145deg,var(--card-green-start),var(--card-green-end))!important;
-  color:#fff!important;border-color:rgba(255,255,255,.18)!important;
+  background:linear-gradient(145deg,var(--card-green-start),var(--card-green-end))!important;color:#fff!important;
+  border-color:rgba(255,255,255,.18)!important;
 }
 body .card-principal *,body .saldo *,body .patrimonio *{color:#fff!important}
-body .header,body header.header{
-  background:linear-gradient(135deg,#103a26 0%,#174b31 55%,#1b6943 100%)!important;
-  color:#fff!important;
-}
+body .header,body header.header{background:linear-gradient(135deg,#103a26 0%,#174b31 55%,#1b6943 100%)!important;color:#fff!important}
 body .header *,body header.header *{color:inherit}
 body .patrimonio-detalhe{color:rgba(255,255,255,.82)!important}
-/* Superfícies neutras: modais, filtros, menus, tabelas e navegação. */
-body .modal,body .modal-content,body .drawer-menu,body .nav-lateral,
-body .bottom-nav,body .menu-inferior,body .nav-bottom,body .filtro-periodo,
-body .filtro-campos,body .abas,body .rapido-sheet{
-  background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important;
-}
-body table,body tbody,body tr{background:var(--surface)!important;color:var(--text)!important}
-body th{background:var(--surface-3)!important;color:var(--text)!important}
-body td,body th{border-color:var(--border)!important}
-body input,body select,body textarea{
-  background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--border)!important;
-}
+
+/* Inputs, selects, botões e estados. */
+body input,body select,body textarea{background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--border)!important}
 body input::placeholder,body textarea::placeholder{color:var(--muted)!important;opacity:1!important}
-body input:focus,body select:focus,body textarea:focus{
-  outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent)!important;border-color:var(--brand)!important;
-}
-body button,body .btn,body input[type="button"],body input[type="submit"],
-body .botao-primario,body .btn-filtrar,body button[type="submit"]{
-  background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
-  color:#fff!important;border-color:transparent!important;
+body input:focus,body select:focus,body textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent)!important;border-color:var(--brand)!important}
+body input:disabled,body select:disabled,body textarea:disabled{background:var(--surface-3)!important;color:var(--muted)!important;opacity:1}
+body button,body .btn,body input[type="button"],body input[type="submit"],body .botao-primario,body .btn-filtrar,body button[type="submit"]{
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;color:#fff!important;border-color:transparent!important;
 }
 body button *,body .btn *,body .botao-primario *{color:inherit!important}
-body .btn-secundario,body .botao-secundario,body .btn-filtro-sec,body .btn-secundario,
-body button.secondary,body .btnCancelar,body .alternador button.ativo{
+body .btn-secundario,body .botao-secundario,body .btn-filtro-sec,body button.secondary,body .btnCancelar,body .alternador button.ativo{
   background:var(--surface-3)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important;
 }
 body .botao-perigo,body .btn-perigo{background:var(--danger-soft)!important;color:var(--danger)!important;border-color:var(--border)!important}
 body .erro,body .texto-erro{color:var(--danger)!important}
 body .sucesso,body .texto-sucesso{color:var(--brand-strong)!important}
-body .aviso-caps{background:#fef3c7!important;color:#92400e!important}
 body a{color:var(--brand-strong)}
 body .nav-lateral a,body .bottom-nav a,body .menu-inferior a,body .nav-bottom a,body .drawer-menu a{color:var(--muted)!important}
-body .nav-lateral a.active,body .bottom-nav a.active,body .menu-inferior a.active,
-body .nav-bottom a.active,body .drawer-menu a.active,body .nav-lateral a.ativo,
-body .bottom-nav a.ativo,body .menu-inferior a.ativo,body .nav-bottom a.ativo,
-body .drawer-menu a.ativo{color:var(--brand-strong)!important}
+body .nav-lateral a.active,body .bottom-nav a.active,body .menu-inferior a.active,body .nav-bottom a.active,body .drawer-menu a.active,
+body .nav-lateral a.ativo,body .bottom-nav a.ativo,body .menu-inferior a.ativo,body .nav-bottom a.ativo,body .drawer-menu a.ativo{color:var(--brand-strong)!important}
 body .item-drawer{color:var(--text)!important;background:transparent!important}
 body .item-drawer:hover{background:var(--surface-3)!important}
 body .item-drawer.ativo{background:var(--brand-soft)!important;color:var(--brand-strong)!important}
-/* Cartões bancários: não recolorir fundos nem logotipos/identidades. */
-body .conta,body .conta-card,body .banco-card,body .cartao-banco{
-  color:#fff!important;
-}
+
+/* Não recolorir cartões bancários nem marcas (Nubank permanece roxo). */
+body .conta,body .conta-card,body .banco-card,body .cartao-banco{color:#fff!important}
 body .conta *,body .conta-card *,body .banco-card *,body .cartao-banco *{color:inherit}
 body .conta p,body .conta small,body .conta span{color:rgba(255,255,255,.9)!important}
 body .conta.nubank,body .nubank{color:#fff!important}
-/* Login: cores temáticas e olho proporcional, alinhado ao input. */
+
+/* Tela de acesso e controle de visibilidade de senha. */
+body .container .tela{background:var(--surface)!important;color:var(--text)!important}
 body .container .tela p{color:var(--muted)!important}
 body .container .logo-app{object-fit:contain}
 body .link-secundario{color:var(--brand-strong)!important}
-body .campo-senha .toggle-senha{
-  width:40px!important;height:40px!important;min-height:40px!important;
-  top:50%!important;right:2px!important;transform:translateY(-50%)!important;
-  padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;
-  color:var(--muted)!important;border:0!important;border-radius:10px!important;box-shadow:none!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-}
+body .campo-senha .toggle-senha{width:40px!important;height:40px!important;min-height:40px!important;top:50%!important;right:2px!important;transform:translateY(-50%)!important;padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;color:var(--muted)!important;border:0!important;border-radius:10px!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
 body .campo-senha .toggle-senha:hover{background:var(--surface-3)!important;color:var(--brand-strong)!important}
 body .campo-senha .toggle-senha svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;display:block!important}
 body .campo-senha .toggle-senha .oculto{display:none!important}
 body .oculto{display:none!important}
 @media(prefers-reduced-motion:reduce){html,body,*{transition:none!important;scroll-behavior:auto!important}}
-
-
-/* Superfícies neutras e utilitárias: não devem herdar o verde dos cards. */
-body .card-form,
-body .filtros,
-body .filtro-periodo,
-body .filtro-campos,
-body .abas,
-body .seletor-mes,
-body .calendario,
-body .painelLembrete,
-body .modalPagamento,
-body .vazio,
-body .filtro-gasto-chip,
-body .limite-chip,
-body .dia-celula,
-body .tipo,
-body .meta-mes-seletor,
-body .alternador,
-body .card-form .resumo:not(.aviso) {
-  background:var(--surface)!important;
-  background-image:none!important;
-  color:var(--text)!important;
-  border-color:var(--border)!important;
-  box-shadow:var(--shadow-soft);
-}
-body .card-form h2,
-body .card-form h3,
-body .card-form .grupo h3,
-body .card-form .campo label,
-body .card-form .dica,
-body .filtros label,
-body .filtros p,
-body .filtros small,
-body .vazio,
-body .vazio * {
-  color:var(--text)!important;
-}
-body .card-form .grupo h3 {
-  color:var(--brand-strong)!important;
-  border-bottom-color:var(--border)!important;
-}
-body .card-form .campo label,
-body .card-form .dica,
-body .filtros small,
-body .filtros .descricao {
-  color:var(--muted)!important;
-}
-body .card-form .resumo:not(.aviso),
-body .card-form .resumo:not(.aviso) * {
-  background:var(--surface-2)!important;
-  color:var(--text)!important;
-}
-body .card-form .resumo.aviso {
-  background:var(--surface-3)!important;
-  color:var(--warning)!important;
-}
-body .card-form input,
-body .card-form select,
-body .card-form textarea,
-body .campoLembrete input,
-body .campoLembrete select,
-body .campoLembrete textarea,
-body #formRapido input,
-body #formRapido select {
-  background:var(--surface-2)!important;
-  color:var(--text)!important;
-  border-color:var(--border)!important;
-}
-body .card-form input:disabled,
-body .card-form select:disabled,
-body .card-form textarea:disabled {
-  background:var(--surface-3)!important;
-  color:var(--muted)!important;
-}
-body .alternador button {
-  background:transparent!important;
-  color:var(--muted)!important;
-}
-body .alternador button.ativo {
-  background:var(--surface-3)!important;
-  color:var(--text)!important;
-}
-body .vazio {
-  background:var(--surface)!important;
-  color:var(--muted)!important;
-}
-body .vazio * {
-  color:inherit!important;
-}
-body .dia-celula,
-body .dia-celula * {
-  color:var(--text)!important;
-}
-body .dia-celula.ativo,
-body .dia-celula.selecionado {
-  background:var(--brand-soft)!important;
-  color:var(--brand-strong)!important;
-}
-body .aviso-caps {
-  background:#fef3c7!important;
-  color:#92400e!important;
-}
-
-
-/* Campos inseridos dentro de cards verdes mantêm superfície e texto próprios. */
-body .card input,
-body .card select,
-body .card textarea,
-body .bloco input,
-body .bloco select,
-body .bloco textarea,
-body .painel input,
-body .painel select,
-body .painel textarea,
-body .secao input,
-body .secao select,
-body .secao textarea,
-body .resumo-card input,
-body .resumo-card select,
-body .resumo-card textarea,
-body .meta-card input,
-body .meta-card select,
-body .meta-card textarea,
-body .transacao-card input,
-body .transacao-card select,
-body .transacao-card textarea,
-body .form-card input,
-body .form-card select,
-body .form-card textarea,
-body .categoria input,
-body .categoria select,
-body .categoria textarea,
-body .orcamento input,
-body .orcamento select,
-body .orcamento textarea,
-body .meta input,
-body .meta select,
-body .meta textarea,
-body .emprestimo input,
-body .emprestimo select,
-body .emprestimo textarea {
-  background:var(--surface-2)!important;
-  color:var(--text)!important;
-  border-color:var(--border)!important;
-}
-body .card input::placeholder,
-body .card textarea::placeholder,
-body .bloco input::placeholder,
-body .bloco textarea::placeholder,
-body .painel input::placeholder,
-body .painel textarea::placeholder,
-body .secao input::placeholder,
-body .secao textarea::placeholder {
-  color:var(--muted)!important;
-}
-
-body .bloco-gastos input,
-body .bloco-gastos select,
-body .bloco-gastos textarea,
-body .meta-gasto-card input,
-body .meta-gasto-card select,
-body .meta-gasto-card textarea,
-body .periodo-personalizado input,
-body .periodo-personalizado select {
-  background:var(--surface-2)!important;
-  color:var(--text)!important;
-  border-color:var(--border)!important;
-}
-
-body .meta-gasto-card input,
-body .meta-gasto-card select,
-body .meta-gasto-card textarea {
-  background:var(--surface-2)!important;
-  color:var(--text)!important;
-  border-color:var(--border)!important;
-}
-
-/* Mais específico que a regra de texto dos cards: campos internos continuam legíveis. */
-body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco) input,
-body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco) select,
-body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco) textarea,
-body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco) input,
-body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco) select,
-body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco) textarea {
-  background:var(--surface-2)!important;
-  color:var(--text)!important;
-  border-color:var(--border)!important;
-}
-
-/* Texto auxiliar gerado dinamicamente pela tela de histórico. */
-body p[style*="#aaa"]{color:var(--muted)!important}

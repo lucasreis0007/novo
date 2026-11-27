@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 .icone-transferencia{
     text-align:center;
     font-size:22px;
@@ -6,8 +8,8 @@
 
 .avisoTransferencia{
     font-size:14px;
-    color:#dc2626;
-    background:#fee2e2;
+    color:var(--danger);
+    background:var(--danger-soft);
     border-radius:12px;
     padding:10px 14px;
     display:none;

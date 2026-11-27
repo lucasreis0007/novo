@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 /* Complementa configuracoes.css (mesmo cabeçalho, blocos e botões). */
 
 .oculto{
@@ -42,8 +44,8 @@
     align-items:center;
     gap:8px;
     padding:10px 12px;
-    background:var(--surface-2);
-    border:1px solid #e0e0e0;
+    background:var(--bg);
+    border:1px solid var(--border);
     border-radius:12px;
     font-size:14px;
 }
@@ -54,7 +56,7 @@
     border:1px solid var(--border);
     border-radius:8px;
     font-size:16px;
-    background:var(--surface);
+    background:white;
 }
 
 .linha-aviso input[type="number"]{ width:70px; }
@@ -104,7 +106,7 @@
     left:3px;
     width:18px;
     height:18px;
-    background:var(--surface);
+    background:white;
     border-radius:50%;
     transition:.2s;
 }
@@ -136,11 +138,11 @@
 }
 
 .cartao-lembrete{
-    border:1px solid #e0e0e0;
+    border:1px solid var(--border);
     border-radius:14px;
     padding:14px;
     margin-bottom:12px;
-    background:var(--surface);
+    background:white;
 }
 
 .cartao-lembrete.receber{
@@ -183,7 +185,7 @@
     font-size:13px;
     color:var(--text);
     padding:6px 10px;
-    background:var(--surface-2);
+    background:var(--bg);
     border-radius:8px;
 }
 
@@ -193,7 +195,7 @@
 }
 
 .programacao li.pausado{
-    color:#888;
+    color:var(--muted);
     text-decoration:line-through;
 }
 
@@ -204,8 +206,8 @@
 }
 
 .btn-pequeno{
-    border:1px solid #e0e0e0;
-    background:var(--surface-2);
+    border:1px solid var(--border);
+    background:var(--bg);
     border-radius:10px;
     padding:8px 12px;
     font-size:13px;

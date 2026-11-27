@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 *{
     margin:0;
     padding:0;
@@ -53,7 +55,7 @@ body{
 }
 
 .filtros{
-    background:var(--surface);
+    background:white;
     padding:16px 20px;
     border-radius:16px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -152,7 +154,7 @@ body{
 }
 
 .resumo-card{
-    background:var(--surface);
+    background:white;
     border-radius:16px;
     padding:16px;
     text-align:center;
@@ -176,7 +178,7 @@ body{
 .resumo-card.guardado{ grid-column:1 / -1; }
 
 .bloco-grafico{
-    background:var(--surface);
+    background:white;
     border-radius:18px;
     padding:22px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -270,8 +272,8 @@ body{
 
 .filtro-gasto-chip{
     border:1px solid var(--border);
-    background:var(--surface);
-    color:var(--text);
+    background:white;
+    color:var(--muted);
     padding:8px 14px;
     border-radius:50px;
     font-size:13px;

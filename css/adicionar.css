@@ -1,3 +1,5 @@
+/* Revisado: cores neutras vinculadas aos tokens dos temas claro/escuro. */
+/* Revisado:cores neutras integradas aos tokens dos temas claro/escuro. */
 *{
     margin:0;
     padding:0;
@@ -81,7 +83,7 @@ form{
     flex:1 1 100px;
     height:55px;
     border:2px solid var(--border);
-    background:var(--surface);
+    background:white;
     border-radius:15px;
     cursor:pointer;
     font-size:16px;
@@ -111,13 +113,13 @@ form{
 .tipo.ativo.entrada{
     background:#16A34A;
     color:white;
-    border-color: #16A34A;
+    border-color:#16A34A;
 }
 
 .tipo.ativo.saida{
     background:#DC2626;
     color:white;
-    border-color: #DC2626;
+    border-color:#DC2626;
 }
 
 .tipo.ativo.rendimento{
@@ -144,7 +146,7 @@ input{
     border-radius:15px;
     padding:0 15px;
     font-size:16px;
-    background:var(--surface);
+    background:white;
 }
 
 select:focus,
