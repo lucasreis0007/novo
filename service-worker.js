@@ -1,9 +1,11 @@
-const CACHE_NOME = "financas-cache-v51";
+const CACHE_NOME = "financas-cache-v53";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",
     "./index.html",
     "./css/style.css",
+    "./css/theme.css",
+    "./js/theme.js",
     "./js/script.js",
     "./js/utils.js",
     "./js/firebase-config.js",
