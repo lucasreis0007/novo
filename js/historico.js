@@ -258,7 +258,7 @@ function carregarMovimentacoes(){
 
         else if(mov.natureza===NATUREZA_EMPRESTIMO){
 
-            classe="emprestimo";
+            classe=mov.tipo==="Entrada" ? "entrada" : "despesa";
 
             sinal="🤝";
 
@@ -274,7 +274,7 @@ function carregarMovimentacoes(){
 
         else if(mov.natureza===NATUREZA_DEVOLUCAO){
 
-            classe="emprestimo";
+            classe=mov.tipo==="Entrada" ? "entrada" : "despesa";
 
             sinal="💵";
 
@@ -286,7 +286,7 @@ function carregarMovimentacoes(){
 
         else if(ehDividaPerdoada(mov)){
 
-            classe="emprestimo-cor";
+            classe="despesa";
 
             sinal="🙏";
 

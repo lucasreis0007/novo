@@ -509,17 +509,17 @@ function renderizarUltimasMovimentacoes() {
                 ? "Retirada da meta"
                 : (mov.tipo === "Entrada" ? "Transferência recebida" : "Transferência enviada");
         } else if (mov.natureza === NATUREZA_EMPRESTIMO) {
-            classe = "emprestimo-cor";
+            classe = mov.tipo === "Entrada" ? "entrada" : "despesa";
             sinal = "🤝";
             textoNatureza = mov.direcao === "recebido" || mov.tipo === "Entrada"
                 ? "Empréstimo recebido"
                 : "Empréstimo concedido";
         } else if (mov.natureza === NATUREZA_DEVOLUCAO) {
-            classe = "emprestimo-cor";
+            classe = mov.tipo === "Entrada" ? "entrada" : "despesa";
             sinal = "💵";
             textoNatureza = mov.tipo === "Entrada" ? "Devolução recebida" : "Pagamento de empréstimo";
         } else if (ehDividaPerdoada(mov)) {
-            classe = "emprestimo-cor";
+            classe = "despesa";
             sinal = "🙏";
             textoNatureza = "Dívida perdoada";
         } else if (mov.natureza === NATUREZA_PERDAO) {

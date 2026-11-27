@@ -196,7 +196,7 @@ function classificarMovimentacao(mov) {
 
     if (mov.natureza === NATUREZA_EMPRESTIMO) {
         return {
-            classe: "emprestimo",
+            classe: mov.tipo === "Entrada" ? "entrada" : "despesa",
             sinal: "🤝",
             texto: mov.tipo === "Entrada" ? "Empréstimo recebido" : "Empréstimo concedido"
         };
@@ -204,14 +204,14 @@ function classificarMovimentacao(mov) {
 
     if (mov.natureza === NATUREZA_DEVOLUCAO) {
         return {
-            classe: "emprestimo",
+            classe: mov.tipo === "Entrada" ? "entrada" : "despesa",
             sinal: "💵",
             texto: mov.tipo === "Entrada" ? "Devolução recebida" : "Pagamento de empréstimo"
         };
     }
 
     if (ehDividaPerdoada(mov)) {
-        return { classe: "emprestimo", sinal: "🙏", texto: "Dívida perdoada" };
+        return { classe: "despesa", sinal: "🙏", texto: "Dívida perdoada" };
     }
 
     if (mov.natureza === NATUREZA_PERDAO) {
