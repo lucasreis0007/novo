@@ -135,3 +135,82 @@ body .alerta,body .aviso-info,body .aviso-periodo,body .avisoTransferencia{backg
 body .sucesso,body .texto-sucesso{color:var(--brand-strong)!important}
 body .tab,body .aba,body .filtro-btn,body .btn-filtro{background:var(--surface-3)!important;color:var(--text)!important;border-color:var(--border)!important}
 body .tab.ativo,body .aba.ativo,body .filtro-btn.ativo,body .btn-filtro.ativo{background:var(--brand-strong)!important;color:#fff!important}
+
+/* AJUSTE VISUAL SOLICITADO: verde consistente em todos os cards */
+html[data-theme="dark"]{
+ --card-green-start:#103a26;
+ --card-green-end:#1b6943;
+ --card-green-border:#246b48;
+ --card-text:#ffffff;
+ --card-muted:#d0ddd5;
+}
+html[data-theme="light"]{
+ --card-green-start:#20b86d;
+ --card-green-end:#42d98a;
+ --card-green-border:#a8e8c5;
+ --card-text:#ffffff;
+ --card-muted:#e8fff1;
+}
+/* Cartões e blocos de conteúdo: nenhum card genérico fica branco/cinza */
+body .bloco,body .card,body .painel,body .secao,body .resumo-card,body .lista-card,
+body .cartao,body .meta-card,body .transacao-card,body .banco-card,body .conta-card,
+body .modal-content,body .form-card,body .filtro-periodo,body .filtro-campos,
+body [class*="-card"],body [class*="_card"],body [class*="painel"],body [class*="bloco"],
+body .cardLembrete,body .movimentacao,body .movimentacaoDia,body .lembrete-dash,
+body .alerta,body .gasto-resumo-card,body .resumo-item,body .item-transacao{
+ background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
+ background-color:var(--card-green-start)!important;
+ color:var(--card-text)!important;
+ border-color:var(--card-green-border)!important;
+}
+/* Texto principal branco e informações secundárias em cinza claro dentro dos cards */
+body .bloco *,body .card *,body .painel *,body .secao *,body .resumo-card *,body .lista-card *,
+body .cartao *,body .meta-card *,body .transacao-card *,body .banco-card *,body .conta-card *,
+body [class*="-card"] *,body [class*="_card"] *,body .cardLembrete *,body .movimentacao *,
+body .movimentacaoDia *,body .lembrete-dash *,body .alerta *,body .gasto-resumo-card *,body .resumo-item *{
+ color:var(--card-text)!important;
+ border-color:rgba(255,255,255,.2)!important;
+}
+body .bloco p,body .card p,body .painel p,body .secao p,body .resumo-card p,body .lista-card p,
+body .cartao p,body .meta-card p,body .transacao-card p,body .banco-card p,body .conta-card p,
+body [class*="-card"] p,body [class*="_card"] p,body .cardLembrete small,body .lembrete-dash p,
+body .alerta p,body .gasto-resumo-card span,body .resumo-item span{
+ color:var(--card-muted)!important;
+}
+/* Preservar identidade do Nubank: roxo original, não recolorir com o tema verde */
+body .conta.cor-0,body .bancos-slide-card .conta.cor-0,body .conta.nubank,body .nubank{
+ background:linear-gradient(135deg,#4b167d 0%,#820ad1 55%,#a855f7 100%)!important;
+ color:#fff!important;
+ border-color:rgba(168,85,247,.45)!important;
+}
+body .conta.cor-0 *,body .bancos-slide-card .conta.cor-0 *,body .conta.nubank *,body .nubank *{
+ color:#fff!important;border-color:rgba(255,255,255,.22)!important;
+}
+/* Botão de mostrar senha no index: ícone menor, centralizado e sem fundo de botão verde */
+body .campo-senha .toggle-senha{
+ width:40px!important;height:40px!important;min-height:40px!important;
+ top:50%!important;right:2px!important;transform:translateY(-50%)!important;
+ padding:0!important;margin:0!important;background:transparent!important;
+ background-image:none!important;color:#8b9890!important;border:0!important;
+ border-radius:10px!important;box-shadow:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+body .campo-senha .toggle-senha:hover{background:rgba(50,190,115,.08)!important;color:var(--brand-strong)!important}
+body .campo-senha .toggle-senha svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important}
+body .campo-senha input{padding-right:48px!important}
+/* Itens de navegação e controles de tema continuam neutros, não viram cards verdes */
+body .drawer-menu,body .item-drawer,body .nav-lateral,body .bottom-nav,body .menu-inferior,body .nav-bottom,
+body .tema-opcoes button:not(.tema-ativo),body .btn-secundario,body .botao-secundario,body .btn-filtro-sec,
+body .filtro-btn,body .btn-filtro,body .tab,body .aba{
+ background:var(--surface-3)!important;color:var(--text)!important;
+}
+body .item-drawer *,body .nav-lateral *,body .bottom-nav *,body .menu-inferior *,body .nav-bottom *{color:inherit!important}
+/* Cores de bancos/cartões permanecem próprias; Nubank é roxo e os demais conservam suas cores */
+body .conta.cor-1{background:linear-gradient(135deg,#F97316,#FB923C)!important;color:#fff!important}
+body .conta.cor-2{background:linear-gradient(135deg,#222,#444)!important;color:#fff!important}
+body .conta.cor-3{background:linear-gradient(135deg,#16A34A,#22C55E)!important;color:#fff!important}
+body .conta.cor-4{background:linear-gradient(135deg,#2563EB,#3B82F6)!important;color:#fff!important}
+body .conta.cor-5{background:linear-gradient(135deg,#159957,#42d98a)!important;color:#fff!important}
+body .conta.cor-6{background:linear-gradient(135deg,#DC2626,#EF4444)!important;color:#fff!important}
+body .conta.cor-7{background:linear-gradient(135deg,#CA8A04,#EAB308)!important;color:#fff!important}
+body .conta.cor-1 *,body .conta.cor-2 *,body .conta.cor-3 *,body .conta.cor-4 *,body .conta.cor-5 *,body .conta.cor-6 *,body .conta.cor-7 *{color:#fff!important}
