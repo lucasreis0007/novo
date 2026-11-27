@@ -6,8 +6,8 @@
 }
 
 body{
-    background:#f4f6fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
     padding-bottom:40px;
 }
 
@@ -62,7 +62,7 @@ body{
 /* ---------------- SELETOR DE MÊS ---------------- */
 
 .seletor-mes{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:14px 10px;
     display:flex;
@@ -95,7 +95,7 @@ body{
     cursor:pointer;
     font-size:19px;
     font-weight:bold;
-    color:#333;
+    color:var(--text);
     text-transform:capitalize;
     padding:6px 10px;
     border-radius:10px;
@@ -103,7 +103,7 @@ body{
 }
 
 .titulo-mes:hover{
-    background:#f4f6fb;
+    background:var(--surface-2);
 }
 
 /* ---------------- RESUMO DO MÊS ---------------- */
@@ -116,7 +116,7 @@ body{
 }
 
 .resumo-item{
-    background:white;
+    background:var(--surface);
     border-radius:16px;
     padding:14px 16px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -127,7 +127,7 @@ body{
 
 .resumo-item span{
     font-size:13px;
-    color:#777;
+    color:var(--muted);
 }
 
 .resumo-item strong{
@@ -145,7 +145,7 @@ body{
 /* ---------------- GRADE DO CALENDÁRIO ---------------- */
 
 .calendario{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:14px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -181,11 +181,11 @@ body{
     justify-content:center;
     gap:4px;
     transition:.15s;
-    color:#333;
+    color:var(--text);
 }
 
 .dia-cel:hover{
-    background:#f4f6fb;
+    background:var(--surface-2);
 }
 
 .dia-cel .numero-dia{
@@ -231,7 +231,7 @@ body{
 }
 
 .dia-cel.dia-selecionado .ponto{
-    background:white;
+    background:var(--surface);
 }
 
 /* ---------------- DIA SELECIONADO ---------------- */
@@ -253,7 +253,7 @@ body{
 
 .dia-selecionado-cabecalho h2{
     font-size:17px;
-    color:#333;
+    color:var(--text);
     text-transform:capitalize;
 }
 
@@ -322,7 +322,7 @@ body{
 
 .campoLembrete label{
     font-size:13px;
-    color:#666;
+    color:var(--muted);
     font-weight:bold;
 }
 
@@ -330,7 +330,7 @@ body{
 .campoLembrete input[type="number"],
 .campoLembrete input[type="date"]{
     padding:11px 12px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:15px;
 }
@@ -348,7 +348,7 @@ body{
     align-items:center;
     gap:8px;
     font-weight:normal !important;
-    color:#444 !important;
+    color:var(--text) !important;
     cursor:pointer;
 }
 
@@ -381,7 +381,7 @@ body{
 
 .btnCancelarLembrete{
     background:#f1f1f1;
-    color:#555;
+    color:var(--text);
     border:none;
     padding:11px 18px;
     border-radius:12px;
@@ -422,7 +422,7 @@ body{
 
 .cardLembrete .infoLembrete h3{
     font-size:15px;
-    color:#333;
+    color:var(--text);
     margin-bottom:6px;
     display:flex;
     align-items:center;
@@ -430,7 +430,7 @@ body{
 }
 
 .cardLembrete .infoLembrete p{
-    color:#666;
+    color:var(--muted);
     font-size:13px;
     margin:2px 0;
 }
@@ -485,7 +485,7 @@ body{
 
 .btnPagarLembrete.desfazer{
     background:#f1f1f1;
-    color:#555;
+    color:var(--text);
 }
 
 .btnPagarLembrete.desfazer:hover{
@@ -536,7 +536,7 @@ body{
 }
 
 .movimentacaoDia{
-    background:white;
+    background:var(--surface);
     border-radius:16px;
     padding:16px;
     display:flex;
@@ -553,11 +553,11 @@ body{
 .movimentacaoDia .info h3{
     font-size:15px;
     margin-bottom:6px;
-    color:#333;
+    color:var(--text);
 }
 
 .movimentacaoDia .info p{
-    color:#666;
+    color:var(--muted);
     font-size:13px;
     margin:2px 0;
 }
@@ -628,12 +628,12 @@ body{
 }
 
 .vazioDia{
-    background:white;
+    background:var(--surface);
     padding:30px 20px;
     text-align:center;
     border-radius:16px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
-    color:#777;
+    color:var(--muted);
     font-size:14px;
 }
 
@@ -653,10 +653,10 @@ body{
 
 .campoLembrete select{
     padding:11px 12px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:15px;
-    background:white;
+    background:var(--surface);
 }
 
 .campoLembrete select:focus{
@@ -682,7 +682,7 @@ body{
 }
 
 .modalPagamento{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:20px;
     width:100%;
@@ -694,12 +694,12 @@ body{
 
 .modalPagamento h3{
     font-size:17px;
-    color:#333;
+    color:var(--text);
 }
 
 .modalPagamento p{
     font-size:13px;
-    color:#666;
+    color:var(--muted);
 }
 
 .modalPagamento .acoesLembrete{

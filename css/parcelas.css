@@ -6,8 +6,8 @@
 }
 
 body{
-    background:#f4f6fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
     padding-bottom:30px;
 }
 
@@ -57,7 +57,7 @@ body{
 /* Formulário */
 
 .card-form{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:22px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -97,7 +97,7 @@ body{
 
 .campo label{
     font-weight:600;
-    color:#444;
+    color:var(--text);
     font-size:14px;
 }
 
@@ -111,11 +111,11 @@ select,
 input{
     width:100%;
     height:50px;
-    border:2px solid #ddd;
+    border:2px solid var(--border);
     border-radius:14px;
     padding:0 15px;
     font-size:16px;
-    background:white;
+    background:var(--surface);
 }
 
 select:focus,
@@ -125,14 +125,14 @@ input:focus{
 }
 
 input:disabled{
-    background:#f1f1f4;
+    background:var(--surface-2);
     color:#888;
 }
 
 .dica{
     font-size:12px;
     line-height:1.4;
-    color:#64748B;
+    color:var(--muted);
 }
 
 /* Alternador "valor da parcela / total" */
@@ -141,7 +141,7 @@ input:disabled{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:6px;
-    background:#f1f1f4;
+    background:var(--surface-2);
     padding:5px;
     border-radius:14px;
 }
@@ -151,7 +151,7 @@ input:disabled{
     border:none;
     border-radius:10px;
     background:transparent;
-    color:#555;
+    color:var(--text);
     font-size:14px;
     font-weight:600;
     cursor:pointer;
@@ -159,7 +159,7 @@ input:disabled{
 }
 
 .alternador button.ativo{
-    background:white;
+    background:var(--surface);
     color:var(--brand-strong);
     box-shadow:0 2px 6px rgba(0,0,0,.1);
 }
@@ -206,8 +206,8 @@ input:disabled{
     height:44px;
     border:none;
     border-radius:14px;
-    background:#f1f1f4;
-    color:#555;
+    background:var(--surface-2);
+    color:var(--text);
     font-size:14px;
     font-weight:600;
     cursor:pointer;
@@ -230,7 +230,7 @@ input:disabled{
 }
 
 .compra{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:20px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -256,7 +256,7 @@ input:disabled{
 
 .compra-sub{
     font-size:13px;
-    color:#64748B;
+    color:var(--muted);
     margin-bottom:12px;
     line-height:1.4;
 }
@@ -285,7 +285,7 @@ input:disabled{
 .compra-valores{
     display:flex;
     justify-content:space-between;
-    color:#666;
+    color:var(--muted);
     font-size:14px;
     margin-bottom:10px;
 }
@@ -319,11 +319,11 @@ input:disabled{
     gap:4px;
     font-size:13px;
     line-height:1.4;
-    color:#64748B;
+    color:var(--muted);
 }
 
 .compra-detalhes strong{
-    color:#333;
+    color:var(--text);
 }
 
 .compra-quitada{
@@ -335,12 +335,12 @@ input:disabled{
 }
 
 .vazio{
-    background:white;
+    background:var(--surface);
     padding:40px 24px;
     text-align:center;
     border-radius:18px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
-    color:#777;
+    color:var(--muted);
     line-height:1.5;
 }
 

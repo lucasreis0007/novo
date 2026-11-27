@@ -23,7 +23,8 @@ html[data-theme="dark"]{
 }
 html,body{min-height:100%;background:var(--bg)!important;color:var(--text)!important}
 body{font-family:Arial,Helvetica,sans-serif}
-body .container,body main,body .conteudo,body .conteudo-principal{background:transparent!important;color:var(--text)!important}\nbody .container:has(.tela){background:var(--surface)!important;color:var(--text)!important;box-shadow:var(--shadow)!important}
+body .container,body main,body .conteudo,body .conteudo-principal{background:transparent!important;color:var(--text)!important}
+body .container:has(.tela){background:var(--surface)!important;color:var(--text)!important;box-shadow:var(--shadow)!important}
 body h1,body h2,body h3,body h4,body h5,body h6,body strong,body .titulo,body .valor,body .nome{color:var(--text)}
 body p,body label,body small,body .descricao,body .subtitulo,body .texto-secundario{color:var(--muted)}
 /* Cartões de conteúdo recebem a identidade verde. Elementos de bancos ficam excluídos. */
@@ -140,3 +141,195 @@ body .campo-senha .toggle-senha svg{width:18px!important;height:18px!important;m
 body .campo-senha .toggle-senha .oculto{display:none!important}
 body .oculto{display:none!important}
 @media(prefers-reduced-motion:reduce){html,body,*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Superfícies neutras e utilitárias: não devem herdar o verde dos cards. */
+body .card-form,
+body .filtros,
+body .filtro-periodo,
+body .filtro-campos,
+body .abas,
+body .seletor-mes,
+body .calendario,
+body .painelLembrete,
+body .modalPagamento,
+body .vazio,
+body .filtro-gasto-chip,
+body .limite-chip,
+body .dia-celula,
+body .tipo,
+body .meta-mes-seletor,
+body .alternador,
+body .card-form .resumo:not(.aviso) {
+  background:var(--surface)!important;
+  background-image:none!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+  box-shadow:var(--shadow-soft);
+}
+body .card-form h2,
+body .card-form h3,
+body .card-form .grupo h3,
+body .card-form .campo label,
+body .card-form .dica,
+body .filtros label,
+body .filtros p,
+body .filtros small,
+body .vazio,
+body .vazio * {
+  color:var(--text)!important;
+}
+body .card-form .grupo h3 {
+  color:var(--brand-strong)!important;
+  border-bottom-color:var(--border)!important;
+}
+body .card-form .campo label,
+body .card-form .dica,
+body .filtros small,
+body .filtros .descricao {
+  color:var(--muted)!important;
+}
+body .card-form .resumo:not(.aviso),
+body .card-form .resumo:not(.aviso) * {
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+}
+body .card-form .resumo.aviso {
+  background:var(--surface-3)!important;
+  color:var(--warning)!important;
+}
+body .card-form input,
+body .card-form select,
+body .card-form textarea,
+body .campoLembrete input,
+body .campoLembrete select,
+body .campoLembrete textarea,
+body #formRapido input,
+body #formRapido select {
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+body .card-form input:disabled,
+body .card-form select:disabled,
+body .card-form textarea:disabled {
+  background:var(--surface-3)!important;
+  color:var(--muted)!important;
+}
+body .alternador button {
+  background:transparent!important;
+  color:var(--muted)!important;
+}
+body .alternador button.ativo {
+  background:var(--surface-3)!important;
+  color:var(--text)!important;
+}
+body .vazio {
+  background:var(--surface)!important;
+  color:var(--muted)!important;
+}
+body .vazio * {
+  color:inherit!important;
+}
+body .dia-celula,
+body .dia-celula * {
+  color:var(--text)!important;
+}
+body .dia-celula.ativo,
+body .dia-celula.selecionado {
+  background:var(--brand-soft)!important;
+  color:var(--brand-strong)!important;
+}
+body .aviso-caps {
+  background:#fef3c7!important;
+  color:#92400e!important;
+}
+
+
+/* Campos inseridos dentro de cards verdes mantêm superfície e texto próprios. */
+body .card input,
+body .card select,
+body .card textarea,
+body .bloco input,
+body .bloco select,
+body .bloco textarea,
+body .painel input,
+body .painel select,
+body .painel textarea,
+body .secao input,
+body .secao select,
+body .secao textarea,
+body .resumo-card input,
+body .resumo-card select,
+body .resumo-card textarea,
+body .meta-card input,
+body .meta-card select,
+body .meta-card textarea,
+body .transacao-card input,
+body .transacao-card select,
+body .transacao-card textarea,
+body .form-card input,
+body .form-card select,
+body .form-card textarea,
+body .categoria input,
+body .categoria select,
+body .categoria textarea,
+body .orcamento input,
+body .orcamento select,
+body .orcamento textarea,
+body .meta input,
+body .meta select,
+body .meta textarea,
+body .emprestimo input,
+body .emprestimo select,
+body .emprestimo textarea {
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+body .card input::placeholder,
+body .card textarea::placeholder,
+body .bloco input::placeholder,
+body .bloco textarea::placeholder,
+body .painel input::placeholder,
+body .painel textarea::placeholder,
+body .secao input::placeholder,
+body .secao textarea::placeholder {
+  color:var(--muted)!important;
+}
+
+body .bloco-gastos input,
+body .bloco-gastos select,
+body .bloco-gastos textarea,
+body .meta-gasto-card input,
+body .meta-gasto-card select,
+body .meta-gasto-card textarea,
+body .periodo-personalizado input,
+body .periodo-personalizado select {
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+
+body .meta-gasto-card input,
+body .meta-gasto-card select,
+body .meta-gasto-card textarea {
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+
+/* Mais específico que a regra de texto dos cards: campos internos continuam legíveis. */
+body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco) input,
+body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco) select,
+body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco) textarea,
+body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco) input,
+body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco) select,
+body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco) textarea {
+  background:var(--surface-2)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+
+/* Texto auxiliar gerado dinamicamente pela tela de histórico. */
+body p[style*="#aaa"]{color:var(--muted)!important}

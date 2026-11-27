@@ -6,8 +6,8 @@
 }
 
 body{
-    background:#f4f6fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
     padding-bottom:30px;
 }
 
@@ -65,7 +65,7 @@ body{
 /* ---------------- CONTROLES (mesmos estilos que existiam no dashboard) ---------------- */
 
 .bloco-gastos{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:20px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -87,9 +87,9 @@ body{
 
 .filtro-gasto-chip{
     flex-shrink:0;
-    border:1px solid #ddd;
-    background:white;
-    color:#555;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
     padding:8px 14px;
     border-radius:50px;
     font-size:13px;
@@ -116,13 +116,13 @@ body{
     flex-direction:column;
     gap:4px;
     font-size:12px;
-    color:#666;
+    color:var(--muted);
 }
 
 .periodo-personalizado input{
     padding:8px;
     border-radius:10px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     font-family:inherit;
 }
 
@@ -159,7 +159,7 @@ body{
     margin-top:10px;
     font-size:12px;
     line-height:1.4;
-    color:#64748B;
+    color:var(--muted);
 }
 
 .gastos-fixos{
@@ -170,7 +170,7 @@ body{
 }
 
 .gasto-fixo{
-    background:#f4f6fb;
+    background:var(--surface-2);
     border-radius:14px;
     padding:12px;
     text-align:center;
@@ -179,7 +179,7 @@ body{
 .gasto-fixo span{
     display:block;
     font-size:12px;
-    color:#777;
+    color:var(--muted);
     margin-bottom:4px;
 }
 
@@ -220,7 +220,7 @@ body{
 }
 
 .gasto-detalhe{
-    background:#f4f6fb;
+    background:var(--surface-2);
     border-radius:14px;
     padding:12px;
 }
@@ -228,20 +228,20 @@ body{
 .gasto-detalhe span{
     display:block;
     font-size:12px;
-    color:#777;
+    color:var(--muted);
     margin-bottom:6px;
 }
 
 .gasto-detalhe strong{
     font-size:15px;
-    color:#333;
+    color:var(--text);
     word-break:break-word;
 }
 
 .gastos-por-categoria h3{
     font-size:15px;
     margin-bottom:12px;
-    color:#333;
+    color:var(--text);
 }
 
 .linha-categoria-gasto{
@@ -256,7 +256,7 @@ body{
     display:flex;
     justify-content:space-between;
     font-size:13px;
-    color:#444;
+    color:var(--text);
     margin-bottom:5px;
 }
 
@@ -274,7 +274,7 @@ body{
 }
 
 .sem-dados-gasto{
-    color:#777;
+    color:var(--muted);
     text-align:center;
     padding:10px 0;
     font-size:14px;
@@ -300,7 +300,7 @@ body{
 /* ---------------- META DE GASTO DO MÊS ---------------- */
 
 .meta-gasto-card{
-    background:#f4f6fb;
+    background:var(--surface-2);
     border-radius:16px;
     padding:16px;
     margin-bottom:16px;
@@ -312,13 +312,13 @@ body{
     align-items:center;
     font-size:14px;
     font-weight:bold;
-    color:#333;
+    color:var(--text);
     margin-bottom:10px;
 }
 
 .btn-meta-gasto{
     border:none;
-    background:white;
+    background:var(--surface);
     color:var(--brand-strong);
     font-size:12px;
     font-weight:bold;
@@ -329,7 +329,7 @@ body{
 
 .meta-gasto-vazio{
     font-size:13px;
-    color:#777;
+    color:var(--muted);
 }
 
 .meta-gasto-valores{
@@ -342,12 +342,12 @@ body{
 
 .meta-gasto-valores strong{
     font-size:20px;
-    color:#333;
+    color:var(--text);
 }
 
 .meta-gasto-valores span{
     font-size:13px;
-    color:#666;
+    color:var(--muted);
 }
 
 .progresso.meta-ok{ background:#16a34a; }
@@ -357,7 +357,7 @@ body{
 .meta-gasto-situacao{
     font-size:13px;
     margin-top:8px;
-    color:#555;
+    color:var(--text);
 }
 
 .meta-gasto-situacao.estourou{ color:#dc2626; font-weight:bold; }
@@ -370,7 +370,7 @@ body{
 .meta-gasto-edicao input{
     width:100%;
     padding:11px 12px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:15px;
     margin-bottom:10px;
@@ -393,7 +393,7 @@ body{
 
 .btn-meta-salvar{ background:var(--brand-strong); color:white; }
 .btn-meta-remover{ background:#fee2e2; color:#dc2626; }
-.btn-meta-cancelar{ background:#e5e7eb; color:#555; }
+.btn-meta-cancelar{ background:#e5e7eb; color:var(--text); }
 
 
 .meta-mes-seletor{
@@ -403,14 +403,14 @@ body{
     flex-wrap:wrap;
     margin:0 0 12px;
     font-size:13px;
-    color:#64748b;
+    color:var(--muted);
 }
 .meta-mes-seletor input{
     padding:8px 10px;
     border:1px solid #d8dce8;
     border-radius:10px;
-    background:white;
-    color:#333;
+    background:var(--surface);
+    color:var(--text);
     font:inherit;
 }
 
@@ -430,7 +430,7 @@ body{
     align-items:center;
     font-size:14px;
     font-weight:bold;
-    color:#333;
+    color:var(--text);
     margin-bottom:10px;
 }
 
@@ -466,7 +466,7 @@ body{
 
 .conta-pagar-linha > span{
     font-weight:bold;
-    color:#333;
+    color:var(--text);
     white-space:nowrap;
 }
 
@@ -504,14 +504,14 @@ body{
     display:block;
     font-size:11px;
     margin-top:5px;
-    color:#777;
+    color:var(--muted);
 }
 
 .cat-comparacao.subiu{ color:#dc2626; }
 .cat-comparacao.desceu{ color:#16a34a; }
 
 .lancamentos-categoria{
-    background:#f4f6fb;
+    background:var(--surface-2);
     border-radius:12px;
     padding:4px 12px;
     margin-top:8px;
@@ -545,12 +545,12 @@ body{
 .categorias-zeradas{
     margin-top:18px;
     padding-top:14px;
-    border-top:1px dashed #ddd;
+    border-top:1px dashed var(--border);
 }
 
 .categorias-zeradas h4{
     font-size:13px;
-    color:#666;
+    color:var(--muted);
     margin-bottom:8px;
 }
 

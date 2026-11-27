@@ -6,8 +6,8 @@
 }
 
 body{
-    background:#f4f6fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
     padding-bottom:30px;
 }
 
@@ -58,7 +58,7 @@ body{
 
 .abas{
     display:flex;
-    background:white;
+    background:var(--surface);
     border-radius:16px;
     padding:6px;
     margin-bottom:18px;
@@ -73,7 +73,7 @@ body{
     border-radius:12px;
     font-size:15px;
     font-weight:bold;
-    color:#777;
+    color:var(--muted);
     cursor:pointer;
     transition:.2s;
 }
@@ -86,7 +86,7 @@ body{
 /* Formulário */
 
 .card-form{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:22px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -112,7 +112,7 @@ body{
 
 .campo label{
     font-weight:600;
-    color:#444;
+    color:var(--text);
     font-size:14px;
 }
 
@@ -120,11 +120,11 @@ select,
 input{
     width:100%;
     height:50px;
-    border:2px solid #ddd;
+    border:2px solid var(--border);
     border-radius:14px;
     padding:0 15px;
     font-size:16px;
-    background:white;
+    background:var(--surface);
 }
 
 select:focus,
@@ -152,10 +152,10 @@ input:focus{
 
 .btnCancelar{
     height:44px;
-    border:2px solid #ddd;
+    border:2px solid var(--border);
     border-radius:16px;
-    background:white;
-    color:#666;
+    background:var(--surface);
+    color:var(--muted);
     font-size:14px;
     font-weight:bold;
     cursor:pointer;
@@ -163,7 +163,7 @@ input:focus{
 }
 
 .btnCancelar:hover{
-    background:#f4f6fb;
+    background:var(--surface-2);
 }
 
 .oculto{
@@ -184,7 +184,7 @@ input:focus{
 
 .opcao-icone{
     border:2px solid transparent;
-    background:#f4f6fb;
+    background:var(--surface-2);
     border-radius:14px;
     padding:8px;
     display:flex;
@@ -211,7 +211,7 @@ input:focus{
 }
 
 .categoria{
-    background:white;
+    background:var(--surface);
     border-radius:16px;
     padding:16px 20px;
     display:flex;
@@ -270,7 +270,7 @@ input:focus{
 .categoria-excluir,
 .categoria-editar{
     border:none;
-    background:#f4f6fb;
+    background:var(--surface-2);
     width:38px;
     height:38px;
     border-radius:10px;
@@ -285,12 +285,12 @@ input:focus{
 }
 
 .vazio{
-    background:white;
+    background:var(--surface);
     padding:40px;
     text-align:center;
     border-radius:18px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
-    color:#777;
+    color:var(--muted);
 }
 
 /* Bottom nav */
@@ -301,7 +301,7 @@ input:focus{
     left:0;
     width:100%;
     height:75px;
-    background:white;
+    background:var(--surface);
     display:flex;
     justify-content:space-around;
     align-items:center;
@@ -310,7 +310,7 @@ input:focus{
 
 .bottom-nav a{
     text-decoration:none;
-    color:#777;
+    color:var(--muted);
     display:flex;
     flex-direction:column;
     align-items:center;

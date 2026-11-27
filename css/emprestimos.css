@@ -6,8 +6,8 @@
 }
 
 body{
-    background:#f4f6fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
     padding-bottom:30px;
 }
 
@@ -65,7 +65,7 @@ body{
 }
 
 .resumo-card{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:18px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -78,7 +78,7 @@ body{
 
 .resumo-card p{
     font-size:13px;
-    color:#666;
+    color:var(--muted);
 }
 
 .resumo-card h2{
@@ -130,7 +130,7 @@ body{
 .dica-novo{
     margin:10px 4px 0;
     font-size:12px;
-    color:#64748B;
+    color:var(--muted);
 }
 
 /* Abas */
@@ -147,7 +147,7 @@ body{
     border:none;
     border-radius:14px;
     background:#e9e9f2;
-    color:#555;
+    color:var(--text);
     font-weight:bold;
     cursor:pointer;
 }
@@ -165,7 +165,7 @@ body{
 }
 
 .emprestimo{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:20px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -203,7 +203,7 @@ body{
     justify-content:space-between;
     margin-top:16px;
     font-size:14px;
-    color:#444;
+    color:var(--text);
 }
 
 .barra{
@@ -236,7 +236,7 @@ body{
 .emprestimo-prazo{
     margin-top:6px;
     font-size:13px;
-    color:#666;
+    color:var(--muted);
 }
 
 .emprestimo-prazo.atrasado{
@@ -274,8 +274,8 @@ body{
     height:44px;
     border:none;
     border-radius:14px;
-    background:#f1f1f4;
-    color:#555;
+    background:var(--surface-2);
+    color:var(--text);
     font-weight:600;
     cursor:pointer;
 }
@@ -289,7 +289,7 @@ body{
     padding-top:12px;
     border-top:1px solid #eee;
     font-size:13px;
-    color:#555;
+    color:var(--text);
     display:grid;
     gap:6px;
 }
@@ -301,9 +301,9 @@ body{
 
 .vazio{
     text-align:center;
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:30px;
-    color:#666;
+    color:var(--muted);
     box-shadow:0 5px 15px rgba(0,0,0,.08);
 }

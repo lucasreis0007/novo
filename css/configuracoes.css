@@ -6,8 +6,8 @@
 }
 
 body{
-    background:#f4f6fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
     padding-bottom:60px;
 }
 
@@ -59,7 +59,7 @@ body{
 }
 
 .bloco{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:22px;
     box-shadow:0 5px 15px rgba(0,0,0,.06);
@@ -71,13 +71,13 @@ body{
 }
 
 .descricao{
-    color:#666;
+    color:var(--muted);
     font-size:14px;
     margin-bottom:16px;
 }
 
 .emailConta{
-    color:#666;
+    color:var(--muted);
     font-size:14px;
     margin-bottom:16px;
     word-break:break-all;
@@ -95,8 +95,8 @@ button{
     margin-bottom:10px;
     border:1px solid #e0e0e0;
     border-radius:12px;
-    background:#f8f9fc;
-    color:#222;
+    background:var(--surface-2);
+    color:var(--text);
     font-size:15px;
     font-weight:600;
     transition:.2s;
@@ -156,7 +156,7 @@ button{
 
 .form-senha input{
     padding:12px 14px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:12px;
     font-size:15px;
 }

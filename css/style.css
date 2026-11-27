@@ -23,7 +23,7 @@ body{
 
     width:400px;
 
-    background:white;
+    background:var(--surface);
 
     padding:40px;
 
@@ -73,7 +73,7 @@ h1{
 
 p{
 
-    color:#666;
+    color:var(--muted);
 
     margin-bottom:35px;
 
@@ -113,7 +113,7 @@ button:hover{
     width:100%;
     padding:14px;
     margin-bottom:12px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:15px;
 }

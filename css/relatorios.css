@@ -6,7 +6,7 @@
 }
 
 body{
-    background:#f4f6fb;
+    background:var(--bg);
 }
 
 .header{
@@ -53,7 +53,7 @@ body{
 }
 
 .filtros{
-    background:white;
+    background:var(--surface);
     padding:16px 20px;
     border-radius:16px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -63,7 +63,7 @@ body{
 .filtros select{
     width:100%;
     padding:12px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:15px;
 }
@@ -75,7 +75,7 @@ body{
 
 .exportar-pdf h2{
     font-size:17px;
-    color:#333;
+    color:var(--text);
     margin-bottom:14px;
 }
 
@@ -94,14 +94,14 @@ body{
 
 .exportar-pdf label{
     font-size:12px;
-    color:#777;
+    color:var(--muted);
 }
 
 .exportar-pdf input,
 .exportar-pdf select{
     width:100%;
     padding:10px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:14px;
 }
@@ -152,7 +152,7 @@ body{
 }
 
 .resumo-card{
-    background:white;
+    background:var(--surface);
     border-radius:16px;
     padding:16px;
     text-align:center;
@@ -160,7 +160,7 @@ body{
 }
 
 .resumo-card p{
-    color:#777;
+    color:var(--muted);
     font-size:13px;
     margin-bottom:6px;
 }
@@ -176,7 +176,7 @@ body{
 .resumo-card.guardado{ grid-column:1 / -1; }
 
 .bloco-grafico{
-    background:white;
+    background:var(--surface);
     border-radius:18px;
     padding:22px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
@@ -185,7 +185,7 @@ body{
 
 .bloco-grafico h2{
     font-size:17px;
-    color:#333;
+    color:var(--text);
     margin-bottom:18px;
 }
 
@@ -207,7 +207,7 @@ body{
     align-items:center;
     gap:8px;
     font-size:13px;
-    color:#444;
+    color:var(--text);
 }
 
 .legenda-bolinha{
@@ -219,7 +219,7 @@ body{
 
 .sem-dados{
     text-align:center;
-    color:#777;
+    color:var(--muted);
     padding:30px 0;
 }
 
@@ -243,7 +243,7 @@ body{
 
 .filtro-categorias-topo h2{
     font-size:17px;
-    color:#333;
+    color:var(--text);
 }
 
 .btn-limpar-categorias{
@@ -258,7 +258,7 @@ body{
 .filtro-grupo-titulo{
     font-size:12px;
     font-weight:bold;
-    color:#777;
+    color:var(--muted);
     margin:12px 0 6px;
 }
 
@@ -269,9 +269,9 @@ body{
 }
 
 .filtro-gasto-chip{
-    border:1px solid #ddd;
-    background:white;
-    color:#555;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
     padding:8px 14px;
     border-radius:50px;
     font-size:13px;
@@ -289,12 +289,12 @@ body{
     margin-top:12px;
     font-size:12px;
     line-height:1.4;
-    color:#64748B;
+    color:var(--muted);
 }
 
 .pdf-categorias-texto{
     font-size:14px;
-    color:#333;
+    color:var(--text);
     padding:10px 0;
     line-height:1.4;
 }

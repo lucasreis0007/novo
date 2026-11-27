@@ -6,8 +6,8 @@
 }
 
 body{
-    background:#f4f6fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
     padding-bottom:40px;
 }
 
@@ -68,7 +68,7 @@ form{
 
 .campo label{
     font-weight:600;
-    color:#444;
+    color:var(--text);
 }
 
 .tipo-container{
@@ -80,8 +80,8 @@ form{
 .tipo{
     flex:1 1 100px;
     height:55px;
-    border:2px solid #ddd;
-    background:white;
+    border:2px solid var(--border);
+    background:var(--surface);
     border-radius:15px;
     cursor:pointer;
     font-size:16px;
@@ -140,11 +140,11 @@ select,
 input{
     width:100%;
     height:55px;
-    border:2px solid #ddd;
+    border:2px solid var(--border);
     border-radius:15px;
     padding:0 15px;
     font-size:16px;
-    background:white;
+    background:var(--surface);
 }
 
 select:focus,
@@ -155,7 +155,7 @@ input:focus{
 
 .saldoBanco{
     font-size:14px;
-    color:#666;
+    color:var(--muted);
     margin-top:2px;
 }
 

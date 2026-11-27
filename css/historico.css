@@ -6,7 +6,7 @@
 }
 
 body{
-    background:#f4f6fb;
+    background:var(--bg);
 }
 
 header{
@@ -58,7 +58,7 @@ header{
 }
 
 .filtros{
-    background:white;
+    background:var(--surface);
     padding:20px;
     border-radius:18px;
     display:grid;
@@ -75,7 +75,7 @@ header{
 .filtros input,
 .filtros select{
     padding:12px;
-    border:1px solid #ddd;
+    border:1px solid var(--border);
     border-radius:10px;
     font-size:15px;
 }
@@ -93,7 +93,7 @@ header{
 }
 
 .movimentacao{
-    background:white;
+    background:var(--surface);
     border-radius:16px;
     padding:20px;
     display:flex;
@@ -109,11 +109,11 @@ header{
 
 .info h3{
     margin-bottom:8px;
-    color:#333;
+    color:var(--text);
 }
 
 .info p{
-    color:#666;
+    color:var(--muted);
     margin:3px 0;
 }
 
@@ -197,12 +197,12 @@ button:hover{
 }
 
 .vazio{
-    background:white;
+    background:var(--surface);
     padding:40px;
     text-align:center;
     border-radius:18px;
     box-shadow:0 5px 15px rgba(0,0,0,.08);
-    color:#777;
+    color:var(--muted);
 }
 
 @media (max-width:768px){
