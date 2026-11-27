@@ -19,7 +19,7 @@ const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
 window.sair = sair;
 
 // Carregado uma vez só pra resolver os ícones personalizados das categorias.
-const categoriasSalvas = JSON.parse(localStorage.getItem("categorias")) || {};
+let categoriasSalvas = JSON.parse(localStorage.getItem("categorias")) || {};
 
 // Metas (pra mostrar o ícone escolhido nos lançamentos de meta).
 const metasParaIcone = JSON.parse(localStorage.getItem("metas")) || [];
@@ -320,9 +320,21 @@ function carregarBancos() {
 
 function categoriasDeSaida() {
 
+    // Rele a lista persistida ao abrir o formulário: evita usar a cópia
+    // antiga carregada quando o calendário foi aberto antes de editar categorias.
+    categoriasSalvas = JSON.parse(localStorage.getItem("categorias")) || {};
+
     const saida = Array.isArray(categoriasSalvas.saida) ? categoriasSalvas.saida : [];
 
-    return saida.filter(c => c.natureza !== "Resgate" && c.natureza !== "Meta" && c.natureza !== "Empréstimo");
+    // Lembretes de pagamento aceitam despesas, reservas e categorias Meta
+    // vinculadas a objetivos. Excluímos apenas categorias que representam
+    // entrada/retirada, que não devem ser escolhidas como conta a pagar.
+    return saida.filter(c => {
+        const natureza = String(c?.natureza || "Despesa")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .trim().toLowerCase();
+        return natureza !== "resgate" && natureza !== "emprestimo";
+    });
 }
 
 function naturezaDaCategoria(nome) {
@@ -512,6 +524,15 @@ async function marcarComoPago(lembrete, dataISO) {
 
             if (!confirmar) return;
 
+            // Se o lembrete alimentou uma meta, desfaz também o valor guardado nela.
+            if (movCriada.natureza === "Meta") {
+                const resultadoMeta = await devolverValorParaMeta(movCriada);
+                if (!resultadoMeta) {
+                    avisoMetaAtualizada(null, movCriada);
+                    return;
+                }
+            }
+
             movimentacoes = movimentacoes.filter(mov => mov.id !== movCriada.id);
             await salvarMovimentacoes();
         }
@@ -558,10 +579,25 @@ async function marcarComoPago(lembrete, dataISO) {
         if (!receber) categoria = resposta.categoria;
     }
 
+    const natureza = receber ? "Entrada" : naturezaDaCategoria(categoria);
+    const categoriaMeta = natureza === "Meta"
+        ? (categoriasSalvas.saida || []).find(c => c.nome === categoria && c.natureza === "Meta")
+        : null;
+    const metas = JSON.parse(localStorage.getItem("metas")) || [];
+    const metaVinculada = categoriaMeta
+        ? metas.find(m => String(m.id) === String(categoriaMeta.metaId))
+        : null;
+
+    if (natureza === "Meta" && !metaVinculada) {
+        alert(`A categoria "${categoria}" não está vinculada a uma meta válida. Corrija a categoria em Categorias antes de pagar este lembrete.`);
+        return;
+    }
+
     const novaMov = {
         id: Date.now(),
         tipo: receber ? "Entrada" : "Saída",
-        natureza: receber ? "Entrada" : naturezaDaCategoria(categoria),
+        natureza,
+        ...(metaVinculada ? { metaId: metaVinculada.id } : {}),
         banco,
         categoria,
         valor,
@@ -570,6 +606,11 @@ async function marcarComoPago(lembrete, dataISO) {
         lembreteId: lembrete.id,
         lembreteChave: chave
     };
+
+    if (metaVinculada) {
+        metaVinculada.valorAtual = Math.round((Number(metaVinculada.valorAtual) + valor) * 100) / 100;
+        await localStorage.setItem("metas", JSON.stringify(metas));
+    }
 
     movimentacoes.push(novaMov);
     await salvarMovimentacoes();

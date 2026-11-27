@@ -297,47 +297,79 @@ function renderizarContasAPagar(periodo, totalGastoPeriodo) {
         (semValor > 0 ? ` (${semValor} conta${semValor > 1 ? "s" : ""} sem valor não entram na soma).` : ".");
 }
 
-// ---------------- META DE GASTO DO MÊS ----------------
-// Guardada em "metaGastoMensal" (número). Sempre compara com o mês atual,
-// independente do filtro escolhido.
+// ---------------- META DE GASTOS POR MÊS ----------------
+// Cada mês (AAAA-MM) possui uma meta independente; definir/editar um mês
+// não altera as metas dos demais meses.
 
-function carregarMetaGasto() {
-    const valor = Number(JSON.parse(localStorage.getItem("metaGastoMensal")));
+function mesAtualGastoISO() {
+    return `${hojeGastos.getFullYear()}-${String(hojeGastos.getMonth() + 1).padStart(2, "0")}`;
+}
+
+const elMetaMes = document.getElementById("metaGastoMes");
+elMetaMes.value = mesAtualGastoISO();
+
+function carregarLimitesGasto() {
+    let limites = {};
+    try {
+        const salvo = JSON.parse(localStorage.getItem("limitesGastoMensais"));
+        if (salvo && typeof salvo === "object" && !Array.isArray(salvo)) limites = salvo;
+    } catch (_) {}
+
+    // Migração da antiga meta única: atribui o valor ao mês atual sem apagá-la.
+    if (!Object.keys(limites).length) {
+        try {
+            const antiga = Number(JSON.parse(localStorage.getItem("metaGastoMensal")));
+            if (antiga > 0) limites[mesAtualGastoISO()] = antiga;
+        } catch (_) {}
+    }
+    return limites;
+}
+
+function carregarMetaGasto(mes = elMetaMes.value || mesAtualGastoISO()) {
+    const valor = Number(carregarLimitesGasto()[mes]);
     return valor > 0 ? valor : 0;
 }
 
-function renderizarMetaGasto() {
+function periodoDoMesSelecionado(mesISO) {
+    const [ano, mes] = mesISO.split("-").map(Number);
+    const inicio = `${mesISO}-01`;
+    const fim = formatarISOGastos(new Date(ano, mes, 0));
+    return { inicio, fim };
+}
 
-    const meta = carregarMetaGasto();
+function renderizarMetaGasto() {
+    const mesISO = elMetaMes.value || mesAtualGastoISO();
+    const meta = carregarMetaGasto(mesISO);
     const conteudo = document.getElementById("metaGastoConteudo");
     const botao = document.getElementById("btnEditarMetaGasto");
+    const periodo = periodoDoMesSelecionado(mesISO);
+    const gasto = totalGasto(movimentacoesGastoNoPeriodo(periodo.inicio, periodo.fim));
 
-    botao.textContent = meta > 0 ? "✏️ Editar" : "✏️ Definir";
+    botao.textContent = meta > 0 ? "✏️ Editar limite" : "✏️ Definir limite";
 
     if (meta <= 0) {
-        conteudo.innerHTML = `<p class="meta-gasto-vazio">Defina quanto você quer gastar por mês para acompanhar aqui.</p>`;
+        conteudo.innerHTML = `<p class="meta-gasto-vazio">Defina um limite para ${mesISO}. Cada mês pode ter um valor diferente.</p>`;
         return;
     }
 
-    const pMes = periodoParaFiltro("esteMes");
-    const gasto = totalGasto(movimentacoesGastoNoPeriodo(pMes.inicio, pMes.fim));
-
     const percentual = (gasto / meta) * 100;
     const restante = meta - gasto;
-
     const classe = percentual >= 100 ? "estourou" : percentual >= 80 ? "perto" : "ok";
 
-    const diasRestantes = diferencaEmDiasGastos(hojeGastosISO, pMes.fim);
+    const [anoSelecionado, mesSelecionado] = mesISO.split("-").map(Number);
+    const mesAtual = mesISO === mesAtualGastoISO();
+    const diasNoMes = new Date(anoSelecionado, mesSelecionado, 0).getDate();
+    const diaReferencia = mesAtual ? hojeGastos.getDate() : (mesISO < mesAtualGastoISO() ? diasNoMes : 0);
+    const diasRestantes = Math.max(0, diasNoMes - diaReferencia);
 
     let situacao;
-
     if (restante < 0) {
-        situacao = `🚨 Você passou ${moeda(Math.abs(restante))} da meta.`;
+        situacao = `🚨 Você passou ${moeda(Math.abs(restante))} do limite.`;
     } else if (restante === 0) {
-        situacao = "⚠️ Você chegou exatamente na meta.";
+        situacao = "⚠️ Você chegou exatamente ao limite.";
     } else {
         situacao = `Restam ${moeda(restante)}` +
-            (diasRestantes > 0 ? ` — dá ${moeda(restante / diasRestantes)} por dia nos ${diasRestantes} dia${diasRestantes > 1 ? "s" : ""} que faltam.` : ".");
+            (diasRestantes > 0 ? ` — média de ${moeda(restante / diasRestantes)} por dia nos ${diasRestantes} dia${diasRestantes > 1 ? "s" : ""} restantes.` : ".");
     }
 
     conteudo.innerHTML = `
@@ -346,7 +378,7 @@ function renderizarMetaGasto() {
             <span>de ${moeda(meta)} (${percentual.toFixed(0)}%)</span>
         </div>
         <div class="barra">
-            <div class="progresso meta-${classe}" style="width:${Math.min(100, percentual)}%"></div>
+            <div class="progresso meta-${classe}" style="width:${Math.min(100, Math.max(0, percentual))}%"></div>
         </div>
         <p class="meta-gasto-situacao ${classe}">${situacao}</p>
     `;
@@ -356,11 +388,8 @@ const elMetaEdicao = document.getElementById("metaGastoEdicao");
 const elMetaInput = document.getElementById("metaGastoInput");
 
 document.getElementById("btnEditarMetaGasto").addEventListener("click", () => {
-
     const aberto = elMetaEdicao.style.display !== "none";
-
     elMetaEdicao.style.display = aberto ? "none" : "block";
-
     if (!aberto) {
         const meta = carregarMetaGasto();
         elMetaInput.value = meta > 0 ? meta : "";
@@ -368,31 +397,36 @@ document.getElementById("btnEditarMetaGasto").addEventListener("click", () => {
     }
 });
 
+elMetaMes.addEventListener("change", () => {
+    elMetaEdicao.style.display = "none";
+    renderizarMetaGasto();
+});
+
 document.getElementById("btnCancelarMetaGasto").addEventListener("click", () => {
     elMetaEdicao.style.display = "none";
 });
 
 document.getElementById("btnSalvarMetaGasto").addEventListener("click", async () => {
-
     const valor = Number(elMetaInput.value);
-
     if (!(valor > 0)) {
         alert("Digite um valor maior que zero.");
         return;
     }
-
-    await localStorage.setItem("metaGastoMensal", JSON.stringify(Math.round(valor * 100) / 100));
-
+    const limites = carregarLimitesGasto();
+    limites[elMetaMes.value || mesAtualGastoISO()] = Math.round(valor * 100) / 100;
+    await localStorage.setItem("limitesGastoMensais", JSON.stringify(limites));
     elMetaEdicao.style.display = "none";
     renderizarMetaGasto();
 });
 
 document.getElementById("btnRemoverMetaGasto").addEventListener("click", async () => {
-
-    if (carregarMetaGasto() > 0 && !confirm("Remover a meta de gasto mensal?")) return;
-
+    const mes = elMetaMes.value || mesAtualGastoISO();
+    if (carregarMetaGasto(mes) > 0 && !confirm(`Remover o limite de gastos de ${mes}?`)) return;
+    const limites = carregarLimitesGasto();
+    delete limites[mes];
+    await localStorage.setItem("limitesGastoMensais", JSON.stringify(limites));
+    // Impede que a antiga meta única seja migrada novamente após removê-la.
     await localStorage.setItem("metaGastoMensal", JSON.stringify(0));
-
     elMetaEdicao.style.display = "none";
     renderizarMetaGasto();
 });
