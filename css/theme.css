@@ -262,166 +262,141 @@ html[data-theme="light"] #btnRendimento:not(.ativo){
   background-image:none!important;
 }
 
-/* ======================================================================
-   REVISÃO GLOBAL DE CONTRASTE E AÇÕES — sem alterar lógica do aplicativo
-   ====================================================================== */
+/* === Revisão transversal: valores, estados pagos e botões de ícone === */
 
-/* Identificação financeira consistente: entrada verde e saída vermelha. */
-body .movimentacao .valor.entrada,
-body .movimentacaoDia .valor.entrada,
+/* Valores de entrada/saída: fundo semântico e números sempre brancos. */
 body .valor.entrada,
-body .resumo-item.entrada strong,
-body .resumo-card.entrada h3 {
-  color:#16834d!important;
-}
-body .movimentacao .valor.despesa,
-body .movimentacao .valor.saida,
-body .movimentacaoDia .valor.despesa,
-body .movimentacaoDia .valor.saida,
-body .valor.despesa,
-body .valor.saida,
-body .resumo-item.despesa strong,
-body .resumo-card.despesa h3 {
-  color:#d92d3a!important;
-}
-/* Cartões verdes preservam o texto branco; somente valores semânticos recebem cor. */
 body .movimentacao .valor.entrada,
 body .movimentacaoDia .valor.entrada,
+body .resumo-item.entrada strong,
+body .resumo-card.entrada h3,
+body .card.entrada h3 {
+  background:#16834d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-radius:8px;
+  padding:2px 8px;
+}
+body .valor.despesa,
 body .movimentacao .valor.despesa,
-body .movimentacao .valor.saida,
 body .movimentacaoDia .valor.despesa,
-body .movimentacaoDia .valor.saida {font-weight:700!important}
-
-
-/* Cartões de movimentação neutros para destacar valores verdes/vermelhos. */
-body .movimentacao,body .movimentacaoDia {
-  background:var(--surface)!important;color:var(--text)!important;
-  border:1px solid var(--border)!important;box-shadow:var(--shadow-soft)!important;
+body .resumo-item.despesa strong,
+body .resumo-item.despesa .valor,
+body .resumo-card.despesa h3,
+body .card.despesa h3 {
+  background:#c93643!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-radius:8px;
+  padding:2px 8px;
 }
-body .movimentacao .info h3,body .movimentacaoDia .info h3 {color:var(--text)!important}
-body .movimentacao .info p,body .movimentacaoDia .info p {color:var(--muted)!important}
-body .resumo-item.entrada {background:linear-gradient(135deg,#16834d,#239b61)!important;color:#fff!important}
-body .resumo-item.despesa {background:linear-gradient(135deg,#c93643,#e34b57)!important;color:#fff!important}
-body .resumo-item.entrada *,body .resumo-item.despesa * {color:#fff!important}
 
-/* Calendário: células claras no tema branco, algarismos verdes e pontos semânticos. */
-html[data-theme="light"] body .calendario .dia-cel:not(.dia-selecionado) {
-  background:#fff!important;
-  border:1px solid #e1e9e3!important;
-  color:#16834d!important;
+/* Não aplicar o visual de cartão a um texto/valor que reutilize a classe emprestimo. */
+body .movimentacao .emprestimo-cor,
+body .movimentacaoDia .valor.emprestimo,
+body .valor.emprestimo,
+body .movimentacao .valor.emprestimo-cor {
+  display:inline-block;
+  background:transparent!important;
+  color:var(--brand-strong)!important;
+  -webkit-text-fill-color:var(--brand-strong)!important;
+  border:0!important;
   box-shadow:none!important;
-}
-html[data-theme="light"] body .calendario .dia-cel:not(.dia-selecionado) .numero-dia {
-  color:#16834d!important;
-}
-html[data-theme="light"] body .calendario .dia-cel:not(.dia-selecionado):hover {
-  background:#edf7f0!important;
-}
-html[data-theme="light"] body .calendario .dia-cel.outro-mes:not(.dia-selecionado) .numero-dia {
-  color:#91b6a0!important;
-}
-html[data-theme="dark"] body .calendario .dia-cel:not(.dia-selecionado) {
-  background:var(--surface-2)!important;
-  border:1px solid var(--border)!important;
-  color:#75d6a1!important;
-}
-html[data-theme="dark"] body .calendario .dia-cel:not(.dia-selecionado) .numero-dia {
-  color:#75d6a1!important;
-}
-body .calendario .dia-cel.dia-selecionado,
-body .calendario .dia-cel.dia-selecionado .numero-dia {
-  background:var(--brand-strong)!important;color:#fff!important;
-}
-body .calendario .dias-semana {color:var(--card-text)!important}
-body .calendario .ponto.entrada {background:#16a34a!important}
-body .calendario .ponto.despesa,
-body .calendario .ponto.saida {background:#e33445!important}
-
-/* Orçamentos: subpainéis, campos e calendários internos sempre legíveis. */
-body .orcamento .limite-bloco,
-body .orcamento .limite-personalizado,
-body .orcamento .limite-dica,
-body .orcamento .orcamento-dias,
-body .orcamento .orcamento-limites {
-  color:var(--text)!important;
-}
-body .orcamento .limite-bloco {
-  background:var(--surface)!important;
-  border:1px solid var(--border)!important;
-}
-body .orcamento .limite-bloco .limite-rotulo,
-body .orcamento .limite-bloco .limite-datas,
-body .orcamento .limite-gasto-periodo,
-body .orcamento .limite-titulo {color:var(--muted)!important}
-body .orcamento .limite-bloco .limite-valor {color:var(--brand-strong)!important}
-body .orcamento .limite-bloco .limite-valor.zerado {color:var(--danger)!important}
-body .orcamento .orcamento-mes {background:var(--brand-soft)!important;color:var(--brand-strong)!important}
-body .orcamento .dia-celula:not(.marcado) {
-  background:var(--surface)!important;color:var(--brand-strong)!important;border-color:var(--border)!important;
-}
-body .orcamento .dia-celula.marcado {background:var(--brand-strong)!important;color:#fff!important}
-body .orcamento .limite-chips .limite-chip:not(.ativo) {
-  background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;
-}
-body .orcamento .limite-chips .limite-chip.ativo {color:#fff!important}
-
-/* Campos e controles embutidos em cartões coloridos não herdam texto branco. */
-body .card-form,body .formulario,body .form-container,body .form-card,
-body .painel-form,body .filtros,body .filtro-container,body .filtro-periodo,
-body .filtro-campos,body .modal,body .modal-content,body .drawer-menu,
-body .painelLembrete,body .modalPagamento,body .rapido-sheet {
-  color:var(--text)!important;
-}
-body .card-form *,body .formulario *,body .form-container *,body .form-card *,
-body .painel-form *,body .filtros *,body .filtro-container *,
-body .modal *,body .modal-content *,body .painelLembrete *,body .modalPagamento * {
-  color:inherit;
-}
-body .card-form input,body .card-form select,body .card-form textarea,
-body .painelLembrete input,body .painelLembrete select,body .painelLembrete textarea,
-body .modalPagamento input,body .modalPagamento select,body .modalPagamento textarea {
-  background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--border)!important;
+  padding:0!important;
 }
 
-/* Remoção dos fundos quadrados/rebarbas dos botões que contêm ícones de ação.
-   O tamanho e a área clicável dos controles são preservados. */
-body .acoesMov .btnEditar,body .acoesMov .btnExcluir,
-body .acoesMovDia .btnEditarDia,body .acoesMovDia .btnExcluirDia,
+/* O cartão pago continua legível; não reduzir a opacidade de todo o conteúdo. */
+body .cardLembrete.pago { opacity:1!important; }
+body .cardLembrete.pago .infoLembrete h3,
+body .cardLembrete.pago .infoLembrete p { opacity:1!important; }
+body .selo.pago {
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  padding:5px 12px!important;
+  background:#16834d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #16834d!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+body .btnPagarLembrete.desfazer {
+  background:#16834d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #16834d!important;
+  opacity:1!important;
+}
+
+/* Ícones de editar/excluir: manter a área clicável, retirar quadrado, borda e sombra. */
+body .acoesMov button,
+body .acoesMovDia button,
+body .acoesMovDia .btnEditarDia,
+body .acoesMovDia .btnExcluirDia,
+body .meta-acoes button,
+body .orcamento-acoes button,
+body .categoria-acoes button,
+body .compra-acoes button,
 body .acoesLembreteCard button.icone,
-body .orcamento-acoes .orcamento-editar,body .orcamento-acoes .orcamento-excluir,
-body .categoria-acoes .categoria-editar,body .categoria-acoes .categoria-excluir,
-body .meta-acoes .meta-editar,body .meta-acoes .meta-excluir,
-body .meta-gasto-acoes button,
-body .acoesMov .btnEditar:hover,body .acoesMov .btnExcluir:hover,
-body .acoesMovDia .btnEditarDia:hover,body .acoesMovDia .btnExcluirDia:hover,
+body .acoes-editor button,
+body button.btn-remover,
+body button.btnEditarLembrete,
+body button.btnExcluirLembrete,
+body button.btnEditar,
+body button.btnExcluir,
+body button.meta-editar,
+body button.meta-excluir,
+body button.orcamento-editar,
+body button.orcamento-excluir,
+body button.categoria-editar,
+body button.categoria-excluir,
+body button.compra-editar,
+body button.compra-excluir,
+body button.conta-excluir {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline-offset:3px;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  min-width:0;
+}
+body .acoesMov button:hover,
+body .acoesMovDia button:hover,
+body .acoesMovDia .btnEditarDia:hover,
+body .acoesMovDia .btnExcluirDia:hover,
+body .meta-acoes button:hover,
+body .orcamento-acoes button:hover,
+body .categoria-acoes button:hover,
+body .compra-acoes button:hover,
 body .acoesLembreteCard button.icone:hover,
-body .orcamento-acoes .orcamento-editar:hover,body .orcamento-acoes .orcamento-excluir:hover,
-body .categoria-acoes .categoria-editar:hover,body .categoria-acoes .categoria-excluir:hover,
-body .meta-acoes .meta-editar:hover,body .meta-acoes .meta-excluir:hover {
-  background:transparent!important;background-image:none!important;
-  border:0!important;box-shadow:none!important;outline-offset:3px;
+body .acoes-editor button:hover,
+body button.btn-remover:hover,
+body button.btnEditarLembrete:hover,
+body button.btnExcluirLembrete:hover,
+body button.btnEditar:hover,
+body button.btnExcluir:hover,
+body button.meta-editar:hover,
+body button.meta-excluir:hover,
+body button.orcamento-editar:hover,
+body button.orcamento-excluir:hover,
+body button.categoria-editar:hover,
+body button.categoria-excluir:hover,
+body button.compra-editar:hover,
+body button.compra-excluir:hover,
+body button.conta-excluir:hover {
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  opacity:1!important;
 }
-body .acoesMov .btnEditar,body .acoesMovDia .btnEditarDia,
-body .orcamento-acoes .orcamento-editar,body .categoria-acoes .categoria-editar,
-body .meta-acoes .meta-editar {color:var(--muted)!important}
-body .acoesMov .btnExcluir,body .acoesMovDia .btnExcluirDia,
-body .orcamento-acoes .orcamento-excluir,body .categoria-acoes .categoria-excluir,
-body .meta-acoes .meta-excluir {color:var(--danger)!important}
-body .acoesMov button:hover,body .acoesMovDia button:hover,
-body .orcamento-acoes button:hover,body .categoria-acoes button:hover,
-body .meta-acoes button:hover {transform:scale(1.06)}
 
-/* Badges de estado e listas internas em ambos os temas. */
-body .programacao li.enviado {color:#16834d!important;background:color-mix(in srgb,#16a34a 12%,var(--surface))!important}
-body .programacao li.pausado {color:var(--muted)!important;background:var(--surface-2)!important}
-body .cartao-lembrete.receber {border-left-color:#16a34a!important}
-body .cartao-lembrete.pagar {border-left-color:#dc2626!important}
-body .cartao-lembrete .sub,body .cartao-lembrete .programacao {color:var(--muted)!important}
-
-/* Controles secundários não ficam com cores fixas inadequadas ao tema. */
-body .filtro-gasto-chip:not(.ativo),body .limite-chip:not(.ativo),
-body .btn-dias,body .btn-pequeno,body .filtro-categorias-aviso {
-  color:var(--text)!important;background:var(--surface-2)!important;border-color:var(--border)!important;
-}
-body .btn-meta-remover {background:var(--danger-soft)!important;color:var(--danger)!important}
-body .btn-meta-cancelar {background:var(--surface-3)!important;color:var(--text)!important}
+/* Botões e selos de estado precisam permanecer legíveis nos dois temas. */
+body .btnPagarLembrete,
+body .btnPagarLembrete.desfazer { color:#fff!important; -webkit-text-fill-color:#fff!important; }
+html[data-theme="dark"] body .selo.pago { background:#16834d!important; color:#fff!important; }
+html[data-theme="light"] body .selo.pago { background:#16834d!important; color:#fff!important; }
