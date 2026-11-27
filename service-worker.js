@@ -1,4 +1,4 @@
-const CACHE_NOME = "financas-cache-v53";
+const CACHE_NOME = "financas-cache-v54";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",
