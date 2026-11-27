@@ -264,32 +264,50 @@ html[data-theme="light"] #btnRendimento:not(.ativo){
 
 /* === Revisão transversal: valores, estados pagos e botões de ícone === */
 
-/* Valores de entrada/saída: fundo semântico e números sempre brancos. */
+/* Entrada/saída: o fundo do CARD inteiro é verde (entrada) ou vermelho (saída);
+   o número fica branco, sem retângulo próprio em volta. */
 body .valor.entrada,
-body .movimentacao .valor.entrada,
-body .movimentacaoDia .valor.entrada,
-body .resumo-item.entrada strong,
-body .resumo-card.entrada h3,
-body .card.entrada h3 {
-  background:#16834d!important;
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  border-radius:8px;
-  padding:2px 8px;
-}
 body .valor.despesa,
+body .movimentacao .valor.entrada,
 body .movimentacao .valor.despesa,
+body .movimentacaoDia .valor.entrada,
 body .movimentacaoDia .valor.despesa,
+body .resumo-item.entrada strong,
 body .resumo-item.despesa strong,
 body .resumo-item.despesa .valor,
+body .resumo-card.entrada h3,
 body .resumo-card.despesa h3,
+body .card.entrada h3,
 body .card.despesa h3 {
-  background:#c93643!important;
+  background:transparent!important;
+  background-image:none!important;
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
-  border-radius:8px;
-  padding:2px 8px;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
 }
+html body .movimentacao:has(.valor.entrada),
+html body .movimentacaoDia:has(.valor.entrada),
+html body .resumo-item.entrada,
+html body .resumo-card.entrada,
+html body .card.entrada:not(button) {
+  background:linear-gradient(135deg,#126f41,#16834d)!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+html body .movimentacao:has(.valor.despesa),
+html body .movimentacaoDia:has(.valor.despesa),
+html body .resumo-item.despesa,
+html body .resumo-card.despesa,
+html body .card.despesa:not(button) {
+  background:linear-gradient(135deg,#a82836,#c93643)!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+html body .resumo-item.entrada *,
+html body .resumo-item.despesa *,
+html body .resumo-card.entrada *,
+html body .resumo-card.despesa * { color:#fff!important; }
 
 /* Não aplicar o visual de cartão a um texto/valor que reutilize a classe emprestimo. */
 body .movimentacao .emprestimo-cor,
@@ -400,3 +418,70 @@ body .btnPagarLembrete,
 body .btnPagarLembrete.desfazer { color:#fff!important; -webkit-text-fill-color:#fff!important; }
 html[data-theme="dark"] body .selo.pago { background:#16834d!important; color:#fff!important; }
 html[data-theme="light"] body .selo.pago { background:#16834d!important; color:#fff!important; }
+
+
+/* === Correção v58: previsão, lembretes e orçamentos === */
+
+/* Previsão (Dashboard): sem retângulo escuro no tema preto; detalhes em vidro translúcido. */
+html[data-theme] body .previsao-card .previsao-expandir{
+  background:transparent!important;
+  border-color:rgba(255,255,255,.22)!important;
+  box-shadow:none!important;
+}
+html[data-theme] body .previsao-card .previsao-detalhes div{
+  background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  color:#fff!important;
+}
+html[data-theme] body .previsao-card .previsao-expandir>summary,
+html[data-theme] body .previsao-card .previsao-expandir>summary::after{color:#fff!important;background:transparent!important}
+
+/* Lembretes do Dashboard: data e título legíveis em ambos os temas. */
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash{
+  background:var(--surface-2)!important;
+  border:1px solid var(--border)!important;
+  border-left:5px solid var(--brand-strong)!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash.hoje{
+  background:color-mix(in srgb,#d97706 16%,var(--surface))!important;
+  border-left-color:#d97706!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash.atrasado{
+  background:color-mix(in srgb,#dc2626 16%,var(--surface))!important;
+  border-left-color:#dc2626!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash h3,
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash strong{
+  color:var(--text)!important;
+}
+html[data-theme] body .bloco-lembretes-dash .lembrete-dash p{
+  color:var(--text)!important;
+  opacity:.82;
+  font-weight:600;
+}
+
+/* Orçamentos: caixas "Hoje / Próximos 7 dias" e selo do mês legíveis (texto branco em vidro translúcido). */
+html[data-theme] body .orcamento .orcamento-mes{
+  background:rgba(255,255,255,.22)!important;
+  border:1px solid rgba(255,255,255,.35);
+  color:#fff!important;
+  font-weight:700;
+}
+html[data-theme] body .orcamento .limite-bloco{
+  background:rgba(0,0,0,.22)!important;
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff!important;
+}
+html[data-theme] body .orcamento .limite-bloco *{color:#fff!important}
+html[data-theme] body .orcamento .limite-bloco .limite-rotulo,
+html[data-theme] body .orcamento .limite-bloco .limite-datas{opacity:.92}
+html[data-theme] body .orcamento .limite-valor.zerado{color:#ffd0d4!important}
+html[data-theme] body .orcamento .orcamento-limites{border-top-color:rgba(255,255,255,.28)!important}
+
+/* Relatórios: .resumo-card é pego pela regra genérica [class*="-card"]; precisa de mais especificidade. */
+html body [class*="-card"].resumo-card.entrada:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form){
+  background:linear-gradient(135deg,#126f41,#16834d)!important;
+}
+html body [class*="-card"].resumo-card.despesa:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form){
+  background:linear-gradient(135deg,#a82836,#c93643)!important;
+}
