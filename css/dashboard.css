@@ -896,3 +896,31 @@ body{
     color:#4F46E5;
     text-decoration:none;
 }
+
+/* ---------------- PREVISÃO FINANCEIRA ---------------- */
+.previsao-card{
+    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    color:#fff;
+    border-radius:20px;
+    padding:20px;
+    margin:0 0 22px;
+    box-shadow:0 8px 22px rgba(79,70,229,.16);
+}
+.previsao-topo{display:flex;flex-direction:column;gap:5px;}
+.previsao-topo span{font-size:14px;font-weight:700;opacity:.96;}
+.previsao-topo small{font-size:12px;opacity:.82;}
+.previsao-card h2{font-size:32px;margin:10px 0 16px;overflow-wrap:anywhere;}
+.previsao-detalhes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.previsao-detalhes div{background:rgba(255,255,255,.14);border-radius:12px;padding:10px;min-width:0;}
+.previsao-detalhes span{display:block;font-size:11px;opacity:.86;margin-bottom:6px;}
+.previsao-detalhes strong{display:block;font-size:14px;overflow-wrap:anywhere;}
+.previsao-nota{font-size:11px;opacity:.8;margin-top:13px;line-height:1.45;}
+.gasto-meta-mensal{font-size:13px;margin-top:10px;font-weight:600;opacity:.96;}
+@media(max-width:480px){
+    .previsao-card{padding:17px;}
+    .previsao-card h2{font-size:27px;}
+    .previsao-detalhes{gap:6px;}
+    .previsao-detalhes div{padding:8px 7px;}
+    .previsao-detalhes span{font-size:10px;}
+    .previsao-detalhes strong{font-size:12px;}
+}
