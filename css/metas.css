@@ -387,3 +387,44 @@ input:focus{
     display:inline-flex;
     align-items:center;
 }
+
+
+.meta-simulacao{
+    margin:12px 0 16px;
+    padding:14px;
+    border:1px solid #E2E8F0;
+    border-radius:12px;
+    background:#F8FAFC;
+}
+.meta-simulacao label{
+    display:block;
+    margin-bottom:8px;
+    color:#334155;
+    font-size:13px;
+    font-weight:600;
+}
+.meta-simulacao-campo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    max-width:260px;
+    padding:0 10px;
+    border:1px solid #CBD5E1;
+    border-radius:10px;
+    background:#fff;
+}
+.meta-simulacao-campo span{color:#64748B;font-size:14px;}
+.meta-simulacao-campo input{
+    width:100%;
+    min-width:0;
+    height:42px;
+    border:0;
+    outline:none;
+    background:transparent;
+}
+.resultadoSimulacaoMeta{
+    margin:10px 0 0;
+    color:#475569;
+    font-size:13px;
+    line-height:1.5;
+}
