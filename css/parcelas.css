@@ -1,0 +1,353 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6fb;
+    color:#222;
+    padding-bottom:30px;
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:linear-gradient(135deg,#4F46E5,#6366F1);
+    color:white;
+    padding:25px;
+    border-radius:0 0 25px 25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.voltar{
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.voltar:hover{
+    background:rgba(255,255,255,.28);
+}
+
+.header h1{
+    font-size:28px;
+}
+
+.header p{
+    margin-top:5px;
+    opacity:.9;
+}
+
+.container{
+    width:95%;
+    max-width:700px;
+    margin:25px auto;
+}
+
+/* Formulário */
+
+.card-form{
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    margin-bottom:10px;
+}
+
+.card-form h2{
+    margin-bottom:18px;
+    font-size:20px;
+}
+
+.card-form form{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.grupo{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.grupo h3{
+    font-size:15px;
+    color:#4F46E5;
+    padding-bottom:6px;
+    border-bottom:2px solid #EEF2FF;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
+}
+
+.campo label{
+    font-weight:600;
+    color:#444;
+    font-size:14px;
+}
+
+.linha-dupla{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+select,
+input{
+    width:100%;
+    height:50px;
+    border:2px solid #ddd;
+    border-radius:14px;
+    padding:0 15px;
+    font-size:16px;
+    background:white;
+}
+
+select:focus,
+input:focus{
+    outline:none;
+    border-color:#4F46E5;
+}
+
+input:disabled{
+    background:#f1f1f4;
+    color:#888;
+}
+
+.dica{
+    font-size:12px;
+    line-height:1.4;
+    color:#64748B;
+}
+
+/* Alternador "valor da parcela / total" */
+
+.alternador{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    background:#f1f1f4;
+    padding:5px;
+    border-radius:14px;
+}
+
+.alternador button{
+    height:42px;
+    border:none;
+    border-radius:10px;
+    background:transparent;
+    color:#555;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.alternador button.ativo{
+    background:white;
+    color:#4F46E5;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+/* Resumo ao vivo */
+
+.resumo{
+    background:#EEF2FF;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:14px;
+    line-height:1.55;
+    color:#312E81;
+}
+
+.resumo strong{
+    color:#4F46E5;
+}
+
+.resumo.aviso{
+    background:#FEF3C7;
+    color:#92400E;
+}
+
+/* Botões */
+
+.btnSalvar{
+    height:54px;
+    border:none;
+    border-radius:16px;
+    background:#4F46E5;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.btnSalvar:hover{
+    background:#4338CA;
+}
+
+.btnCancelar{
+    height:44px;
+    border:none;
+    border-radius:14px;
+    background:#f1f1f4;
+    color:#555;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btnCancelar:hover{
+    background:#e5e5ea;
+}
+
+.titulo{
+    margin:30px 0 15px;
+}
+
+/* Lista de compras */
+
+.compras{
+    display:grid;
+    gap:18px;
+}
+
+.compra{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.compra.quitada{
+    opacity:.75;
+}
+
+.compra-topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:4px;
+}
+
+.compra-nome{
+    font-weight:bold;
+    font-size:17px;
+    word-break:break-word;
+}
+
+.compra-sub{
+    font-size:13px;
+    color:#64748B;
+    margin-bottom:12px;
+    line-height:1.4;
+}
+
+.compra-acoes{
+    display:flex;
+    gap:6px;
+    flex-shrink:0;
+}
+
+.compra-editar,
+.compra-excluir{
+    border:none;
+    background:none;
+    font-size:18px;
+    cursor:pointer;
+    opacity:.6;
+    transition:.2s;
+}
+
+.compra-editar:hover,
+.compra-excluir:hover{
+    opacity:1;
+}
+
+.compra-valores{
+    display:flex;
+    justify-content:space-between;
+    color:#666;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.compra-valores strong{
+    color:#4F46E5;
+}
+
+.barra{
+    width:100%;
+    height:12px;
+    background:#e5e7eb;
+    border-radius:50px;
+    overflow:hidden;
+    margin-bottom:12px;
+}
+
+.progresso{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#4F46E5,#6366F1);
+    transition:width .3s;
+}
+
+.progresso.completa{
+    background:linear-gradient(90deg,#16A34A,#22C55E);
+}
+
+.compra-detalhes{
+    display:grid;
+    gap:4px;
+    font-size:13px;
+    line-height:1.4;
+    color:#64748B;
+}
+
+.compra-detalhes strong{
+    color:#333;
+}
+
+.compra-quitada{
+    text-align:center;
+    color:#16A34A;
+    font-weight:bold;
+    font-size:14px;
+    margin-top:8px;
+}
+
+.vazio{
+    background:white;
+    padding:40px 24px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    color:#777;
+    line-height:1.5;
+}
+
+@media (max-width:600px){
+
+    .header{
+        padding:20px;
+    }
+
+}
