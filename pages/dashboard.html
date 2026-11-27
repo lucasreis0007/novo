@@ -48,7 +48,9 @@
 
     <!-- Filtro de período -->
 
-    <section class="filtro-periodo">
+    <details class="filtro-periodo dash-filtro">
+        <summary>Filtrar período</summary>
+        <div class="filtro-conteudo">
 
         <div class="filtro-campos">
 
@@ -73,12 +75,12 @@
         </div>
 
         <p id="avisoPeriodo" class="aviso-periodo" style="display:none;"></p>
-
-    </section>
+        </div>
+    </details>
 
     <!-- Patrimônio -->
 
-    <section class="card-principal patrimonio">
+    <section class="card-principal patrimonio patrimonio-secundario">
 
         <span id="rotuloPatrimonio">💎 Patrimônio Total</span>
 
@@ -108,16 +110,21 @@
             <small id="previsaoMesRotulo">Considerando contas e lembretes pendentes</small>
         </div>
         <h2 id="previsaoSaldoFinal">R$ 0,00</h2>
-        <div class="previsao-detalhes">
-            <div><span>Saldo atual nas contas</span><strong id="previsaoSaldoAtual">R$ 0,00</strong></div>
-            <div><span>Entradas previstas</span><strong id="previsaoEntradas">R$ 0,00</strong></div>
-            <div><span>Saídas previstas</span><strong id="previsaoSaidas">R$ 0,00</strong></div>
-        </div>
-        <p id="previsaoNota" class="previsao-nota">Estimativa baseada nos lançamentos futuros e lembretes não pagos.</p>
+        <details class="previsao-expandir">
+            <summary>Ver detalhes da previsão</summary>
+            <div class="previsao-detalhes">
+                <div><span>Saldo atual</span><strong id="previsaoSaldoAtual">R$ 0,00</strong></div>
+                <div><span>Entradas previstas</span><strong id="previsaoEntradas">R$ 0,00</strong></div>
+                <div><span>Saídas previstas</span><strong id="previsaoSaidas">R$ 0,00</strong></div>
+            </div>
+            <p id="previsaoNota" class="previsao-nota">Estimativa baseada nos lançamentos futuros e lembretes não pagos.</p>
+        </details>
     </section>
 
     <!-- Resumo -->
 
+    <details class="dash-resumo-completo">
+        <summary>Ver resumo completo</summary>
     <section class="cards-resumo">
 
         <div class="card entrada">
@@ -177,6 +184,7 @@
         </div>
 
     </section>
+    </details>
 
     <!-- Alertas -->
 
