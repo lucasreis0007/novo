@@ -294,10 +294,14 @@ function carregarBancos() {
 function calcularSaldoBanco(nomeBanco) {
 
     let saldo = 0;
+    const hojeBanco = new Date();
+    const hojeBancoISO = `${hojeBanco.getFullYear()}-${String(hojeBanco.getMonth() + 1).padStart(2, "0")}-${String(hojeBanco.getDate()).padStart(2, "0")}`;
 
     movimentacoes.forEach(mov => {
 
         if (mov.banco !== nomeBanco) return;
+        // Lançamentos futuros aparecem na previsão, mas não no saldo atual da conta.
+        if (mov.data && mov.data > hojeBancoISO) return;
 
         // Retirada da reserva entra nessa conta, então soma como entrada.
         if (mov.tipo === "Entrada" || mov.natureza === "Resgate") {
@@ -348,6 +352,44 @@ function renderizarContas() {
 }
 
 renderizarContas();
+
+// Navegação por toque e pelos indicadores do carrossel financeiro.
+(function configurarCarrosselFinanceiro() {
+    const trilho = document.getElementById("financeiroTrilho");
+    const dots = Array.from(document.querySelectorAll(".financeiro-dot"));
+    if (!trilho || dots.length === 0) return;
+
+    function selecionarSlide(indice) {
+        const slide = trilho.children[indice];
+        if (!slide) return;
+        trilho.scrollTo({ left: indice * trilho.clientWidth, behavior: "smooth" });
+        atualizarIndicador(indice);
+    }
+
+    function atualizarIndicador(indice) {
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("ativo", i === indice);
+            if (i === indice) dot.setAttribute("aria-current", "true");
+            else dot.removeAttribute("aria-current");
+        });
+    }
+
+    dots.forEach((dot, indice) => {
+        dot.addEventListener("click", () => selecionarSlide(indice));
+    });
+
+    let rafPendente = false;
+    trilho.addEventListener("scroll", () => {
+        if (rafPendente) return;
+        rafPendente = true;
+        requestAnimationFrame(() => {
+            const largura = trilho.clientWidth || 1;
+            const indice = Math.max(0, Math.min(dots.length - 1, Math.round(trilho.scrollLeft / largura)));
+            atualizarIndicador(indice);
+            rafPendente = false;
+        });
+    }, { passive: true });
+})();
 
 // ---------------- METAS ----------------
 
