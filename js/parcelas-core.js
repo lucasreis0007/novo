@@ -40,37 +40,24 @@ function paraMesISO(ano, mes) {
     return `${ano}-${dois(mes)}`;
 }
 
-// ---------------- FATURA ----------------
-// Regra do cartão: compra feita ANTES do dia de fechamento entra na fatura
-// que fecha neste mês; no dia do fechamento ou depois, entra na fatura do
-// mês seguinte. A fatura vence no primeiro "dia de vencimento" depois do
-// fechamento (se o vencimento é um dia maior que o fechamento, é no mesmo
-// mês; senão, no mês seguinte).
-// Devolve o mês do vencimento da 1ª parcela, no formato "YYYY-MM".
-export function mesDaPrimeiraParcela(dataCompraISO, diaFechamento, diaVencimento) {
+// ---------------- PRIMEIRA FATURA ----------------
+// Sem o dia de fechamento, o mês da primeira parcela é uma sugestão.
+// A pessoa pode ajustar manualmente o campo "1ª parcela na fatura".
+// Usa a data da compra e o vencimento como referência aproximada.
+export function mesDaPrimeiraParcela(dataCompraISO, diaVencimento) {
 
     const [ano, mes, dia] = String(dataCompraISO).split("-").map(Number);
-
-    if (!ano || !mes || !dia) return "";
-
-    const fechamento = Number(diaFechamento);
     const vencimento = Number(diaVencimento);
 
-    if (!(fechamento >= 1 && fechamento <= 31) || !(vencimento >= 1 && vencimento <= 31)) {
+    if (!ano || !mes || !dia || !(vencimento >= 1 && vencimento <= 31)) {
         return "";
     }
 
-    const fechamentoEfetivo = Math.min(fechamento, diasNoMes(ano, mes));
-
-    const mesFechamento = dia < fechamentoEfetivo
+    const mesReferencia = dia < vencimento
         ? { ano, mes }
         : somarMeses(ano, mes, 1);
 
-    const mesVencimento = vencimento > fechamento
-        ? mesFechamento
-        : somarMeses(mesFechamento.ano, mesFechamento.mes, 1);
-
-    return paraMesISO(mesVencimento.ano, mesVencimento.mes);
+    return paraMesISO(mesReferencia.ano, mesReferencia.mes);
 }
 
 // "YYYY-MM" da última parcela
@@ -139,7 +126,6 @@ export function camposDoLembrete(dados) {
             valorTotal: arredondar(dados.valorTotal),
             dataCompra: dados.dataCompra,
             cartao: dados.cartao || "",
-            diaFechamento: Number(dados.diaFechamento),
             diaVencimento,
             primeiroMes: dados.primeiroMes
         }

@@ -26,7 +26,6 @@ const categoriaSelect = document.getElementById("categoria");
 const dataCompraInput = document.getElementById("dataCompra");
 const cartaoInput = document.getElementById("cartao");
 const bancoSelect = document.getElementById("banco");
-const diaFechamentoInput = document.getElementById("diaFechamento");
 const diaVencimentoInput = document.getElementById("diaVencimento");
 const primeiroMesInput = document.getElementById("primeiroMes");
 const dicaPrimeiroMes = document.getElementById("dicaPrimeiroMes");
@@ -120,7 +119,6 @@ function guardarPreferencias(dados) {
         window.localStorage.setItem(CHAVE_PREFERENCIAS, JSON.stringify({
             cartao: dados.cartao,
             banco: dados.banco,
-            diaFechamento: dados.diaFechamento,
             diaVencimento: dados.diaVencimento
         }));
     } catch (erro) { /* sem problema se não der */ }
@@ -198,7 +196,6 @@ function sugerirPrimeiroMes() {
 
     const mes = mesDaPrimeiraParcela(
         dataCompraInput.value,
-        diaFechamentoInput.value,
         diaVencimentoInput.value
     );
 
@@ -223,7 +220,7 @@ function atualizarDica() {
     } else if (primeiroMesInput.value) {
         partes.push(primeiroMesManual
             ? "Mês escolhido por você."
-            : "Calculado pela data da compra e pelo dia de fechamento. Pode mudar se sua fatura for diferente.");
+            : "Sugestão aproximada pela data da compra e pelo vencimento. Confira sua fatura e ajuste o mês, se necessário.");
     }
 
     dicaPrimeiroMes.textContent = partes.join(" ");
@@ -235,7 +232,6 @@ function lerFormulario() {
     const nome = nomeInput.value.trim();
     const valor = Number(valorInput.value);
     const total = Number(quantidadeInput.value);
-    const diaFechamento = Number(diaFechamentoInput.value);
     const diaVencimento = Number(diaVencimentoInput.value);
 
     const resultado = { erro: "", dados: null };
@@ -246,7 +242,6 @@ function lerFormulario() {
     if (!categoriaSelect.value) { resultado.erro = "Escolha a categoria."; return resultado; }
     if (!dataCompraInput.value) { resultado.erro = "Escolha a data da compra."; return resultado; }
     if (!bancoSelect.value) { resultado.erro = "Escolha a conta que paga a fatura."; return resultado; }
-    if (!diaOk(diaFechamento)) { resultado.erro = "O dia de fechamento precisa estar entre 1 e 31."; return resultado; }
     if (!diaOk(diaVencimento)) { resultado.erro = "O dia de vencimento precisa estar entre 1 e 31."; return resultado; }
     if (!primeiroMesInput.value) { resultado.erro = "Escolha o mês da 1ª parcela."; return resultado; }
     if (!(valor > 0)) { resultado.erro = "Digite um valor maior que zero."; return resultado; }
@@ -280,7 +275,6 @@ function lerFormulario() {
         dataCompra: dataCompraInput.value,
         cartao: cartaoInput.value.trim(),
         banco: bancoSelect.value,
-        diaFechamento,
         diaVencimento,
         primeiroMes: primeiroMesInput.value,
         valorParcela,
@@ -331,12 +325,12 @@ function atualizarTudo() {
     atualizarResumo();
 }
 
-// Mudou algo que define em qual fatura a compra cai: recalcula o mês sozinho
-[dataCompraInput, diaFechamentoInput, diaVencimentoInput].forEach(campo => {
+// Mudou a data da compra ou vencimento: atualiza a sugestão da 1ª parcela
+[dataCompraInput, diaVencimentoInput].forEach(campo => {
     campo.addEventListener("input", () => {
 
         // Editando uma compra que já existe: só a data da compra refaz o mês
-        // da 1ª parcela. Mudar fechamento/vencimento não mexe no que já foi definido.
+        // da 1ª parcela. Alterações no vencimento não mudam compras já editadas.
         if (compraEditandoId !== null && campo !== dataCompraInput) {
             atualizarTudo();
             return;
@@ -393,7 +387,6 @@ function limparFormulario() {
     quantidadeInput.min = "2";
 
     cartaoInput.value = preferencias.cartao || "";
-    diaFechamentoInput.value = preferencias.diaFechamento || "";
     diaVencimentoInput.value = preferencias.diaVencimento || "";
 
     definirModoValor("parcela");
@@ -420,7 +413,6 @@ function iniciarEdicao(lembrete) {
     nomeInput.value = lembrete.titulo || "";
     dataCompraInput.value = info.dataCompra || hojeISO();
     cartaoInput.value = info.cartao || "";
-    diaFechamentoInput.value = info.diaFechamento || "";
     diaVencimentoInput.value = info.diaVencimento || lembrete.diaDoMes || "";
     primeiroMesInput.value = info.primeiroMes;
     quantidadeInput.value = info.total;
