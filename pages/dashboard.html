@@ -96,6 +96,26 @@
 
     </section>
 
+    <!-- Previsão financeira do mês -->
+
+    <section class="titulo">
+        <h2>🔮 Previsão financeira</h2>
+    </section>
+
+    <section class="previsao-card" aria-live="polite">
+        <div class="previsao-topo">
+            <span>Saldo estimado no fim do mês</span>
+            <small id="previsaoMesRotulo">Considerando contas e lembretes pendentes</small>
+        </div>
+        <h2 id="previsaoSaldoFinal">R$ 0,00</h2>
+        <div class="previsao-detalhes">
+            <div><span>Saldo atual nas contas</span><strong id="previsaoSaldoAtual">R$ 0,00</strong></div>
+            <div><span>Entradas previstas</span><strong id="previsaoEntradas">R$ 0,00</strong></div>
+            <div><span>Saídas previstas</span><strong id="previsaoSaidas">R$ 0,00</strong></div>
+        </div>
+        <p id="previsaoNota" class="previsao-nota">Estimativa baseada nos lançamentos futuros e lembretes não pagos.</p>
+    </section>
+
     <!-- Resumo -->
 
     <section class="cards-resumo">
@@ -183,6 +203,7 @@
         <span id="gastoResumoRotulo">Total gasto este mês</span>
         <h2 id="gastoResumoValor">R$ 0,00</h2>
         <p id="gastoResumoComparacao" class="gasto-comparacao"></p>
+        <p id="gastoResumoMetaMensal" class="gasto-meta-mensal"></p>
 
         <button type="button" class="btn-ver-todos" onclick="window.location.href='controles.html'">
             Ver análise completa →
