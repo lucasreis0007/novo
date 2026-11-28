@@ -898,3 +898,11 @@ html body#paginaDashboard .bloco-lembretes-dash .lembrete-dash.atrasado{border-c
 html body#paginaDashboard .previsao-card h2.negativo{
   color:var(--danger)!important;-webkit-text-fill-color:var(--danger)!important;
 }
+
+/* Relatórios: títulos recolhíveis legíveis nos dois temas. */
+html body .filtro-categorias>summary,
+html body .filtro-categorias>summary span{color:var(--text)!important}
+html body .filtro-categorias>summary small,
+html body .filtro-categorias>summary::after{color:var(--muted)!important}
+html body .legenda-detalhes>summary,
+html body .legenda-detalhes>summary::after{color:#fff!important}

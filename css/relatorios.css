@@ -300,3 +300,41 @@ body{
     padding:10px 0;
     line-height:1.4;
 }
+
+
+/* Seções recolhíveis (mesmo estilo do "Ver resumo completo" do dashboard) */
+.filtro-categorias>summary,
+.legenda-detalhes>summary{
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-size:15px;
+    font-weight:700;
+}
+.filtro-categorias>summary::-webkit-details-marker,
+.legenda-detalhes>summary::-webkit-details-marker{display:none}
+.filtro-categorias>summary>span{flex:1;min-width:0}
+.filtro-categorias>summary small{
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+}
+.filtro-categorias>summary::after,
+.legenda-detalhes>summary::after{
+    content:"＋";
+    font-size:17px;
+    flex-shrink:0;
+}
+.filtro-categorias[open]>summary::after,
+.legenda-detalhes[open]>summary::after{content:"−"}
+.filtro-categorias-corpo{padding-top:12px}
+.filtro-categorias-topo{justify-content:flex-end;margin-bottom:4px}
+.legenda-detalhes{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid rgba(255,255,255,.22);
+}
+.legenda-detalhes .legenda{margin-top:14px}
