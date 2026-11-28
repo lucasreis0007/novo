@@ -155,7 +155,11 @@ document.getElementById("btnExportarBackup").addEventListener("click", () => {
             metas: JSON.parse(armazenamento.getItem("metas")) || [],
             orcamentos: JSON.parse(armazenamento.getItem("orcamentos")) || [],
             categorias: JSON.parse(armazenamento.getItem("categorias")) || {},
-            planejamento: JSON.parse(armazenamento.getItem("planejamento")) || null
+            planejamento: JSON.parse(armazenamento.getItem("planejamento")) || null,
+            lembretes: JSON.parse(armazenamento.getItem("lembretes")) || [],
+            limitesGastoMensais: JSON.parse(armazenamento.getItem("limitesGastoMensais")) || {},
+            metaGastoMensal: JSON.parse(armazenamento.getItem("metaGastoMensal")) || 0,
+            notifConfig: JSON.parse(armazenamento.getItem("notifConfig")) || null
         };
 
         baixarArquivo(
@@ -194,7 +198,8 @@ inputBackup.addEventListener("change", async () => {
         const backup = JSON.parse(texto);
 
         const chavesEsperadas = ["movimentacoes", "bancos", "metas", "orcamentos", "categorias"];
-        const temAlgumaChave = chavesEsperadas.some(chave => chave in backup);
+        const temAlgumaChave = backup && typeof backup === "object" && !Array.isArray(backup)
+            && chavesEsperadas.some(chave => chave in backup);
 
         if (!temAlgumaChave) {
             throw new Error("Esse arquivo não parece ser um backup válido do Finanças.");
@@ -226,6 +231,19 @@ inputBackup.addEventListener("change", async () => {
         }
         if (backup.planejamento && typeof backup.planejamento === "object") {
             await armazenamento.setItem("planejamento", JSON.stringify(backup.planejamento));
+        }
+        // Estes só existem em backups mais novos; num backup antigo ficam como estão.
+        if (Array.isArray(backup.lembretes)) {
+            await armazenamento.setItem("lembretes", JSON.stringify(backup.lembretes));
+        }
+        if (backup.limitesGastoMensais && typeof backup.limitesGastoMensais === "object" && !Array.isArray(backup.limitesGastoMensais)) {
+            await armazenamento.setItem("limitesGastoMensais", JSON.stringify(backup.limitesGastoMensais));
+        }
+        if (typeof backup.metaGastoMensal === "number") {
+            await armazenamento.setItem("metaGastoMensal", JSON.stringify(backup.metaGastoMensal));
+        }
+        if (backup.notifConfig && typeof backup.notifConfig === "object" && !Array.isArray(backup.notifConfig)) {
+            await armazenamento.setItem("notifConfig", JSON.stringify(backup.notifConfig));
         }
 
         sucessoBackup.textContent = "Backup restaurado com sucesso! Redirecionando...";
