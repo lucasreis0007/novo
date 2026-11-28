@@ -47,6 +47,9 @@ function carregarMovimentacoes() {
 // ---------------- FORMATAÇÃO ----------------
 
 function moeda(valor) {
+    // Evita "-R$ 0,00" (resto de ponto flutuante).
+    valor = Math.round((Number(valor) || 0) * 100) / 100;
+    if (valor === 0) valor = 0;
     return valor.toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"

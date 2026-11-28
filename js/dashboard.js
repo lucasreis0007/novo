@@ -18,7 +18,11 @@ const movimentacoes =
 
 function moeda(valor) {
 
-    return valor.toLocaleString("pt-BR", {
+    // Arredonda para centavos e evita "-R$ 0,00" (resto de ponto flutuante).
+    let numero = Math.round((Number(valor) || 0) * 100) / 100;
+    if (numero === 0) numero = 0;
+
+    return numero.toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
     });
@@ -1175,9 +1179,29 @@ function valorLembretePrevisaoDash(lembrete, dataISO) {
 }
 
 function efeitoCaixaMovDash(mov) {
+    // Mesmas regras do cálculo do Saldo Disponível (atualizarResumo),
+    // para a previsão partir exatamente do saldo que aparece no topo.
+    const valor = Number(mov.valor) || 0;
+
+    if (ehMovEmprestimo(mov)) {
+        // Perdão não mexe em nenhuma conta.
+        if (mov.natureza === NATUREZA_PERDAO) return 0;
+        return mov.tipo === "Entrada" ? valor : -valor;
+    }
+    if (mov.natureza === "Transferência") return mov.tipo === "Entrada" ? valor : -valor;
     if (mov.natureza === "Rendimento" || mov.natureza === "RendimentoMeta") return 0;
-    if (mov.tipo === "Entrada" || mov.natureza === "Resgate") return Number(mov.valor) || 0;
-    return -(Number(mov.valor) || 0);
+    if (mov.natureza === "Resgate") return valor;
+    if (mov.tipo === "Entrada") return valor;
+
+    switch (mov.natureza) {
+        case "Despesa":
+        case "Reserva":
+        case "Investimento":
+        case "Meta":
+            return -valor;
+        default:
+            return 0;
+    }
 }
 
 function renderizarPrevisaoFinanceiraDash() {
@@ -1234,7 +1258,9 @@ function renderizarPrevisaoFinanceiraDash() {
     document.getElementById("previsaoSaldoAtual").textContent = moeda(saldoAtual);
     document.getElementById("previsaoEntradas").textContent = moeda(totalEntradasPrevistas);
     document.getElementById("previsaoSaidas").textContent = moeda(totalSaidasPrevistas);
-    document.getElementById("previsaoSaldoFinal").textContent = moeda(saldoFinal);
+    const elSaldoFinal = document.getElementById("previsaoSaldoFinal");
+    elSaldoFinal.textContent = moeda(saldoFinal);
+    elSaldoFinal.classList.toggle("negativo", Math.round(saldoFinal * 100) < 0);
     document.getElementById("previsaoMesRotulo").textContent = `Estimativa para ${hoje.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}`;
     document.getElementById("previsaoNota").textContent =
         "Inclui saldo das movimentações até hoje, lançamentos futuros e lembretes pendentes até o último dia do mês. É uma estimativa; lembretes sem valor e gastos não cadastrados não entram.";
