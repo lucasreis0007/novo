@@ -464,7 +464,7 @@ function desenharBarras() {
 
     ctx.font = "11px Arial";
     ctx.textAlign = "center";
-    ctx.fillStyle = "#777";
+    ctx.fillStyle = "rgba(255,255,255,.92)";
 
     rotulos.forEach((rotulo, i) => {
 
@@ -492,7 +492,7 @@ function desenharBarras() {
         );
 
         // rótulo do mês
-        ctx.fillStyle = "#777";
+        ctx.fillStyle = "rgba(255,255,255,.92)";
         ctx.fillText(rotulo, centroX, altura - 10);
     });
 
@@ -556,7 +556,7 @@ function desenharRosca() {
 
     if (total === 0) {
         ctx.font = "14px Arial";
-        ctx.fillStyle = "#777";
+        ctx.fillStyle = "rgba(255,255,255,.92)";
         ctx.textAlign = "center";
         ctx.fillText(
             categoriasFiltro.size > 0 ? "Sem movimentações nesse período." : "Sem despesas nesse período.",
@@ -679,6 +679,13 @@ function renderizarChipsCategorias() {
     elAvisoFiltroCategorias.textContent = filtrando
         ? "Filtro valendo para o resumo, os gráficos e o PDF. Retiradas de meta marcadas contam como entrada."
         : "Marque uma ou mais categorias para ver só elas no resumo, nos gráficos e no PDF.";
+
+    const elResumoFiltro = document.getElementById("resumoFiltroCategorias");
+    if (elResumoFiltro) {
+        elResumoFiltro.textContent = filtrando
+            ? `${categoriasFiltro.size} selecionada${categoriasFiltro.size > 1 ? "s" : ""}`
+            : "Todas";
+    }
 
     // texto do PDF
     pdfCategoriasTexto.textContent = filtrando
