@@ -27,7 +27,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
-    <link rel="stylesheet" href="../css/theme.css?v=9">
+    <link rel="stylesheet" href="../css/theme.css?v=11">
 
 </head>
 
@@ -54,19 +54,27 @@
 
     </section>
 
-    <!-- Filtro por categoria (pode marcar mais de uma) -->
-    <section class="filtros filtro-categorias" id="filtroCategorias">
+    <!-- Filtro por categoria (pode marcar mais de uma) — recolhido por padrão -->
+    <details class="filtros filtro-categorias" id="filtroCategorias">
 
-        <div class="filtro-categorias-topo">
-            <h2>📁 Filtrar por categoria</h2>
-            <button type="button" id="btnLimparCategorias" class="btn-limpar-categorias" style="display:none;">Limpar</button>
+        <summary>
+            <span>📁 Filtrar por categoria</span>
+            <small id="resumoFiltroCategorias">Todas</small>
+        </summary>
+
+        <div class="filtro-categorias-corpo">
+
+            <div class="filtro-categorias-topo">
+                <button type="button" id="btnLimparCategorias" class="btn-limpar-categorias" style="display:none;">Limpar</button>
+            </div>
+
+            <div id="chipsCategorias"></div>
+
+            <p class="filtro-categorias-aviso" id="avisoFiltroCategorias"></p>
+
         </div>
 
-        <div id="chipsCategorias"></div>
-
-        <p class="filtro-categorias-aviso" id="avisoFiltroCategorias"></p>
-
-    </section>
+    </details>
 
     <section class="filtros exportar-pdf">
 
@@ -159,7 +167,10 @@
 
         <canvas id="graficoRosca" height="260"></canvas>
 
-        <div id="legendaRosca" class="legenda"></div>
+        <details class="legenda-detalhes">
+            <summary>Ver categorias</summary>
+            <div id="legendaRosca" class="legenda"></div>
+        </details>
 
     </section>
 
