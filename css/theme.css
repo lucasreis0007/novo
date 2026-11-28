@@ -762,3 +762,134 @@ html body .editor-lembrete{border-top-color:rgba(255,255,255,.3)!important}
 /* Espaço entre os lançamentos do Dashboard. */
 html body .ultimas #ultimasMovimentacoes .movimentacao{margin-bottom:12px}
 html body .ultimas #ultimasMovimentacoes .movimentacao:last-child{margin-bottom:0}
+
+
+/* === Correção v61: Dashboard contornado, ícones no tema claro, Adicionar === */
+
+/* ---------- Adicionar: Entrada / Saída / Rendimento sempre na mesma linha e alinhados ---------- */
+body .tipo-container{flex-wrap:nowrap;gap:8px;align-items:stretch}
+body .tipo-container .tipo{
+  flex:1 1 0;min-width:0;height:54px;min-height:54px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 2px;margin:0;line-height:1.1;text-align:center;
+  white-space:nowrap;font-size:clamp(11px,3.3vw,16px);
+}
+body .tipo-container .tipo:hover{transform:none}
+
+/* ---------- Dashboard: contornos no lugar de fundos preenchidos ---------- */
+#paginaDashboard{
+  --dash-contorno:var(--brand-strong);
+}
+/* Os blocos de resumo e de ações rápidas deixam de ser um painel verde único. */
+html body#paginaDashboard .cards-resumo{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;padding:0;gap:14px;
+}
+html body#paginaDashboard .dash-resumo-completo{
+  background:var(--surface)!important;background-image:none!important;
+  color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important;
+}
+html body#paginaDashboard .dash-resumo-completo>summary{color:var(--muted)!important}
+
+/* Cartões do resumo e botões de ações rápidas: fundo neutro + contorno colorido. */
+html body#paginaDashboard .cards-resumo .card{
+  --c:var(--lanc-invest);
+  background:var(--lanc-fundo)!important;background-image:none!important;
+  border:2px solid var(--c)!important;box-shadow:none!important;
+  color:var(--text)!important;text-align:left;
+}
+html body#paginaDashboard .cards-resumo .card.entrada{--c:var(--lanc-entrada)}
+html body#paginaDashboard .cards-resumo .card.despesa{--c:var(--lanc-saida)}
+html body#paginaDashboard .cards-resumo .card.reserva{--c:var(--lanc-reserva)}
+html body#paginaDashboard .cards-resumo .card.meta-card{--c:var(--lanc-meta)}
+html body#paginaDashboard .cards-resumo .card.emprestimo-card.divida{--c:#159957}
+html body#paginaDashboard .cards-resumo .card p{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
+html body#paginaDashboard .cards-resumo .card h3{
+  color:var(--c)!important;-webkit-text-fill-color:var(--c)!important;
+  background:transparent!important;border:0!important;padding:0!important;
+  overflow-wrap:anywhere;
+}
+/* Ações rápidas: dois botões separados, cada um com seu contorno. */
+html body#paginaDashboard section.cards-resumo>button.card{
+  width:100%;padding:16px 18px;margin:0;border-radius:18px;cursor:pointer;
+}
+html body#paginaDashboard section.cards-resumo>button.card h3{font-size:20px}
+
+/* Previsão e gasto do mês. */
+html body#paginaDashboard .previsao-card,
+html body#paginaDashboard .gasto-resumo-card{
+  background:var(--lanc-fundo)!important;background-image:none!important;
+  color:var(--text)!important;border:2px solid var(--dash-contorno)!important;box-shadow:none!important;
+}
+html body#paginaDashboard .previsao-card *,
+html body#paginaDashboard .gasto-resumo-card span,
+html body#paginaDashboard .gasto-resumo-card p,
+html body#paginaDashboard .gasto-resumo-card h2{
+  color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
+}
+html body#paginaDashboard .previsao-card h2,
+html body#paginaDashboard .gasto-resumo-card h2{
+  color:var(--dash-contorno)!important;-webkit-text-fill-color:var(--dash-contorno)!important;
+}
+html body#paginaDashboard .previsao-card .previsao-topo small,
+html body#paginaDashboard .previsao-card .previsao-detalhes span,
+html body#paginaDashboard .previsao-card .previsao-nota,
+html body#paginaDashboard .gasto-resumo-card .gasto-comparacao,
+html body#paginaDashboard .gasto-resumo-card .gasto-meta-mensal{
+  color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;
+}
+html body#paginaDashboard .previsao-card .previsao-expandir{border-top-color:var(--border)!important}
+html body#paginaDashboard .previsao-card .previsao-expandir>summary,
+html body#paginaDashboard .previsao-card .previsao-expandir>summary::after{
+  color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;
+}
+html body#paginaDashboard .previsao-card .previsao-detalhes div{
+  background:var(--surface-2)!important;border:1px solid var(--border)!important;
+}
+html body#paginaDashboard .previsao-card .previsao-detalhes strong{
+  color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
+}
+html body#paginaDashboard .gasto-resumo-card .btn-ver-todos{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* Alertas e metas. */
+html body#paginaDashboard .alerta{
+  background:var(--lanc-fundo)!important;background-image:none!important;
+  border:2px solid #d97706!important;box-shadow:none!important;color:var(--text)!important;
+}
+html body#paginaDashboard .alerta.alerta-ok{border-color:var(--lanc-entrada)!important}
+html body#paginaDashboard .alerta *{color:var(--text)!important}
+html body#paginaDashboard .meta{
+  background:var(--lanc-fundo)!important;background-image:none!important;
+  border:2px solid var(--lanc-meta)!important;box-shadow:none!important;color:var(--text)!important;
+}
+html body#paginaDashboard .meta *{color:var(--text)!important}
+html body#paginaDashboard .meta .barra{background:var(--surface-3)!important}
+
+/* Lembretes: o bloco externo e os itens seguem o mesmo padrão. */
+html body#paginaDashboard .bloco-lembretes-dash{border:1px solid var(--border)!important;box-shadow:none!important}
+
+/* ---------- Dashboard: ícones de editar/excluir visíveis (tema claro e escuro) ---------- */
+html body#paginaDashboard .acoesMov button{
+  width:38px;height:38px;font-size:19px;line-height:1;opacity:1!important;
+  display:flex;align-items:center;justify-content:center;
+}
+html body#paginaDashboard .acoesMov button.btnEditar,
+html body#paginaDashboard .acoesMov button.btnEditar *{
+  color:var(--brand-strong)!important;-webkit-text-fill-color:var(--brand-strong)!important;
+}
+html body#paginaDashboard .acoesMov button.btnExcluir,
+html body#paginaDashboard .acoesMov button.btnExcluir *{
+  color:var(--danger)!important;-webkit-text-fill-color:var(--danger)!important;
+}
+html[data-theme="light"] body#paginaDashboard .acoesMov button{
+  background:var(--surface-2)!important;border:1px solid var(--border)!important;border-radius:10px!important;
+}
+html[data-theme="light"] body#paginaDashboard .acoesMov button:hover{background:var(--surface-3)!important}
+html body#paginaDashboard .acoesMov{gap:10px}
+
+/* Lembretes do Dashboard: mesmo padrão contornado. */
+html body#paginaDashboard .bloco-lembretes-dash .lembrete-dash{
+  background:var(--lanc-fundo)!important;border:2px solid var(--brand-strong)!important;box-shadow:none!important;
+}
+html body#paginaDashboard .bloco-lembretes-dash .lembrete-dash.hoje{border-color:#d97706!important;background:var(--lanc-fundo)!important}
+html body#paginaDashboard .bloco-lembretes-dash .lembrete-dash.atrasado{border-color:#dc2626!important;background:var(--lanc-fundo)!important}
