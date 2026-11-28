@@ -28,7 +28,8 @@ body .card-form,body .formulario,body .form-container,body .form-card,
 body .painel-form,body .filtros,body .filtro-container,body .filtro-periodo,
 body .filtro-campos,body .modal,body .modal-content,body .drawer-menu,
 body .nav-lateral,body .bottom-nav,body .menu-inferior,body .nav-bottom,
-body .abas,body .lista-vazia,body .empty-state,body .estado-vazio{
+body .abas,body .lista-vazia,body .empty-state,body .estado-vazio,
+body .bloco-gastos,body .ultimas{
   background:var(--surface)!important;color:var(--text)!important;
   border-color:var(--border)!important;box-shadow:var(--shadow-soft);
 }
@@ -43,10 +44,10 @@ body .gasto-resumo-card,body .resumo-item,body .item-transacao,body .cardLembret
 body .movimentacao,body .movimentacaoDia,body .lembrete-dash,body .contas-pagar-card,
 body .emprestimo,body .categoria,body .orcamento,body .compra,body .meta,
 body .seletor-mes,body .calendario,body .painelLembrete,body .modalPagamento,
-body .bloco-grafico,body .bloco-gastos,body .limite-chip,body .dia-celula,
-body .cartao-lembrete,body .ultimas,body .acesso,body .alerta,
+body .bloco-grafico,body .limite-chip,body .dia-celula,
+body .cartao-lembrete,body .acesso,body .alerta,
 body .dash-resumo-completo,body .cards-resumo,
-body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form),
+body [class*="-card"]:not(.conta):not(.conta-card):not(.banco-card):not(.cartao-banco):not(.card-form):not(.meta-gasto-card):not(.contas-pagar-card),
 body [class*="_card"]:not(.conta):not(.conta_card):not(.banco_card):not(.cartao_banco){
   background:linear-gradient(135deg,var(--card-green-start),var(--card-green-end))!important;
   color:var(--card-text)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:var(--shadow-soft);
@@ -58,9 +59,9 @@ body .item-transacao *,body .cardLembrete *,body .movimentacao *,
 body .movimentacaoDia *,body .lembrete-dash *,body .contas-pagar-card *,
 body .emprestimo *,body .categoria *,body .orcamento *,body .compra *,
 body .meta *,body .seletor-mes *,body .calendario *,body .painelLembrete *,
-body .modalPagamento *,body .bloco-grafico *,body .bloco-gastos *,
+body .modalPagamento *,body .bloco-grafico *,
 body .limite-chip *,body .dia-celula *,body .cartao-lembrete *,
-body .ultimas *,body .acesso *,body .alerta *,body .dash-resumo-completo *,
+body .acesso *,body .alerta *,body .dash-resumo-completo *,
 body .cards-resumo *{color:var(--card-text)!important}
 body .card p,body .card small,body .card label,body .bloco p,body .bloco small,
 body .painel p,body .painel small,body .secao p,body .secao small,
@@ -84,7 +85,7 @@ body button,body .btn,body input[type="button"],body input[type="submit"],body .
   background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;color:#fff!important;border-color:transparent!important;
 }
 body button *,body .btn *,body .botao-primario *{color:inherit!important}
-body .btn-secundario,body .botao-secundario,body .btn-filtro-sec,body button.secondary,body .btnCancelar,body .alternador button.ativo{
+body .btn-secundario,body .botao-secundario,body .btn-filtro-sec,body button.secondary,body .btnCancelar{
   background:var(--surface-3)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important;
 }
 body .botao-perigo,body .btn-perigo{background:var(--danger-soft)!important;color:var(--danger)!important;border-color:var(--border)!important}
@@ -266,12 +267,6 @@ html[data-theme="light"] #btnRendimento:not(.ativo){
 
 /* Entrada/saída: o fundo do CARD inteiro é verde (entrada) ou vermelho (saída);
    o número fica branco, sem retângulo próprio em volta. */
-body .valor.entrada,
-body .valor.despesa,
-body .movimentacao .valor.entrada,
-body .movimentacao .valor.despesa,
-body .movimentacaoDia .valor.entrada,
-body .movimentacaoDia .valor.despesa,
 body .resumo-item.entrada strong,
 body .resumo-item.despesa strong,
 body .resumo-item.despesa .valor,
@@ -288,16 +283,12 @@ body .card.despesa h3 {
   box-shadow:none!important;
   padding:0!important;
 }
-html body .movimentacao:has(.valor.entrada),
-html body .movimentacaoDia:has(.valor.entrada),
 html body .resumo-item.entrada,
 html body .resumo-card.entrada,
 html body .card.entrada:not(button) {
   background:linear-gradient(135deg,#126f41,#16834d)!important;
   border-color:rgba(255,255,255,.18)!important;
 }
-html body .movimentacao:has(.valor.despesa),
-html body .movimentacaoDia:has(.valor.despesa),
 html body .resumo-item.despesa,
 html body .resumo-card.despesa,
 html body .card.despesa:not(button) {
@@ -515,3 +506,259 @@ html[data-theme="dark"] body .container:has(> .tela){
   border:1px solid var(--border);
   box-shadow:none!important;
 }
+
+
+/* === Correção v60: lançamentos só com contorno, calendário, parcelas e telas internas === */
+
+:root{
+  --lanc-fundo:#ffffff;
+  --lanc-entrada:#16834d; --lanc-saida:#c93643;
+  --lanc-reserva:#b7791f; --lanc-meta:#0d9488; --lanc-invest:#20784b;
+  --cal-selecionado:#0b3d25; --cal-hoje:#0b3d25;
+}
+html[data-theme="dark"]{
+  --lanc-fundo:#000000;
+  --lanc-entrada:#3acb82; --lanc-saida:#ff6b76;
+  --lanc-reserva:#f3c36b; --lanc-meta:#2dd4bf; --lanc-invest:#3acb82;
+  --cal-hoje:#3acb82;
+}
+
+/* Lançamentos (Dashboard, Histórico e dia do Calendário):
+   fundo neutro (branco no tema claro, preto no escuro) e só o contorno colorido. */
+html body .movimentacao.movimentacao,
+html body .movimentacaoDia.movimentacaoDia{
+  --lanc-cor:var(--lanc-invest);
+  background:var(--lanc-fundo)!important;
+  background-image:none!important;
+  color:var(--text)!important;
+  border:2px solid var(--lanc-cor)!important;
+  box-shadow:none!important;
+}
+html body .movimentacao.movimentacao:has(.valor.entrada),
+html body .movimentacaoDia.movimentacaoDia:has(.valor.entrada){--lanc-cor:var(--lanc-entrada)}
+html body .movimentacao.movimentacao:has(.valor.despesa),
+html body .movimentacaoDia.movimentacaoDia:has(.valor.despesa){--lanc-cor:var(--lanc-saida)}
+html body .movimentacao.movimentacao:has(.valor.reserva),
+html body .movimentacaoDia.movimentacaoDia:has(.valor.reserva){--lanc-cor:var(--lanc-reserva)}
+html body .movimentacao.movimentacao:has(.valor.meta-aporte-cor),
+html body .movimentacaoDia.movimentacaoDia:has(.valor.meta-aporte-cor){--lanc-cor:var(--lanc-meta)}
+
+html body .movimentacao .info,
+html body .movimentacaoDia .info{color:var(--text)!important}
+html body .movimentacao .info h3,
+html body .movimentacaoDia .info h3{color:var(--text)!important}
+html body .movimentacao .info p,
+html body .movimentacaoDia .info p{color:var(--muted)!important}
+html body .movimentacao .valor,
+html body .movimentacaoDia .valor{
+  background:transparent!important;
+  color:var(--lanc-cor)!important;
+  -webkit-text-fill-color:var(--lanc-cor)!important;
+  border:0!important;box-shadow:none!important;padding:0!important;
+}
+
+/* A área "Últimas movimentações" e o aviso de lista vazia ficam neutros. */
+html body .ultimas .sem-movimentacoes{color:var(--muted)!important}
+
+/* Parcelas: opção selecionada em verde, a outra neutra. */
+html body .alternador button{
+  background:transparent!important;background-image:none!important;
+  color:var(--muted)!important;border:0!important;box-shadow:none!important;
+}
+html body .alternador button.ativo{
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
+  color:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important;
+}
+
+/* Calendário: quadradinhos neutros com o número da data em verde. */
+html body .calendario .dia-cel{
+  background:var(--lanc-fundo)!important;background-image:none!important;
+  border:1px solid var(--border)!important;box-shadow:none!important;
+  color:var(--brand-strong)!important;padding:0!important;
+}
+html body .calendario .dia-cel:hover{background:var(--brand-soft)!important}
+html body .calendario .dia-cel .numero-dia{color:var(--brand-strong)!important;font-weight:600}
+html body .calendario .dia-cel.outro-mes .numero-dia{opacity:.4}
+html body .calendario .dia-cel.dia-hoje{border:2px solid var(--cal-hoje)!important}
+html body .calendario .dia-cel.dia-hoje .numero-dia{font-weight:800}
+html body .calendario .dia-cel.dia-selecionado{
+  background:var(--cal-selecionado)!important;border:2px solid #ffffff!important;
+}
+html body .calendario .dia-cel.dia-selecionado .numero-dia{color:#fff!important;font-weight:800}
+html body .calendario .dia-cel .ponto.entrada{background:#16a34a!important}
+html body .calendario .dia-cel .ponto.despesa{background:#dc2626!important}
+html body .calendario .dia-cel .ponto.rendimento{background:#d97706!important}
+html body .calendario .dia-cel.dia-selecionado .ponto{background:#fff!important}
+
+/* Seletor de ícones (Metas/Categorias): neutro; o escolhido ganha contorno verde. */
+html body .opcao-icone{
+  background:var(--surface-2)!important;background-image:none!important;
+  color:var(--text)!important;border:2px solid transparent!important;box-shadow:none!important;padding:8px!important;
+}
+html body .opcao-icone:hover{background:var(--surface-3)!important}
+html body .opcao-icone.selecionado{border-color:var(--brand-strong)!important;background:var(--brand-soft)!important}
+
+/* ---------- Metas: campos e botões dentro do cartão verde ---------- */
+html body .meta .meta-simulacao{
+  background:rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;
+}
+html body .meta .meta-simulacao label,
+html body .meta .meta-simulacao-campo span,
+html body .meta .resultadoSimulacaoMeta{color:#fff!important}
+html body .meta .resultadoSimulacaoMeta{opacity:.92}
+html body .meta .meta-simulacao-campo{
+  background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.35)!important;
+}
+html body .meta input,
+html body .meta select{
+  background:rgba(255,255,255,.14)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.35)!important;
+}
+html body .meta .meta-simulacao-campo input{background:transparent!important;border:0!important}
+html body .meta input::placeholder{color:rgba(255,255,255,.75)!important}
+html body .meta select option{background:var(--surface);color:var(--text)}
+html body .meta .meta-aporte .btnAporte{
+  background:#ffffff!important;background-image:none!important;color:#126f41!important;
+}
+html body .meta .meta-aporte .btnRendimentoMeta{
+  background:rgba(255,255,255,.16)!important;background-image:none!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.5)!important;
+}
+@media(max-width:480px){
+  html body .meta .meta-aporte>input,
+  html body .meta .meta-aporte>select{flex:0 0 auto;width:100%;height:44px}
+}
+
+/* ---------- Empréstimos ---------- */
+html body .aba{
+  background:var(--surface-3)!important;background-image:none!important;
+  color:var(--muted)!important;border:1px solid var(--border)!important;box-shadow:none!important;
+}
+html body .aba.ativa{
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
+  color:#fff!important;border-color:transparent!important;
+}
+html body .emprestimo input,
+html body .emprestimo select{
+  background:rgba(255,255,255,.14)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.35)!important;
+}
+html body .emprestimo .emprestimo-acao-linha input,
+html body .emprestimo .emprestimo-acao-linha select{
+  height:44px;min-width:0;padding:0 12px;border-radius:12px!important;font-size:15px;
+}
+html body .emprestimo input::placeholder{color:rgba(255,255,255,.75)!important}
+html body .emprestimo select option{background:var(--surface);color:var(--text)}
+html body .emprestimo .btnRegistrar{
+  background:#ffffff!important;background-image:none!important;color:#126f41!important;
+}
+html body .emprestimo .btnPerdoar{
+  background:rgba(255,255,255,.16)!important;background-image:none!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.5)!important;
+}
+html body .emprestimo .chip{border:1px solid rgba(255,255,255,.6)}
+html body .emprestimo .devolucoes{border-top-color:rgba(255,255,255,.28)!important}
+html body .emprestimo .emprestimo-prazo.atrasado{color:#ffc2c7!important}
+
+/* ---------- Controles: bloco neutro, chips e botões com estado claro ---------- */
+html body .filtro-gasto-chip{
+  background:var(--surface-2)!important;background-image:none!important;
+  color:var(--muted)!important;border:1px solid var(--border)!important;box-shadow:none!important;
+}
+html body .filtro-gasto-chip.ativo{
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
+  color:#fff!important;border-color:transparent!important;
+}
+html body .btn-limpar-categorias,
+html body .linha-categoria-botao{
+  background:transparent!important;background-image:none!important;border:0!important;
+  box-shadow:none!important;padding:0!important;border-radius:0!important;
+}
+html body .btn-limpar-categorias{color:var(--brand-strong)!important}
+html body .linha-categoria-botao{color:var(--text)!important}
+html body .btn-meta-gasto{
+  background:var(--surface-3)!important;background-image:none!important;
+  color:var(--brand-strong)!important;border:1px solid var(--border)!important;box-shadow:none!important;
+}
+html body .btn-meta-salvar{
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;color:#fff!important;
+}
+html body .btn-meta-remover{
+  background:var(--danger-soft)!important;background-image:none!important;
+  color:var(--danger)!important;border:1px solid var(--border)!important;
+}
+html body .btn-meta-cancelar{
+  background:var(--surface-3)!important;background-image:none!important;
+  color:var(--muted)!important;border:1px solid var(--border)!important;
+}
+html body .bloco-gastos .meta-gasto-card{
+  background:var(--surface-2)!important;background-image:none!important;
+  color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important;
+}
+html body .bloco-gastos .meta-gasto-card p,
+html body .bloco-gastos .meta-gasto-card small{color:var(--muted)!important}
+html body .bloco-gastos .contas-pagar-card{
+  background:color-mix(in srgb,#d97706 10%,var(--surface))!important;background-image:none!important;
+  color:var(--text)!important;border:1px solid color-mix(in srgb,#d97706 40%,var(--border))!important;
+  box-shadow:none!important;
+}
+html body .bloco-gastos .contas-pagar-card *{color:var(--text)!important}
+html body .bloco-gastos .contas-pagar-card .contas-pagar-topo strong{color:#d97706!important}
+html body .bloco-gastos .contas-pagar-card p,
+html body .bloco-gastos .contas-pagar-card .contas-pagar-previsao{color:var(--muted)!important}
+html body .gasto-fixo,
+html body .gasto-detalhe,
+html body .lancamentos-categoria{
+  background:var(--surface-2)!important;border:1px solid var(--border);color:var(--text)!important;
+}
+html body .gasto-fixo span,
+html body .gasto-detalhe span,
+html body .lancamento-categoria small{color:var(--muted)!important}
+html body .gasto-fixo strong{color:var(--brand-strong)!important}
+html body .gasto-detalhe strong{color:var(--text)!important}
+html body .lancamento-categoria{border-top-color:var(--border)!important}
+html body .categorias-zeradas{border-top-color:var(--border)!important}
+html body .linha-categoria-topo,
+html body .linha-categoria-topo span{color:var(--text)!important}
+html body .linha-categoria-topo small{color:var(--muted)!important}
+html body .gastos-por-categoria h3{color:var(--text)!important}
+
+/* ---------- Notificações: linhas e botões dentro dos cartões verdes ---------- */
+html body .bloco .aviso-info,
+html body .linha-aviso,
+html body .programacao li{
+  background:rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;
+}
+html body .programacao li{border:0!important}
+html body .programacao li.enviado{background:rgba(255,255,255,.2)!important}
+html body .programacao li.pausado{opacity:.7}
+html body .linha-aviso input[type="number"],
+html body .linha-aviso input[type="time"]{
+  background:rgba(255,255,255,.14)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.35)!important;color-scheme:dark;
+}
+html body .linha-aviso .rotulo-dias{color:#fff!important;opacity:.85}
+html body .cartao-lembrete{
+  background:rgba(0,0,0,.18)!important;background-image:none!important;
+  border:1px solid rgba(255,255,255,.22)!important;box-shadow:none!important;
+}
+html body .cartao-lembrete.receber{border-left:4px solid #8df0bd!important}
+html body .cartao-lembrete.pagar{border-left:4px solid #ffb4ba!important}
+html body .cartao-lembrete .sub{color:#fff!important;opacity:.85}
+html body .btn-pequeno{
+  background:rgba(255,255,255,.16)!important;background-image:none!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.4)!important;box-shadow:none!important;
+}
+html body:has(#listaPadrao) .bloco .botao-primario{
+  background:#ffffff!important;background-image:none!important;color:#126f41!important;
+}
+html body .bloco .btn-remover{color:#ffb4ba!important}
+html body .chave input:checked + span{background:#8df0bd!important}
+html body .chave input:checked + span::after{background:#126f41!important}
+html body:has(#listaPadrao) .bloco .sucesso{color:#d7ffe8!important}
+html body:has(#listaPadrao) .bloco .erro{color:#ffd0d4!important}
+html body .editor-lembrete{border-top-color:rgba(255,255,255,.3)!important}
+
+/* Espaço entre os lançamentos do Dashboard. */
+html body .ultimas #ultimasMovimentacoes .movimentacao{margin-bottom:12px}
+html body .ultimas #ultimasMovimentacoes .movimentacao:last-child{margin-bottom:0}
