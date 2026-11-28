@@ -906,3 +906,25 @@ html body .filtro-categorias>summary small,
 html body .filtro-categorias>summary::after{color:var(--muted)!important}
 html body .legenda-detalhes>summary,
 html body .legenda-detalhes>summary::after{color:#fff!important}
+
+/* Orçamentos > "Posso gastar": dias marcados bem visíveis nos dois temas.
+   O cartão é verde nos dois temas, então: dia livre = vazado, dia marcado = branco sólido. */
+html body .orcamento-dias .dia-celula{
+  background:rgba(255,255,255,.08)!important;background-image:none!important;
+  border:1px solid rgba(255,255,255,.45)!important;box-shadow:none!important;
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  border-radius:10px!important;font-weight:500;
+}
+html body .orcamento-dias .dia-celula.marcado{
+  background:#ffffff!important;
+  border:2px solid #ffffff!important;
+  color:#0f4a2e!important;-webkit-text-fill-color:#0f4a2e!important;
+  font-weight:800;
+}
+html body .orcamento-dias .dia-celula.hoje{
+  box-shadow:0 0 0 2px #fde68a!important;
+}
+html body .orcamento-dias .dia-celula[aria-pressed="true"]::after{
+  content:"";display:block;width:6px;height:6px;margin:2px auto 0;border-radius:50%;background:#0f4a2e;
+}
+html body .orcamento-dias .dia-celula[aria-pressed="true"]{padding-top:6px;padding-bottom:6px}
