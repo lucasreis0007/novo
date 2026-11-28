@@ -893,3 +893,8 @@ html body#paginaDashboard .bloco-lembretes-dash .lembrete-dash{
 }
 html body#paginaDashboard .bloco-lembretes-dash .lembrete-dash.hoje{border-color:#d97706!important;background:var(--lanc-fundo)!important}
 html body#paginaDashboard .bloco-lembretes-dash .lembrete-dash.atrasado{border-color:#dc2626!important;background:var(--lanc-fundo)!important}
+
+/* Previsão: saldo final negativo em vermelho (claro e escuro). */
+html body#paginaDashboard .previsao-card h2.negativo{
+  color:var(--danger)!important;-webkit-text-fill-color:var(--danger)!important;
+}
