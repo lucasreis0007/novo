@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import {
     protegerPagina,
     carregarDados,
@@ -27,10 +28,6 @@ const armazenamento = criarArmazenamento(dados, usuario.uid);
 document.getElementById("emailConta").textContent = usuario.email;
 
 // ---------------- FORMATAÇÃO ----------------
-
-function moeda(valor) {
-    return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
 
 function baixarArquivo(nomeArquivo, conteudo, tipo) {
 

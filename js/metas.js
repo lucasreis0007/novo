@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, ICONES_DISPONIVEIS, renderizarIcone } from "./utils.js";
 
 const usuarioLogado = await protegerPagina();
@@ -105,13 +106,6 @@ function carregarBancos() {
 }
 
 // ---------------- FORMATAÇÃO ----------------
-
-function moeda(valor) {
-    return valor.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-}
 
 // ---------------- SIMULAÇÃO DE APORTE MENSAL ----------------
 // Simulação baseada exclusivamente no valor informado pelo usuário,

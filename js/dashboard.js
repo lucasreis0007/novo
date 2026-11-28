@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, iconeCategoriaTexto, ocorrenciaMensalValida } from "./utils.js";
 import { ehMovEmprestimo, ehDividaPerdoada, totaisEmprestimos, NATUREZA_PERDAO, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO } from "./emprestimos-core.js";
 import { ehParcelado, tituloComParcela } from "./parcelas-core.js";
@@ -15,19 +16,6 @@ const metasParaIcone = JSON.parse(localStorage.getItem("metas")) || [];
 
 const movimentacoes =
     JSON.parse(localStorage.getItem("movimentacoes")) || [];
-
-function moeda(valor) {
-
-    // Arredonda para centavos e evita "-R$ 0,00" (resto de ponto flutuante).
-    let numero = Math.round((Number(valor) || 0) * 100) / 100;
-    if (numero === 0) numero = 0;
-
-    return numero.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-
-}
 
 function formatarDataBR(iso) {
     const [ano, mes, dia] = iso.split("-");

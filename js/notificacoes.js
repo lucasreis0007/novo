@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento } from "./utils.js";
 import { tituloComParcela } from "./parcelas-core.js";
 import {
@@ -240,10 +241,6 @@ el("btnSalvarPadrao").addEventListener("click", async () => {
 });
 
 // ---------------- LEMBRETES PROGRAMADOS ----------------
-
-function moeda(valor) {
-    return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
 
 function rotuloDataHora(iso, hora) {
     const [a, m, d] = iso.split("-").map(Number);

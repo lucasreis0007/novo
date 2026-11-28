@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair } from "./utils.js";
 import {
     mesDaPrimeiraParcela,
@@ -46,10 +47,6 @@ let primeiroMesManual = false;      // true quando a pessoa escolheu o mês na m
 let parcelasPagasNaEdicao = 0;
 
 // ---------------- FORMATAÇÃO ----------------
-
-function moeda(valor) {
-    return Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
 
 function escapar(texto) {
     return String(texto == null ? "" : texto)

@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair } from "./utils.js";
 
 const usuarioLogado = await protegerPagina();
@@ -51,13 +52,6 @@ function popularContas() {
 popularContas();
 
 // ---------------- SALDO DA CONTA DE ORIGEM ----------------
-
-function moeda(valor) {
-    return valor.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-}
 
 function calcularSaldo(nomeBanco) {
 

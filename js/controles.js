@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto, ocorrenciaMensalValida } from "./utils.js";
 import { tituloComParcela } from "./parcelas-core.js";
 
@@ -13,13 +14,6 @@ const categoriasSalvas = JSON.parse(localStorage.getItem("categorias")) || {};
 
 const movimentacoes =
     JSON.parse(localStorage.getItem("movimentacoes")) || [];
-
-function moeda(valor) {
-    return valor.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-}
 
 function escapar(texto) {
     return String(texto ?? "")

@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto } from "./utils.js";
 import { ehMovEmprestimo, ehMovEmprestimoNeutro, ehPerdaEmprestimo, ehDividaPerdoada, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO, NATUREZA_PERDAO } from "./emprestimos-core.js";
 
@@ -15,13 +16,6 @@ const movimentacoes =
     JSON.parse(localStorage.getItem("movimentacoes")) || [];
 
 const filtroMes = document.getElementById("filtroMes");
-
-function moeda(valor) {
-    return valor.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-}
 
 // data no formato "YYYY-MM-DD" (input type=date) -> chave "YYYY-MM"
 function chaveMes(dataStr) {

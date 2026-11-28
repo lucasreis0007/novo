@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto } from "./utils.js";
 
 const usuarioLogado = await protegerPagina();
@@ -100,13 +101,6 @@ function carregarMovimentacoes() {
 }
 
 // ---------------- FORMATAÇÃO ----------------
-
-function moeda(valor) {
-    return valor.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-}
 
 const nomesMes = [
     "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
