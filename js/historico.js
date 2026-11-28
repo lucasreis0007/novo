@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto, iconeMovimentacao } from "./utils.js";
 import { ehDividaPerdoada, idsParaExcluir, sincronizarLembretesEmprestimo, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO, NATUREZA_PERDAO } from "./emprestimos-core.js";
 
@@ -139,15 +140,7 @@ function popularFiltroCategoria() {
 popularFiltroCategoria();
 
 function formatarMoeda(valor){
-
-    return valor.toLocaleString("pt-BR",{
-
-        style:"currency",
-
-        currency:"BRL"
-
-    });
-
+    return moeda(valor);
 }
 
 function carregarMovimentacoes(){

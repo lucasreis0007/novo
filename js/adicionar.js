@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoriaTexto } from "./utils.js";
 import {
     garantirCategoriaEmprestimo,
@@ -482,10 +483,7 @@ function atualizarSaldoBanco() {
 
     });
 
-    saldoBanco.textContent = saldo.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+    saldoBanco.textContent = moeda(saldo);
 }
 
 banco.addEventListener("change", atualizarSaldoBanco);
@@ -1033,7 +1031,7 @@ formulario.addEventListener("submit", async function (e) {
 
     if (metaSelecionada && valor > Number(metaSelecionada.valorAtual) + 0.001) {
         alert(
-            `Saldo insuficiente na meta "${metaSelecionada.nome}". Você tem ${Number(metaSelecionada.valorAtual).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} guardado.`
+            `Saldo insuficiente na meta "${metaSelecionada.nome}". Você tem ${moeda(metaSelecionada.valorAtual)} guardado.`
         );
         return;
     }
@@ -1104,7 +1102,7 @@ formulario.addEventListener("submit", async function (e) {
 
         if (valor > totalReservas) {
             alert(
-                `Saldo insuficiente na reserva. Você tem ${totalReservas.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} guardado.`
+                `Saldo insuficiente na reserva. Você tem ${moeda(totalReservas)} guardado.`
             );
             return;
         }
@@ -1211,7 +1209,7 @@ formulario.addEventListener("submit", async function (e) {
             valor,
             recorrente: false,
             data: dataPagamentoEmprestimo.value,
-            observacao: `Empréstimo de ${valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} feito em ${dataEmprestimo}`,
+            observacao: `Empréstimo de ${moeda(valor)} feito em ${dataEmprestimo}`,
             tipoLembrete: "receber",
             movimentacaoId: idMovSalva
         };

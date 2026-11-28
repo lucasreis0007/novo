@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, ocorrenciaMensalValida, primeiraOcorrenciaMensal } from "./utils.js";
 import { ehParcelado, tituloComParcela, rotuloParcela } from "./parcelas-core.js";
 import {
@@ -101,11 +102,7 @@ let diaSelecionadoISO = hojeISO;
 // ---------------- FORMATAÇÃO ----------------
 
 function formatarMoeda(valor) {
-
-    return Number(valor || 0).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+    return moeda(valor);
 }
 
 // Acha a meta ligada a um lançamento: pelo id e, se não achar, pelo nome

@@ -249,7 +249,9 @@ export function avisosVencidos(lista, enviados, agoraMs) {
 // ---------------- TEXTO DA NOTIFICAÇÃO ----------------
 
 function moedaBR(valor) {
-    return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(valor);
+    let numero = Math.round((Number(valor) || 0) * 100) / 100;
+    if (numero === 0) numero = 0; // evita "-R$ 0,00"
+    return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(numero);
 }
 
 export function montarMensagem(aviso) {

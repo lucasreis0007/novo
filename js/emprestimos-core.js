@@ -1,3 +1,4 @@
+import { moeda } from "./formatacao.js";
 // ---------------- EMPRÉSTIMOS (lógica compartilhada) ----------------
 // Funções puras (sem Firebase, sem tela) usadas por Adicionar, Histórico,
 // Calendário, Dashboard, Relatórios e pela página Empréstimos.
@@ -59,7 +60,7 @@ function arredondar(valor) {
 }
 
 export function formatarMoeda(valor) {
-    return Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    return moeda(valor);
 }
 
 export function formatarDataBR(dataISO) {
