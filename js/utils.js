@@ -435,3 +435,13 @@ export function ocorrenciaMensalValida(lembrete, dataISO) {
 
     return !inicio || dataISO >= inicio;
 }
+
+
+// Ícone de calendário no mesmo design dos ícones de categoria
+// (círculo + desenho; branco no tema escuro, verde no tema claro via theme.css).
+export function iconeCalendarioHTML(tamanho = 32) {
+    const tamanhoSvg = Math.round(tamanho * 0.55);
+    const cor = "#3acb82";
+    const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>`;
+    return `<span class="icone-categoria" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:${tamanho}px;height:${tamanho}px;border-radius:50%;--ic:${cor};background:${cor}22;color:${cor};"><span style="width:${tamanhoSvg}px;height:${tamanhoSvg}px;display:inline-flex;">${svg}</span></span>`;
+}

@@ -1,5 +1,5 @@
 import { moeda } from "./formatacao.js";
-import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, iconeCategoriaTexto, ocorrenciaMensalValida } from "./utils.js";
+import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, iconeCategoriaTexto, ocorrenciaMensalValida, iconeCalendarioHTML } from "./utils.js";
 import { ehMovEmprestimo, ehDividaPerdoada, totaisEmprestimos, NATUREZA_PERDAO, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO } from "./emprestimos-core.js";
 import { ehParcelado, tituloComParcela } from "./parcelas-core.js";
 
@@ -1193,17 +1193,21 @@ function efeitoCaixaMovDash(mov) {
     }
 }
 
-function renderizarPrevisaoFinanceiraDash() {
+function renderizarPrevisaoFinanceiraDash(inicioPersonalizado = "", fimPersonalizado = "") {
     const hoje = new Date();
     const hojeISO = formatarISODash(hoje);
-    const fimMesISO = ultimoDiaMesDash(hoje);
+    // Sem filtro: de hoje até o fim do mês. Com filtro: "De" = data base do saldo,
+    // "Até" = fim da projeção.
+    const baseISO = inicioPersonalizado || hojeISO;
+    const fimMesISO = fimPersonalizado || ultimoDiaMesDash(hoje);
+    const personalizada = Boolean(inicioPersonalizado || fimPersonalizado);
     let saldoAtual = 0;
     let entradasMovFuturas = 0;
     let saidasMovFuturas = 0;
 
     movimentacoes.forEach(mov => {
         const data = mov.data || "";
-        if (!data || data <= hojeISO) {
+        if (!data || data <= baseISO) {
             saldoAtual += efeitoCaixaMovDash(mov);
         } else if (data <= fimMesISO) {
             const efeito = efeitoCaixaMovDash(mov);
@@ -1216,7 +1220,7 @@ function renderizarPrevisaoFinanceiraDash() {
     let entradasPrevistas = 0;
     let saidasPrevistas = 0;
 
-    for (let data = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    for (let data = paraDataLocalDash(baseISO);
          formatarISODash(data) <= fimMesISO; data.setDate(data.getDate() + 1)) {
         const dataISO = formatarISODash(data);
         const ano = data.getFullYear();
@@ -1250,10 +1254,57 @@ function renderizarPrevisaoFinanceiraDash() {
     const elSaldoFinal = document.getElementById("previsaoSaldoFinal");
     elSaldoFinal.textContent = moeda(saldoFinal);
     elSaldoFinal.classList.toggle("negativo", Math.round(saldoFinal * 100) < 0);
-    document.getElementById("previsaoMesRotulo").textContent = `Estimativa para ${hoje.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}`;
-    document.getElementById("previsaoNota").textContent =
-        "Inclui saldo das movimentações até hoje, lançamentos futuros e lembretes pendentes até o último dia do mês. É uma estimativa; lembretes sem valor e gastos não cadastrados não entram.";
+    const brData = iso => paraDataLocalDash(iso).toLocaleDateString("pt-BR");
+    document.getElementById("previsaoTitulo").textContent = personalizada
+        ? `Saldo estimado em ${brData(fimMesISO)}`
+        : "Saldo estimado no fim do mês";
+    document.getElementById("previsaoRotuloSaldo").textContent =
+        baseISO === hojeISO ? "Saldo atual" : `Saldo em ${brData(baseISO)}`;
+    document.getElementById("previsaoMesRotulo").textContent = personalizada
+        ? `Período: ${brData(baseISO)} a ${brData(fimMesISO)}`
+        : `Estimativa para ${hoje.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}`;
+    document.getElementById("previsaoNota").textContent = personalizada
+        ? "Inclui o saldo das movimentações até a data inicial, lançamentos e lembretes pendentes dentro do período escolhido. É uma estimativa; lembretes sem valor e gastos não cadastrados não entram."
+        : "Inclui saldo das movimentações até hoje, lançamentos futuros e lembretes pendentes até o último dia do mês. É uma estimativa; lembretes sem valor e gastos não cadastrados não entram.";
 }
+
+// ---- Filtro de datas da previsão (botão de calendário) ----
+const previsaoFiltro = document.getElementById("previsaoFiltro");
+const previsaoInicio = document.getElementById("previsaoInicio");
+const previsaoFim = document.getElementById("previsaoFim");
+const btnPrevisaoCalendario = document.getElementById("btnPrevisaoCalendario");
+
+btnPrevisaoCalendario.addEventListener("click", () => {
+    const abrir = previsaoFiltro.hidden;
+    previsaoFiltro.hidden = !abrir;
+    btnPrevisaoCalendario.setAttribute("aria-expanded", String(abrir));
+});
+
+function aplicarFiltroPrevisao() {
+    if (previsaoInicio.value && previsaoFim.value && previsaoInicio.value > previsaoFim.value) {
+        alert("A data inicial não pode ser depois da data final.");
+        return;
+    }
+    renderizarPrevisaoFinanceiraDash(previsaoInicio.value, previsaoFim.value);
+}
+
+document.getElementById("btnPrevisaoFiltrar").addEventListener("click", aplicarFiltroPrevisao);
+document.getElementById("btnPrevisaoMes").addEventListener("click", () => {
+    const agora = new Date();
+    previsaoInicio.value = formatarISODash(new Date(agora.getFullYear(), agora.getMonth(), 1));
+    previsaoFim.value = ultimoDiaMesDash(agora);
+    aplicarFiltroPrevisao();
+});
+document.getElementById("btnPrevisaoLimpar").addEventListener("click", () => {
+    previsaoInicio.value = "";
+    previsaoFim.value = "";
+    renderizarPrevisaoFinanceiraDash("", "");
+});
+
+// Ícones de calendário (mesmo design dos ícones de categoria)
+document.querySelectorAll("[data-icone-calendario]").forEach(el => {
+    el.outerHTML = iconeCalendarioHTML(Number(el.dataset.iconeCalendario) || 32);
+});
 
 // ======================================================================
 // INICIALIZAÇÃO DOS NOVOS RECURSOS
