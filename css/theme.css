@@ -967,3 +967,34 @@ html body .previsao-card button.prev-btn{
 html body .previsao-card button.prev-btn.prev-btn-sec{
   background:rgba(255,255,255,.2)!important;color:#fff!important;
 }
+
+/* ===== Correções: título do mês (Calendário) e filtro de datas da Previsão ===== */
+
+/* O botão do mês herdava o gradiente verde de "body button" e virava uma pílula com rebarba. */
+html body .seletor-mes button.titulo-mes{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;outline:none!important;
+  border-radius:10px;-webkit-tap-highlight-color:transparent;
+}
+html body .seletor-mes button.titulo-mes:active{background:rgba(255,255,255,.08)!important}
+html body .seletor-mes button.titulo-mes:focus-visible{outline:2px solid var(--brand)!important;outline-offset:2px}
+
+/* Campos de data e botão "Filtrar" da Previsão: antes ficavam brancos (texto branco sobre fundo branco). */
+html body#paginaDashboard .previsao-card .previsao-filtro{overflow:hidden}
+html body#paginaDashboard .previsao-card .previsao-filtro-campos{min-width:0}
+html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]{
+  -webkit-appearance:none;appearance:none;
+  display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;height:40px;
+  padding:0 10px;margin:0;border-radius:10px;font-size:14px;text-align:left;
+  background:var(--surface-2)!important;
+  border:1px solid var(--border)!important;
+  color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
+}
+html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]::-webkit-date-and-time-value{
+  text-align:left;min-height:1.2em;color:var(--text);
+}
+html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]::-webkit-calendar-picker-indicator{opacity:.7}
+html body#paginaDashboard .previsao-card button.prev-btn:not(.prev-btn-sec){
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;
+}
