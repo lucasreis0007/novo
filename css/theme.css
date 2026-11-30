@@ -929,18 +929,14 @@ html body .orcamento-dias .dia-celula[aria-pressed="true"]::after{
 }
 html body .orcamento-dias .dia-celula[aria-pressed="true"]{padding-top:6px;padding-bottom:6px}
 
-/* ===== Ícones de categoria — cor própria, imune às regras "card *{color:...!important}" ===== */
-.icone-categoria{--glifo:color-mix(in srgb,var(--ic,#64748B) 75%,#fff)}
+/* ===== Ícones de categoria — branco no escuro, verde no claro (imune a "card *{color:...!important}") ===== */
+.icone-categoria{--glifo:#ffffff}
 html[data-theme="light"] .icone-categoria{
-  --glifo:color-mix(in srgb,var(--ic,#64748B) 85%,#000);
-  background:color-mix(in srgb,var(--ic,#64748B) 22%,#fff)!important;
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic,#64748B) 30%,#fff);
+  --glifo:var(--brand);
+  background:var(--brand-soft)!important;
 }
 html body .icone-categoria svg:not(#_),
-html body .icone-categoria svg:not(#_) *{
-  color:var(--glifo)!important;
-  stroke-width:2.4;
-}
+html body .icone-categoria svg:not(#_) *{color:var(--glifo)!important}
 html body .icone-categoria svg:not(#_){stroke:var(--glifo)!important}
 html body .icone-categoria svg:not(#_) *:not([stroke="none"]){stroke:var(--glifo)!important}
 html body .icone-categoria svg:not(#_) [fill="currentColor"]{fill:var(--glifo)!important}
