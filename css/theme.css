@@ -997,3 +997,19 @@ html body#paginaDashboard .previsao-card button.prev-btn:not(.prev-btn-sec){
   background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;
 }
+
+/* ===== Barras de progresso (Orçamentos, Metas, Dashboard, Controles) ===== */
+/* A barra ficava "colada": o preenchimento encostava na borda do trilho e o trilho encostava nos textos. */
+html body .barra{
+  box-sizing:border-box;height:14px;padding:2px;margin:10px 0 12px;
+  display:block;overflow:hidden;
+}
+html body .barra .progresso{
+  display:block;height:100%;min-height:0;border-radius:999px!important;
+}
+html body .orcamento .orcamento-aviso{margin-top:10px}
+html body .orcamento .orcamento-titulo-bloco{gap:8px}
+
+/* O tema deixava toda barra verde; atenção (amarela) e estourou (vermelha) voltam a ter cor. */
+html body .barra .progresso.atencao{background:linear-gradient(90deg,#F59E0B,#FBBF24)!important}
+html body .barra .progresso.estourou{background:linear-gradient(90deg,#DC2626,#EF4444)!important}
