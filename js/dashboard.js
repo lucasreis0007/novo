@@ -198,7 +198,8 @@ function atualizarResumo(inicio, fim) {
     if (detalhePatrimonio) {
         detalhePatrimonio.textContent = filtrando
             ? "Variação no período selecionado"
-            : `Inclui ${moeda(totalMetas)} guardados nas metas`;
+            : "";
+        detalhePatrimonio.style.display = filtrando ? "" : "none";
     }
 
     // Cards "A receber" / "A pagar": situação de hoje, sem o filtro de período.

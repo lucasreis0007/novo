@@ -284,7 +284,7 @@ function buscarIconePorId(id) {
 export function renderizarIcone(id, tamanho = 32) {
 
     const icone = buscarIconePorId(id) || buscarIconePorId(ICONE_PADRAO);
-    const tamanhoSvg = Math.round(tamanho * 0.6);
+    const tamanhoSvg = Math.round(tamanho * 0.55);
 
     return `<span class="icone-categoria" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:${tamanho}px;height:${tamanho}px;border-radius:50%;--ic:${icone.cor};background:${icone.cor}22;color:${icone.cor};"><span style="width:${tamanhoSvg}px;height:${tamanhoSvg}px;display:inline-flex;">${icone.svg}</span></span>`;
 }
