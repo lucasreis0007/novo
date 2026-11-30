@@ -979,24 +979,54 @@ html body .seletor-mes button.titulo-mes{
 html body .seletor-mes button.titulo-mes:active{background:rgba(255,255,255,.08)!important}
 html body .seletor-mes button.titulo-mes:focus-visible{outline:2px solid var(--brand)!important;outline-offset:2px}
 
-/* Campos de data e botão "Filtrar" da Previsão: antes ficavam brancos (texto branco sobre fundo branco). */
-html body#paginaDashboard .previsao-card .previsao-filtro{overflow:hidden}
-html body#paginaDashboard .previsao-card .previsao-filtro-campos{min-width:0}
-html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]{
+/* Campos de data (Previsão do Dashboard e Orçamentos): no iPhone o campo nativo ignora a largura
+   e passa por cima do vizinho ("colados"). Sem o visual nativo ele respeita a coluna e a data fica centralizada. */
+html body#paginaDashboard .previsao-card .previsao-filtro{
+  background:transparent!important;padding:0;margin:12px 0 4px;border-radius:0;overflow:visible;
+}
+html body#paginaDashboard .previsao-card .previsao-filtro-campos,
+html body .campo-linha,
+html body .limite-personalizado{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0;
+}
+html body .campo-linha{gap:12px}
+html body#paginaDashboard .previsao-card .previsao-filtro-campos label,
+html body .campo-linha .campo,
+html body .limite-personalizado label{min-width:0}
+html body#paginaDashboard .previsao-card .previsao-filtro-campos label{
+  font-size:13px;font-weight:400;color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;gap:4px;
+}
+html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"],
+html body .campo-linha input[type="date"],
+html body .limite-personalizado input[type="date"]{
+  -webkit-appearance:none;appearance:none;
+  display:flex;align-items:center;justify-content:center;
   width:100%;min-width:0;max-width:100%;box-sizing:border-box;height:42px;
   padding:0 10px;margin:0;border-radius:10px;font-size:15px;text-align:center;
   background:var(--surface-2)!important;
   border:1px solid var(--border)!important;
   color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
 }
-html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]::-webkit-date-and-time-value{
-  text-align:center;color:var(--text);
+html body .campo-linha input[type="date"]{height:50px;border-radius:14px;border-width:2px!important}
+html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]::-webkit-date-and-time-value,
+html body .campo-linha input[type="date"]::-webkit-date-and-time-value,
+html body .limite-personalizado input[type="date"]::-webkit-date-and-time-value{
+  text-align:center;margin:0;min-height:0;color:var(--text);
 }
 html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]::-webkit-calendar-picker-indicator{opacity:.7}
+
+/* Botões da Previsão iguais aos do "Filtrar período" (antes "Este mês"/"Limpar" sumiam no tema claro). */
 html body#paginaDashboard .previsao-card button.prev-btn:not(.prev-btn-sec){
   background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;
 }
+html body#paginaDashboard .previsao-card button.prev-btn.prev-btn-sec{
+  background:var(--surface-3)!important;border:1px solid var(--border)!important;
+  color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
+}
+
+/* Faixa clara atrás dos campos do "Filtrar período" (sombra do contêiner dos campos). */
+html body .filtro-campos{background:transparent!important;box-shadow:none!important;border:0!important}
 
 /* ===== Barras de progresso (Orçamentos, Metas, Dashboard, Controles) ===== */
 /* A barra ficava "colada": o preenchimento encostava na borda do trilho e o trilho encostava nos textos. */
