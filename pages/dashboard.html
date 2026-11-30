@@ -23,7 +23,7 @@
 
     <link rel="stylesheet" href="../css/nav-lateral.css">
 
-    <link rel="stylesheet" href="../css/theme.css?v=15">
+    <link rel="stylesheet" href="../css/theme.css?v=16">
 
 </head>
 
@@ -52,7 +52,7 @@
     <!-- Filtro de período -->
 
     <details class="filtro-periodo dash-filtro">
-        <summary>Filtrar período</summary>
+        <summary><span class="filtro-titulo"><span data-icone-calendario="30"></span>Filtrar período</span></summary>
         <div class="filtro-conteudo">
 
         <div class="filtro-campos">
@@ -127,14 +127,32 @@
 
     <section class="previsao-card" aria-live="polite">
         <div class="previsao-topo">
-            <span>Saldo estimado no fim do mês</span>
-            <small id="previsaoMesRotulo">Considerando contas e lembretes pendentes</small>
+            <div class="previsao-topo-texto">
+                <span id="previsaoTitulo">Saldo estimado no fim do mês</span>
+                <small id="previsaoMesRotulo">Considerando contas e lembretes pendentes</small>
+            </div>
+            <button type="button" id="btnPrevisaoCalendario" class="btn-calendario" aria-label="Filtrar datas da previsão" aria-expanded="false" aria-controls="previsaoFiltro"><span data-icone-calendario="36"></span></button>
+        </div>
+        <div id="previsaoFiltro" class="previsao-filtro" hidden>
+            <div class="previsao-filtro-campos">
+                <label>De
+                    <input type="date" id="previsaoInicio">
+                </label>
+                <label>Até
+                    <input type="date" id="previsaoFim">
+                </label>
+            </div>
+            <div class="previsao-filtro-botoes">
+                <button type="button" id="btnPrevisaoFiltrar" class="prev-btn">Filtrar</button>
+                <button type="button" id="btnPrevisaoMes" class="prev-btn prev-btn-sec">Este mês</button>
+                <button type="button" id="btnPrevisaoLimpar" class="prev-btn prev-btn-sec">Limpar</button>
+            </div>
         </div>
         <h2 id="previsaoSaldoFinal">R$ 0,00</h2>
         <details class="previsao-expandir">
             <summary>Ver detalhes da previsão</summary>
             <div class="previsao-detalhes">
-                <div><span>Saldo atual</span><strong id="previsaoSaldoAtual">R$ 0,00</strong></div>
+                <div><span id="previsaoRotuloSaldo">Saldo atual</span><strong id="previsaoSaldoAtual">R$ 0,00</strong></div>
                 <div><span>Entradas previstas</span><strong id="previsaoEntradas">R$ 0,00</strong></div>
                 <div><span>Saídas previstas</span><strong id="previsaoSaidas">R$ 0,00</strong></div>
             </div>
