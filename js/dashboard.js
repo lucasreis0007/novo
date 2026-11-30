@@ -814,7 +814,7 @@ function prepararLembretesDashboard() {
         const ocorrencia = proximaOcorrenciaLembreteDash(lembrete);
         if (ocorrencia.pago || !ocorrencia.data) return;
 
-        const item = { ...lembrete, dataOcorrencia: ocorrencia.data };
+        const item = { ...lembrete, dataOcorrencia: ocorrencia.data, valor: valorLembretePrevisaoDash(lembrete, ocorrencia.data) };
 
         if (ocorrencia.data < hojeDashISO) {
             atrasados.push(item);

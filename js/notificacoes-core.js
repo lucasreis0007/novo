@@ -14,6 +14,18 @@ export const FUSO_PADRAO = "America/Sao_Paulo";
 
 const DIA_MS = 86400000;
 
+// Valor do lembrete na ocorrência (mês) em questão: valor específico do mês,
+// senão o reajuste mais recente válido, senão o valor base.
+export function valorDoLembreteNaOcorrencia(lembrete, dataISO) {
+    const mes = String(dataISO || "").slice(0, 7);
+    const especificos = (lembrete && lembrete.valoresPorMes) || {};
+    if (Object.prototype.hasOwnProperty.call(especificos, mes)) return Number(especificos[mes]) || 0;
+    const reajustes = ((lembrete && lembrete.reajustes) || [])
+        .filter(r => r && r.aPartirDe <= mes && Number.isFinite(Number(r.valor)))
+        .sort((a, b) => a.aPartirDe.localeCompare(b.aPartirDe));
+    return Number(reajustes.length ? reajustes[reajustes.length - 1].valor : (lembrete && lembrete.valor)) || 0;
+}
+
 // ---------------- DATAS ----------------
 
 function limparId(valor) {
@@ -186,7 +198,7 @@ export function avisosDaOcorrencia(lembrete, iso, config, fuso) {
             lembreteId: lembrete.id,
             titulo: String(lembrete.titulo || "Lembrete"),
             tipo: lembrete.tipoLembrete === "receber" ? "receber" : "pagar",
-            valor: Number(lembrete.valor) || 0,
+            valor: valorDoLembreteNaOcorrencia(lembrete, iso),
             vencimento: iso,
             diasAntes: dias,
             avisoId: idAviso,
