@@ -940,3 +940,30 @@ html body .icone-categoria svg:not(#_) *{color:var(--glifo)!important}
 html body .icone-categoria svg:not(#_){stroke:var(--glifo)!important}
 html body .icone-categoria svg:not(#_) *:not([stroke="none"]){stroke:var(--glifo)!important}
 html body .icone-categoria svg:not(#_) [fill="currentColor"]{fill:var(--glifo)!important}
+
+/* ===== Botão de calendário (Filtrar período + Previsão) ===== */
+.filtro-titulo{display:inline-flex;align-items:center;gap:10px}
+.previsao-topo{flex-direction:row!important;align-items:flex-start;justify-content:space-between;gap:12px}
+.previsao-topo-texto{display:flex;flex-direction:column;gap:5px;min-width:0}
+html body button.btn-calendario{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0;margin:0;width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+}
+html[data-theme="dark"] .previsao-card .icone-categoria{background:rgba(255,255,255,.18)!important}
+.previsao-filtro{margin:12px 0 4px;padding:12px;border-radius:14px;background:rgba(255,255,255,.14)}
+.previsao-filtro[hidden]{display:none}
+.previsao-filtro-campos{display:flex;gap:10px}
+.previsao-filtro-campos label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700}
+html body .previsao-card .previsao-filtro input[type="date"]{
+  width:100%;box-sizing:border-box;height:40px;border-radius:10px;border:0;padding:0 10px;
+  background:#fff!important;color:#1f2937!important;font-size:14px;
+}
+.previsao-filtro-botoes{display:flex;gap:8px;margin-top:12px}
+html body .previsao-card button.prev-btn{
+  flex:1;height:40px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;
+  background:#fff!important;color:var(--brand-strong)!important;border:0!important;box-shadow:none!important;
+}
+html body .previsao-card button.prev-btn.prev-btn-sec{
+  background:rgba(255,255,255,.2)!important;color:#fff!important;
+}
