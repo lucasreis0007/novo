@@ -983,15 +983,14 @@ html body .seletor-mes button.titulo-mes:focus-visible{outline:2px solid var(--b
 html body#paginaDashboard .previsao-card .previsao-filtro{overflow:hidden}
 html body#paginaDashboard .previsao-card .previsao-filtro-campos{min-width:0}
 html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]{
-  -webkit-appearance:none;appearance:none;
-  display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;height:40px;
-  padding:0 10px;margin:0;border-radius:10px;font-size:14px;text-align:left;
+  width:100%;min-width:0;max-width:100%;box-sizing:border-box;height:42px;
+  padding:0 10px;margin:0;border-radius:10px;font-size:15px;text-align:center;
   background:var(--surface-2)!important;
   border:1px solid var(--border)!important;
   color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
 }
 html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]::-webkit-date-and-time-value{
-  text-align:left;min-height:1.2em;color:var(--text);
+  text-align:center;color:var(--text);
 }
 html body#paginaDashboard .previsao-card .previsao-filtro input[type="date"]::-webkit-calendar-picker-indicator{opacity:.7}
 html body#paginaDashboard .previsao-card button.prev-btn:not(.prev-btn-sec){
