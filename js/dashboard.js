@@ -867,7 +867,7 @@ function renderizarLembretesDashboard() {
 
             card.innerHTML = `
                 <div>
-                    <h3>${lembrete.tipoLembrete === "receber" ? "💰" : ehParcelado(lembrete) ? "🛍️" : "🔔"} ${tituloComParcela(lembrete, lembrete.dataOcorrencia)}</h3>
+                    <h3 class="titulo-com-icone">${lembrete.categoria ? iconeCategoria(lembrete.categoria, categoriasSalvas, 24) : ""}<span>${tituloComParcela(lembrete, lembrete.dataOcorrencia)}</span></h3>
                     <p>${rotuloData}</p>
                 </div>
                 ${lembrete.valor ? `<strong>${moeda(Number(lembrete.valor))}</strong>` : ""}
@@ -1097,10 +1097,10 @@ function notificarLembretesPendentesDash(itens) {
 
         if (navigator.serviceWorker && navigator.serviceWorker.ready) {
             navigator.serviceWorker.ready
-                .then(registro => registro.showNotification(`🔔 ${tituloComParcela(lembrete, lembrete.dataOcorrencia)}`, opcoes))
+                .then(registro => registro.showNotification(tituloComParcela(lembrete, lembrete.dataOcorrencia), opcoes))
                 .catch(() => {});
         } else if (typeof Notification === "function") {
-            new Notification(`🔔 ${tituloComParcela(lembrete, lembrete.dataOcorrencia)}`, opcoes);
+            new Notification(tituloComParcela(lembrete, lembrete.dataOcorrencia), opcoes);
         }
     });
 

@@ -277,7 +277,7 @@ export function montarMensagem(aviso) {
     else quando = `${receber ? "Recebe" : "Vence"} em ${aviso.diasAntes} dias (${dia}/${mes})`;
 
     return {
-        title: `${receber ? "💰" : "🔔"} ${aviso.titulo}`,
+        title: aviso.titulo,
         body: aviso.valor > 0 ? `${quando} — ${moedaBR(aviso.valor)}` : quando
     };
 }

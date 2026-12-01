@@ -1037,7 +1037,7 @@ function renderizarLembretesDia() {
 
         card.innerHTML = `
             <div class="infoLembrete">
-                <h3>${lembrete.tipoLembrete === "receber" ? "💰" : ehParcelado(lembrete) ? "🛍️" : "🔔"} ${tituloComParcela(lembrete, diaSelecionadoISO)}</h3>
+                <h3 class="titulo-com-icone">${lembrete.categoria ? iconeCategoria(lembrete.categoria, categoriasSalvas, 24) : ""}<span>${tituloComParcela(lembrete, diaSelecionadoISO)}</span></h3>
                 ${valorDaOcorrencia(lembrete, diaSelecionadoISO) ? `<p>${formatarMoeda(valorDaOcorrencia(lembrete, diaSelecionadoISO))}</p>` : ""}
                 <p>${ehParcelado(lembrete)
                     ? `Compra parcelada · última parcela em ${formatarDataBrLembrete(lembrete.dataFim)}`

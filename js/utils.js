@@ -298,12 +298,12 @@ export function renderizarIcone(id, tamanho = 32) {
 // O segundo parâmetro (categorias) é OPCIONAL — quem já chamava
 // iconeCategoria(nome) continua funcionando normalmente, só não vai
 // enxergar ícones personalizados até passar o objeto de categorias também.
-export function iconeCategoria(nomeCategoria, categorias) {
+export function iconeCategoria(nomeCategoria, categorias, tamanho = 32) {
 
     const personalizado = categorias?.iconesPersonalizados?.[nomeCategoria];
 
     if (personalizado && buscarIconePorId(personalizado)) {
-        return renderizarIcone(personalizado);
+        return renderizarIcone(personalizado, tamanho);
     }
 
     const nomeNormalizado = normalizarTexto(nomeCategoria);
@@ -312,7 +312,7 @@ export function iconeCategoria(nomeCategoria, categorias) {
         palavras.some(palavra => nomeNormalizado.includes(palavra))
     );
 
-    return renderizarIcone(encontrado ? encontrado[1] : ICONE_PADRAO);
+    return renderizarIcone(encontrado ? encontrado[1] : ICONE_PADRAO, tamanho);
 }
 
 // Ícone de uma movimentação no Histórico/Calendário/Dashboard.

@@ -1,5 +1,8 @@
 import { moeda } from "./formatacao.js";
-import { protegerPagina, carregarDados, criarArmazenamento } from "./utils.js";
+import { protegerPagina, carregarDados, criarArmazenamento, iconeCategoria } from "./utils.js";
+
+let categoriasIcones = {};
+try { categoriasIcones = JSON.parse(localStorage.getItem("categorias")) || {}; } catch (e) { categoriasIcones = {}; }
 import { tituloComParcela } from "./parcelas-core.js";
 import {
     FUSO_PADRAO, calcularAvisos, avisosEfetivos, avisosDaOcorrencia,
@@ -294,7 +297,7 @@ function renderizarProgramados() {
             <article class="cartao-lembrete ${receber ? "receber" : "pagar"}" data-id="${escapar(lembrete.id)}">
                 <div class="cartao-topo">
                     <div>
-                        <h3>${receber ? "💰" : "🔔"} ${escapar(tituloComParcela(lembrete, iso) || "Lembrete")}</h3>
+                        <h3 class="titulo-com-icone">${lembrete.categoria ? iconeCategoria(lembrete.categoria, categoriasIcones, 24) : ""}<span>${escapar(tituloComParcela(lembrete, iso) || "Lembrete")}</span></h3>
                         <p class="sub">${valorDoLembreteNaOcorrencia(lembrete, iso) ? moeda(valorDoLembreteNaOcorrencia(lembrete, iso)) + " · " : ""}vence ${dia}/${mes}${lembrete.recorrente ? " · todo mês" : ""} · ${proprios ? "avisos próprios" : "avisos padrão"}</p>
                     </div>
                     <button type="button" class="btn-pequeno" data-acao="editar">Personalizar</button>
