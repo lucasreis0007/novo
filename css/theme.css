@@ -1043,3 +1043,7 @@ html body .orcamento .orcamento-titulo-bloco{gap:8px}
 /* O tema deixava toda barra verde; atenção (amarela) e estourou (vermelha) voltam a ter cor. */
 html body .barra .progresso.atencao{background:linear-gradient(90deg,#F59E0B,#FBBF24)!important}
 html body .barra .progresso.estourou{background:linear-gradient(90deg,#DC2626,#EF4444)!important}
+
+/* Título de lembrete com o ícone da categoria no lugar do emoji. */
+html body h3.titulo-com-icone{display:flex;align-items:center;gap:8px}
+html body h3.titulo-com-icone>span{min-width:0}
