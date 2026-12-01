@@ -168,6 +168,7 @@ function renderizarMetas() {
 
         const card = document.createElement("div");
         card.className = "meta";
+        card.dataset.metaId = meta.id;
 
         card.innerHTML = `
             <div class="meta-topo">
@@ -465,3 +466,21 @@ formMeta.addEventListener("submit", (e) => {
 
 seedMetasIniciais();
 renderizarMetas();
+
+// Veio do Dashboard (metas.html?meta=ID): rola até a meta e dá um destaque rápido.
+(function destacarMetaDaUrl() {
+
+    const id = new URLSearchParams(window.location.search).get("meta");
+    if (!id) return;
+
+    const card = Array.from(document.querySelectorAll("#listaMetas .meta, .meta[data-meta-id]"))
+        .find(el => el.dataset.metaId === id);
+
+    if (!card) return;
+
+    setTimeout(() => {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("meta-destaque");
+        setTimeout(() => card.classList.remove("meta-destaque"), 2200);
+    }, 150);
+})();

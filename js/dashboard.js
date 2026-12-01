@@ -450,7 +450,20 @@ function renderizarMetasDashboard() {
             : 0;
 
         const card = document.createElement("div");
-        card.className = "meta";
+        card.className = "meta meta-clicavel";
+        card.setAttribute("role", "link");
+        card.tabIndex = 0;
+
+        const abrirMeta = () => {
+            window.location.href = `metas.html?meta=${encodeURIComponent(meta.id)}`;
+        };
+        card.addEventListener("click", abrirMeta);
+        card.addEventListener("keydown", evento => {
+            if (evento.key === "Enter" || evento.key === " ") {
+                evento.preventDefault();
+                abrirMeta();
+            }
+        });
 
         card.innerHTML = `
             <div class="meta-topo">
