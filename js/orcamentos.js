@@ -1,3 +1,4 @@
+import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto } from "./utils.js";
 
@@ -665,6 +666,7 @@ function renderizarOrcamentos() {
 
         const card = document.createElement("div");
         card.className = "orcamento";
+        card.dataset.orcamentoId = orc.id;
 
         card.innerHTML = `
             <div class="orcamento-topo">
@@ -860,3 +862,6 @@ function definirPeriodoPadrao() {
 definirPeriodoPadrao();
 popularCategorias();
 renderizarOrcamentos();
+
+// Veio do Dashboard (orcamentos.html?orcamento=ID): rola até o orçamento e destaca.
+destacarItemDaUrl("orcamento", "data-orcamento-id");

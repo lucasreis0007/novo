@@ -1,3 +1,4 @@
+import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto, iconeMovimentacao } from "./utils.js";
 import { ehDividaPerdoada, idsParaExcluir, sincronizarLembretesEmprestimo, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO, NATUREZA_PERDAO } from "./emprestimos-core.js";
@@ -360,6 +361,7 @@ function carregarMovimentacoes(){
         const card = document.createElement("div");
 
         card.className="movimentacao";
+        card.dataset.movId = mov.id;
 
         card.innerHTML=`
 
@@ -487,6 +489,9 @@ document
 });
 
 carregarMovimentacoes();
+
+// Veio do Dashboard (historico.html?mov=ID): rola até o lançamento e destaca.
+destacarItemDaUrl("mov", "data-mov-id");
 
 // Selo de versão: serve só pra conferir que este arquivo está atualizado.
 document.body.insertAdjacentHTML(

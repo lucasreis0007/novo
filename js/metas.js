@@ -1,3 +1,4 @@
+import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, ICONES_DISPONIVEIS, renderizarIcone } from "./utils.js";
 
@@ -467,20 +468,5 @@ formMeta.addEventListener("submit", (e) => {
 seedMetasIniciais();
 renderizarMetas();
 
-// Veio do Dashboard (metas.html?meta=ID): rola até a meta e dá um destaque rápido.
-(function destacarMetaDaUrl() {
-
-    const id = new URLSearchParams(window.location.search).get("meta");
-    if (!id) return;
-
-    const card = Array.from(document.querySelectorAll("#listaMetas .meta, .meta[data-meta-id]"))
-        .find(el => el.dataset.metaId === id);
-
-    if (!card) return;
-
-    setTimeout(() => {
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
-        card.classList.add("meta-destaque");
-        setTimeout(() => card.classList.remove("meta-destaque"), 2200);
-    }, 150);
-})();
+// Veio do Dashboard (metas.html?meta=ID): rola até a meta e destaca.
+destacarItemDaUrl("meta", "data-meta-id");

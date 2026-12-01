@@ -4,6 +4,27 @@ import { ehMovEmprestimo, ehDividaPerdoada, totaisEmprestimos, NATUREZA_PERDAO, 
 import { ehParcelado, tituloComParcela } from "./parcelas-core.js";
 import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 
+
+// Torna qualquer item do Dashboard clicável: leva para a página do item
+// (a página de destino rola até ele e dá um destaque rápido).
+// Cliques em botões/links/campos dentro do item continuam funcionando normalmente.
+function tornarClicavel(elemento, url) {
+    elemento.classList.add("item-clicavel");
+    elemento.setAttribute("role", "link");
+    elemento.tabIndex = 0;
+    elemento.addEventListener("click", evento => {
+        if (evento.target.closest("button, a, input, select, textarea, label")) return;
+        window.location.href = url;
+    });
+    elemento.addEventListener("keydown", evento => {
+        if (evento.target !== elemento) return;
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            window.location.href = url;
+        }
+    });
+}
+
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
@@ -352,6 +373,7 @@ function renderizarContas() {
             <strong>${moeda(saldo)}</strong>
         `;
 
+        tornarClicavel(card, `bancos.html?banco=${encodeURIComponent(banco.nome)}`);
         listaContas.appendChild(card);
     });
 }
@@ -452,19 +474,7 @@ function renderizarMetasDashboard() {
 
         const card = document.createElement("div");
         card.className = "meta meta-clicavel";
-        card.setAttribute("role", "link");
-        card.tabIndex = 0;
-
-        const abrirMeta = () => {
-            window.location.href = `metas.html?meta=${encodeURIComponent(meta.id)}`;
-        };
-        card.addEventListener("click", abrirMeta);
-        card.addEventListener("keydown", evento => {
-            if (evento.key === "Enter" || evento.key === " ") {
-                evento.preventDefault();
-                abrirMeta();
-            }
-        });
+        tornarClicavel(card, `metas.html?meta=${encodeURIComponent(meta.id)}`);
 
         card.innerHTML = `
             <div class="meta-topo">
@@ -587,6 +597,7 @@ function renderizarUltimasMovimentacoes() {
             </div>
         `;
 
+        tornarClicavel(card, `historico.html?mov=${encodeURIComponent(mov.id)}`);
         container.appendChild(card);
     });
 
@@ -887,6 +898,7 @@ function renderizarLembretesDashboard() {
                 ${lembrete.valor ? `<strong>${moeda(Number(lembrete.valor))}</strong>` : ""}
             `;
 
+            tornarClicavel(card, `calendario.html?data=${lembrete.dataOcorrencia}&lembrete=${encodeURIComponent(lembrete.id)}`);
             container.appendChild(card);
         });
     }
@@ -927,12 +939,14 @@ function calcularAlertasDashboard(infoLembretes) {
             alertas.push({
                 prioridade: 1,
                 icone: "🚨",
+                destino: `orcamentos.html?orcamento=${encodeURIComponent(orc.id)}`,
                 texto: `Orçamento de "${orc.categoria}" estourado: ${moeda(gastoCategoria)} de ${moeda(orc.limite)}.`
             });
         } else if (percentual >= 70) {
             alertas.push({
                 prioridade: 3,
                 icone: "⚠️",
+                destino: `orcamentos.html?orcamento=${encodeURIComponent(orc.id)}`,
                 texto: `Orçamento de "${orc.categoria}" já em ${percentual.toFixed(0)}% do limite.`
             });
         }
@@ -944,6 +958,7 @@ function calcularAlertasDashboard(infoLembretes) {
         alertas.push({
             prioridade: 0,
             icone: "🔴",
+            destino: `calendario.html?data=${infoLembretes.atrasados[0].dataOcorrencia}&lembrete=${encodeURIComponent(infoLembretes.atrasados[0].id)}`,
             texto: infoLembretes.atrasados.length === 1
                 ? `1 lembrete atrasado: "${tituloComParcela(infoLembretes.atrasados[0], infoLembretes.atrasados[0].dataOcorrencia)}".`
                 : `${infoLembretes.atrasados.length} lembretes atrasados.`
@@ -980,6 +995,7 @@ function calcularAlertasDashboard(infoLembretes) {
         alertas.push({
             prioridade: 2,
             icone: "🔔",
+            destino: `calendario.html?data=${proximosPertoDeVencer[0].dataOcorrencia}&lembrete=${encodeURIComponent(proximosPertoDeVencer[0].id)}`,
             texto: textoAlertaLembrete
         });
     }
@@ -1009,6 +1025,7 @@ function calcularAlertasDashboard(infoLembretes) {
         alertas.push({
             prioridade: 4,
             icone: "📈",
+            destino: "controles.html",
             texto: `Gastos desse mês (até hoje) já estão ${percentualAumento.toFixed(0)}% acima do mesmo período do mês passado.`
         });
     }
@@ -1027,6 +1044,7 @@ function calcularAlertasDashboard(infoLembretes) {
             alertas.push({
                 prioridade: 5,
                 icone: "🎯",
+                destino: `metas.html?meta=${encodeURIComponent(meta.id)}`,
                 texto: `Meta "${meta.nome}" está quase lá: faltam ${moeda(meta.valorObjetivo - meta.valorAtual)}.`
             });
         }
@@ -1059,6 +1077,7 @@ function renderizarAlertasDashboard(infoLembretes) {
         const el = document.createElement("div");
         el.className = "alerta";
         el.innerHTML = `<span>${alerta.icone}</span><p>${alerta.texto}</p>`;
+        if (alerta.destino) tornarClicavel(el, alerta.destino);
         container.appendChild(el);
     });
 }
@@ -1540,3 +1559,15 @@ import("./notificacoes-push.js")
     });
 
 })();
+
+// Cartões do "resumo completo": levam para a página relacionada.
+[
+    [".dash-resumo-completo .card.entrada", "historico.html"],
+    [".dash-resumo-completo .card.despesa", "historico.html"],
+    [".dash-resumo-completo .card.reserva", "historico.html"],
+    [".dash-resumo-completo .card.investimento", "historico.html"],
+    [".dash-resumo-completo .card.meta-card", "metas.html"]
+].forEach(([seletor, destino]) => {
+    const cartao = document.querySelector(seletor);
+    if (cartao) tornarClicavel(cartao, destino);
+});

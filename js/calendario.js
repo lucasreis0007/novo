@@ -1,3 +1,4 @@
+import { destacarItemDaUrl } from "./destaque.js";
 import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, ocorrenciaMensalValida, primeiraOcorrenciaMensal } from "./utils.js";
@@ -1027,6 +1028,7 @@ function renderizarLembretesDia() {
 
         const card = document.createElement("div");
         card.className = `cardLembrete${pago ? " pago" : ""}`;
+        card.dataset.lembreteId = lembrete.id;
 
         card.innerHTML = `
             <div class="infoLembrete">
@@ -1323,3 +1325,6 @@ if (dataDaUrl) {
 }
 
 atualizarTudo();
+
+// Veio do Dashboard (calendario.html?data=...&lembrete=ID): destaca o lembrete do dia.
+destacarItemDaUrl("lembrete", "data-lembrete-id");
