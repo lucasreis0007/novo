@@ -1,4 +1,4 @@
-const CACHE_NOME = "financas-cache-v79";
+const CACHE_NOME = "financas-cache-v80";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",
@@ -154,7 +154,7 @@ self.addEventListener("fetch", (evento) => {
                 return resposta;
             })
             .catch(() =>
-                caches.match(pedido).then((respostaCache) =>
+                caches.match(pedido, { ignoreSearch: true }).then((respostaCache) =>
                     respostaCache || caches.match("./index.html")
                 )
             )
