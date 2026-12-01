@@ -1059,3 +1059,39 @@ html body .meta.meta-destaque{
   box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 25%,transparent)!important;
   transition:outline-color .4s,box-shadow .4s;
 }
+
+/* Itens do Dashboard que levam para a página do item. */
+html body .item-clicavel{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+html body .item-clicavel:active{transform:scale(.98)}
+html body .item-clicavel:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Destaque do item ao chegar numa página vindo do Dashboard. */
+html body .item-destaque{
+  outline:3px solid var(--brand)!important;outline-offset:3px;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 25%,transparent)!important;
+  transition:outline-color .4s,box-shadow .4s;
+}
+
+/* ===== Notificações: mensagem de teste apagada e chaves/linhas de aviso ===== */
+/* O fundo claro do .sucesso/.erro (feito para fundo branco) deixava o texto claro invisível nos cartões verdes. */
+html body:has(#listaPadrao) .bloco .sucesso,
+html body:has(#listaPadrao) .bloco .erro{
+  background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.25);
+  padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.4;margin-top:12px;
+}
+html body:has(#listaPadrao) .bloco .sucesso{color:#d7ffe8!important;-webkit-text-fill-color:#d7ffe8!important}
+html body:has(#listaPadrao) .bloco .erro{color:#ffd0d4!important;-webkit-text-fill-color:#ffd0d4!important}
+
+/* Chave desligada ficava clara demais (parecia ligada): agora é escura e a ligada é verde-menta. */
+html body .chave span{background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.35)}
+html body .chave span::after{background:#fff;top:2px;left:2px}
+html body .chave input:checked + span{background:#8df0bd!important;border-color:#8df0bd}
+html body .chave input:checked + span::after{background:#126f41!important}
+
+/* Campos de dias e horário com a mesma altura e valores centralizados. */
+html body .linha-aviso input[type="number"],
+html body .linha-aviso input[type="time"]{
+  height:44px;box-sizing:border-box;padding:0 8px;text-align:center;font-size:16px;margin:0;
+}
+html body .linha-aviso input[type="number"]{width:72px}
+html body .linha-aviso input[type="time"]{width:116px}
