@@ -1,4 +1,3 @@
-import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair } from "./utils.js";
 
@@ -94,7 +93,6 @@ function renderizarBancos() {
 
         const card = document.createElement("div");
         card.className = `conta cor-${banco.cor}`;
-        card.dataset.banco = banco.nome;
 
         card.innerHTML = `
             <div class="conta-info">
@@ -170,6 +168,3 @@ formBanco.addEventListener("submit", (e) => {
 // ---------------- INICIALIZAÇÃO ----------------
 
 renderizarBancos();
-
-// Veio do Dashboard (bancos.html?banco=NOME): rola até a conta e destaca.
-destacarItemDaUrl("banco", "data-banco");
