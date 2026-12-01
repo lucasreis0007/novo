@@ -1,3 +1,4 @@
+import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto, ocorrenciaMensalValida } from "./utils.js";
 import { tituloComParcela } from "./parcelas-core.js";
@@ -252,8 +253,8 @@ function renderizarContasAPagar(periodo, totalGastoPeriodo) {
 
     const pendentes = contasAPagarNoPeriodo(periodo.inicio, periodo.fim);
 
-    const total = pendentes.reduce((soma, item) => soma + (Number(item.lembrete.valor) || 0), 0);
-    const semValor = pendentes.filter(item => !(Number(item.lembrete.valor) > 0)).length;
+    const total = pendentes.reduce((soma, item) => soma + (valorDoLembreteNaOcorrencia(item.lembrete, item.data) || 0), 0);
+    const semValor = pendentes.filter(item => !(valorDoLembreteNaOcorrencia(item.lembrete, item.data) > 0)).length;
 
     document.getElementById("contasPagarTotal").textContent = moeda(total);
 
@@ -280,7 +281,7 @@ function renderizarContasAPagar(periodo, totalGastoPeriodo) {
                 <strong>${escapar(tituloComParcela(lembrete, data))}</strong>
                 <small>${dataBr(data)}${atrasada ? " · atrasada" : ""}${lembrete.categoria ? ` · ${escapar(lembrete.categoria)}` : ""}</small>
             </div>
-            <span>${Number(lembrete.valor) > 0 ? moeda(Number(lembrete.valor)) : "sem valor"}</span>
+            <span>${valorDoLembreteNaOcorrencia(lembrete, data) > 0 ? moeda(valorDoLembreteNaOcorrencia(lembrete, data)) : "sem valor"}</span>
         `;
 
         lista.appendChild(linha);

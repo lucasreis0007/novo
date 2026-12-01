@@ -2,6 +2,7 @@ import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, iconeCategoriaTexto, ocorrenciaMensalValida, iconeCalendarioHTML } from "./utils.js";
 import { ehMovEmprestimo, ehDividaPerdoada, totaisEmprestimos, NATUREZA_PERDAO, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO } from "./emprestimos-core.js";
 import { ehParcelado, tituloComParcela } from "./parcelas-core.js";
+import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
@@ -1170,14 +1171,10 @@ if (botaoAtivarNotificacoesDash) {
 // Calcula uma projeção somente para exibição. Não grava nem altera
 // movimentações, lembretes, metas, bancos ou qualquer dado do usuário.
 
+// Regra única do valor por mês (valor do mês > reajuste mais recente > valor base),
+// a mesma usada nos avisos agendados: vive em notificacoes-core.js.
 function valorLembretePrevisaoDash(lembrete, dataISO) {
-    const mes = dataISO.slice(0, 7);
-    const especificos = lembrete.valoresPorMes || {};
-    if (Object.prototype.hasOwnProperty.call(especificos, mes)) return Number(especificos[mes]) || 0;
-    const reajustes = (lembrete.reajustes || [])
-        .filter(r => r && r.aPartirDe <= mes && Number.isFinite(Number(r.valor)))
-        .sort((a, b) => a.aPartirDe.localeCompare(b.aPartirDe));
-    return Number(reajustes.length ? reajustes[reajustes.length - 1].valor : lembrete.valor) || 0;
+    return valorDoLembreteNaOcorrencia(lembrete, dataISO);
 }
 
 function efeitoCaixaMovDash(mov) {

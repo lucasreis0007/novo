@@ -1,3 +1,4 @@
+import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, ocorrenciaMensalValida, primeiraOcorrenciaMensal } from "./utils.js";
 import { ehParcelado, tituloComParcela, rotuloParcela } from "./parcelas-core.js";
@@ -269,18 +270,10 @@ function chaveOcorrencia(lembrete, dataISO) {
     return `${ano}-${mes}`;
 }
 
-// Valor efetivo da ocorrência: primeiro usa valor específico do mês;
-// caso contrário, aplica o reajuste mais recente válido e depois o valor base.
+// Valor efetivo da ocorrência: valor específico do mês > reajuste mais recente > valor base.
+// Regra única, compartilhada com o Dashboard e com os avisos agendados (notificacoes-core.js).
 function valorDaOcorrencia(lembrete, dataISO) {
-    const mes = dataISO.slice(0, 7);
-    const especificos = lembrete.valoresPorMes || {};
-    if (Object.prototype.hasOwnProperty.call(especificos, mes)) {
-        return Number(especificos[mes]) || 0;
-    }
-    const reajustes = (lembrete.reajustes || [])
-        .filter(r => r && r.aPartirDe <= mes && Number.isFinite(Number(r.valor)))
-        .sort((a, b) => a.aPartirDe.localeCompare(b.aPartirDe));
-    return Number(reajustes.length ? reajustes[reajustes.length - 1].valor : lembrete.valor) || 0;
+    return valorDoLembreteNaOcorrencia(lembrete, dataISO);
 }
 
 function lembretesDoDia(dataISO) {
