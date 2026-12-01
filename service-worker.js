@@ -1,4 +1,4 @@
-const CACHE_NOME = "financas-cache-v76";
+const CACHE_NOME = "financas-cache-v78";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",
@@ -182,7 +182,7 @@ self.addEventListener("push", (evento) => {
     }
 
     evento.waitUntil(
-        self.registration.showNotification(dados.title || "🔔 Finanças", {
+        self.registration.showNotification(dados.title || "Finanças", {
             body: dados.body || "",
             icon: "./img/icons/icon-192.png",
             badge: "./img/icons/icon-192.png",
