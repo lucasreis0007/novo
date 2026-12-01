@@ -1050,3 +1050,12 @@ html body h3.titulo-com-icone>span{min-width:0}
 html body h3.titulo-com-icone>span{
   color:inherit!important;-webkit-text-fill-color:currentColor!important;
 }
+
+/* Meta clicável no Dashboard e destaque ao chegar na página Metas. */
+html body .meta.meta-clicavel{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+html body .meta.meta-clicavel:active{transform:scale(.98)}
+html body .meta.meta-destaque{
+  outline:3px solid var(--brand)!important;outline-offset:3px;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 25%,transparent)!important;
+  transition:outline-color .4s,box-shadow .4s;
+}
