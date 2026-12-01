@@ -1,4 +1,4 @@
-const CACHE_NOME = "financas-cache-v81";
+const CACHE_NOME = "financas-cache-v83";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",
@@ -68,6 +68,7 @@ const ARQUIVOS_PARA_CACHE = [
     "./css/notificacoes.css",
     "./js/notificacoes.js",
     "./js/notificacoes-core.js",
+    "./js/destaque.js",
     "./js/notificacoes-push.js",
     "./js/notificacoes-config.js",
 
