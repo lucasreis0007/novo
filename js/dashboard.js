@@ -373,6 +373,8 @@ function renderizarContas() {
             <strong>${moeda(saldo)}</strong>
         `;
 
+        tornarClicavel(card, `bancos.html?conta=${encodeURIComponent(banco.id)}`);
+
         listaContas.appendChild(card);
     });
 }

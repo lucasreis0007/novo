@@ -110,12 +110,21 @@ function preencherContas(bancos) {
     if ([...elConta.options].some(o => o.value === escolhida)) elConta.value = escolhida;
 }
 
+// Os dados são buscados uma vez e reaproveitados (ver o saldo fica instantâneo).
+// Só busca de novo quando uma conta é criada/excluída nesta tela.
+let cache = null;
+let cacheDesatualizado = true;
+
 async function lerDados() {
+    if (cache && !cacheDesatualizado) return cache;
+
     const dados = await carregarDados(usuario.uid);
-    return {
+    cache = {
         bancos: Array.isArray(dados.bancos) ? dados.bancos : [],
         movimentacoes: Array.isArray(dados.movimentacoes) ? dados.movimentacoes : []
     };
+    cacheDesatualizado = false;
+    return cache;
 }
 
 // ---------------- TELA ----------------
@@ -150,6 +159,8 @@ function avisos(semData, ateISO, contaTodas) {
 
 async function ver() {
     elVer.disabled = true;
+    const textoBotao = elVer.textContent;
+    elVer.textContent = "Calculando...";
 
     try {
         const { bancos, movimentacoes } = await lerDados();
@@ -217,6 +228,7 @@ async function ver() {
         mostrarErro("Não foi possível calcular agora. Tente de novo.");
     } finally {
         elVer.disabled = false;
+        elVer.textContent = textoBotao;
     }
 }
 
@@ -234,6 +246,7 @@ elVer.addEventListener("click", ver);
 // excluída em "Suas contas", recarrega as opções (sem gravar nada).
 let temporizador = null;
 new MutationObserver(() => {
+    cacheDesatualizado = true;
     clearTimeout(temporizador);
     temporizador = setTimeout(async () => {
         try { preencherContas((await lerDados()).bancos); } catch (e) { /* ignora */ }
@@ -241,7 +254,13 @@ new MutationObserver(() => {
 }).observe(elListaBancos, { childList: true });
 
 try {
-    preencherContas((await lerDados()).bancos);
+    const { bancos } = await lerDados();
+    preencherContas(bancos);
+
+    // Veio do Dashboard (bancos.html?conta=ID): já deixa essa conta selecionada.
+    const idDaUrl = new URLSearchParams(window.location.search).get("conta");
+    const contaDaUrl = bancos.find(b => String(b.id) === idDaUrl);
+    if (contaDaUrl) elConta.value = contaDaUrl.nome;
 } catch (erro) {
     console.error("Erro ao carregar contas:", erro);
     preencherContas([]);
