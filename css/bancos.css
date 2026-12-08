@@ -383,3 +383,19 @@ input:focus{
     max-height:320px;
     overflow-y:auto;
 }
+
+
+/* Botão "Transferir entre contas": largura total, centralizado e alinhado ao cartão acima. */
+.btnTransferir{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    min-height:54px;
+    padding:0 16px;
+    margin:14px 0 20px;
+    text-align:center;
+    white-space:nowrap;
+    line-height:1.1;
+}
