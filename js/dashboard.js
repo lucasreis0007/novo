@@ -1570,9 +1570,3 @@ import("./notificacoes-push.js")
     const cartao = document.querySelector(seletor);
     if (cartao) tornarClicavel(cartao, destino);
 });
-
-// Selo de versão: serve só pra conferir que este arquivo está atualizado no aparelho.
-document.body.insertAdjacentHTML(
-    "beforeend",
-    '<p style="text-align:center;font-size:11px;color:#8a8a8a;margin:20px 0 90px;">dashboard v85</p>'
-);
