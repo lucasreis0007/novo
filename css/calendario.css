@@ -727,3 +727,30 @@ body{
 .btnPularMes:hover{
     background:#E0E7FF;
 }
+
+
+/* ---------------- CORREÇÃO: texto invisível ao editar lembrete ----------------
+   O tema força a cor clara do texto em tudo dentro do painel (que é verde),
+   mas os campos têm fundo claro no tema claro, então a letra sumia. */
+body .painelLembrete input,
+body .painelLembrete select,
+body .painelLembrete textarea,
+body .modalPagamento input,
+body .modalPagamento select,
+body .modalPagamento textarea{
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    caret-color:var(--text);
+}
+body .painelLembrete input::placeholder,
+body .painelLembrete textarea::placeholder,
+body .modalPagamento input::placeholder,
+body .modalPagamento textarea::placeholder{
+    color:var(--muted) !important;
+    -webkit-text-fill-color:var(--muted) !important;
+}
+body .painelLembrete select option,
+body .modalPagamento select option{
+    color:var(--text) !important;
+    background:var(--surface) !important;
+}

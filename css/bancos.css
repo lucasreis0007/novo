@@ -264,3 +264,122 @@ input:focus{
     }
 
 }
+
+
+/* ---------------- SALDO POR DATA ---------------- */
+
+.oculto{
+    display:none !important;
+}
+
+.saldo-data{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+#sdCamposPeriodo{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.saldo-data-resultado{
+    margin:14px 0 10px;
+    padding:18px;
+    border-radius:18px;
+    background:var(--surface);
+    border:2px solid var(--brand-strong);
+    color:var(--text);
+}
+
+.saldo-data-resultado p{
+    margin:0;
+    color:var(--text);
+}
+
+.saldo-data-resultado .sd-titulo{
+    font-size:15px;
+    font-weight:700;
+}
+
+.saldo-data-resultado .sd-conta{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:2px;
+}
+
+.saldo-data-resultado .sd-grande{
+    font-size:30px;
+    font-weight:800;
+    margin:6px 0 4px;
+}
+
+.saldo-data-resultado .sd-subtitulo{
+    font-size:13px;
+    font-weight:700;
+    color:var(--muted);
+    margin-top:14px;
+}
+
+.saldo-data-resultado .sd-nota{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:12px;
+}
+
+.saldo-data-resultado .sd-erro{
+    font-weight:700;
+    color:var(--danger);
+}
+
+.saldo-data-resultado .sd-positivo{
+    color:var(--brand-strong);
+}
+
+.saldo-data-resultado .sd-negativo{
+    color:var(--danger);
+}
+
+.saldo-data-resultado .sd-linhas{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:12px;
+}
+
+.saldo-data-resultado .sd-linhas div,
+.saldo-data-resultado .sd-lista li{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:12px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    font-size:14px;
+}
+
+.saldo-data-resultado .sd-linhas span,
+.saldo-data-resultado .sd-lista li span:first-child{
+    color:var(--text);
+}
+
+.saldo-data-resultado .sd-lista{
+    list-style:none;
+    margin:8px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.saldo-data-resultado .sd-lista li span:nth-child(2){
+    margin-left:auto;
+}
+
+.saldo-data-resultado .sd-rolagem{
+    max-height:320px;
+    overflow-y:auto;
+}
