@@ -1,4 +1,4 @@
-const CACHE_NOME = "financas-cache-v85";
+const CACHE_NOME = "financas-cache-v86";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",
@@ -43,6 +43,7 @@ const ARQUIVOS_PARA_CACHE = [
     "./pages/bancos.html",
     "./css/bancos.css",
     "./js/bancos.js",
+    "./js/saldo-periodo.js",
 
     "./pages/categorias.html",
     "./css/categorias.css",
