@@ -111,9 +111,55 @@
         <!-- Bancos aparecerão aqui -->
     </section>
 
+    <!-- Saldo por data (somente leitura) -->
+    <section class="titulo">
+        <h2>📅 Saldo por data</h2>
+    </section>
+
+    <section class="saldo-data card-form" id="saldoData">
+
+        <div class="campo">
+            <label for="sdConta">Conta</label>
+            <select id="sdConta">
+                <option value="__todas__">Todas as contas</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="sdModo">Ver</label>
+            <select id="sdModo">
+                <option value="dia">Saldo em um dia</option>
+                <option value="periodo">Resumo de um período</option>
+            </select>
+        </div>
+
+        <div class="campo" id="sdCampoDia">
+            <label for="sdDia">Dia</label>
+            <input type="date" id="sdDia">
+        </div>
+
+        <div id="sdCamposPeriodo" class="oculto">
+            <div class="campo">
+                <label for="sdDe">De</label>
+                <input type="date" id="sdDe">
+            </div>
+            <div class="campo">
+                <label for="sdAte">Até</label>
+                <input type="date" id="sdAte">
+            </div>
+        </div>
+
+        <button type="button" id="sdVer" class="btnSalvar">🔍 Ver saldo</button>
+
+    </section>
+
+    <section id="sdResultado" class="saldo-data-resultado oculto"></section>
+
 </main>
 
 <script type="module" src="../js/bancos.js"></script>
+
+<script type="module" src="../js/saldo-periodo.js"></script>
 
 <script src="../js/pwa.js"></script>
 
