@@ -208,7 +208,12 @@ function carregarMovimentacoes(){
 
     }
 
-    resultado.sort((a,b)=>b.id-a.id);
+    // Primeiro as datas mais recentes; o ID desempata datas iguais.
+    resultado.sort((a, b) => {
+        const dataA = a.data || "";
+        const dataB = b.data || "";
+        return dataB.localeCompare(dataA) || Number(b.id) - Number(a.id);
+    });
 
     resultado.forEach(mov=>{
 

@@ -499,8 +499,14 @@ function renderizarUltimasMovimentacoes() {
 
     const container = document.getElementById("ultimasMovimentacoes");
 
+    // A ordem é definida pela data informada, não pela ordem de cadastro.
+    // Em caso de empate, usa o ID para manter os lançamentos mais recentes primeiro.
     const ultimas = [...movimentacoes]
-        .sort((a, b) => b.id - a.id)
+        .sort((a, b) => {
+            const dataA = a.data || "";
+            const dataB = b.data || "";
+            return dataB.localeCompare(dataA) || Number(b.id) - Number(a.id);
+        })
         .slice(0, 5);
 
     if (ultimas.length === 0) {
