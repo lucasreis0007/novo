@@ -45,3 +45,8 @@ html body .tema-config h2{margin-bottom:12px}
   html body .seletor-tema-inicial button[data-theme-choice],
   html body .tema-config .tema-opcoes button[data-theme-choice]{min-height:44px;gap:6px;padding:8px;font-size:13px}
 }
+/* Rótulos dos botões herdam a cor do botão (evita o texto branco de ".bloco *" sumir no fundo branco). */
+html body .seletor-tema-inicial button[data-theme-choice] *,
+html body .tema-config .tema-opcoes button[data-theme-choice] *{
+  color:inherit!important;
+}
