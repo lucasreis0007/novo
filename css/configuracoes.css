@@ -189,53 +189,25 @@ button{
 }
 
 
-/* Seletor de tema: controle segmentado amplo, alinhado e sem rebarbas. */
+/* Aparência: dois cartões lado a lado, seguindo o design de referência. */
+.tema-config{border:1px solid var(--border);background:var(--surface)}
+.tema-config h2{margin-bottom:16px}
 .tema-config .tema-opcoes{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-    width:100%;
-    margin-top:16px;
-    padding:5px;
-    border:1px solid var(--border);
-    border-radius:16px;
-    background:var(--surface-2);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    width:100%;margin-top:0;padding:0;border:0;border-radius:0;background:transparent;
 }
 .tema-config .tema-opcoes button[data-theme-choice]{
-    appearance:none;
-    -webkit-appearance:none;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    width:100%;
-    min-width:0;
-    min-height:50px;
-    padding:10px 12px;
-    margin:0;
-    border:1px solid transparent!important;
-    border-radius:12px!important;
-    background:transparent!important;
-    color:var(--text)!important;
-    box-shadow:none!important;
-    font-size:14px;
-    font-weight:700;
-    line-height:1.2;
-    white-space:normal;
-    cursor:pointer;
-    transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+    appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:12px;width:100%;min-width:0;
+    min-height:126px;padding:16px 8px;margin:0;border:2px solid transparent!important;
+    border-radius:20px!important;font-size:16px;font-weight:700;line-height:1.2;
+    white-space:normal;box-shadow:none!important;cursor:pointer;
+    transition:border-color .18s ease,transform .18s ease;
 }
-.tema-config .tema-opcoes button[data-theme-choice].tema-ativo{
-    background:linear-gradient(135deg,var(--brand),var(--brand-strong))!important;
-    color:#fff!important;
-    border-color:rgba(255,255,255,.2)!important;
-    box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
-}
-.tema-config .tema-opcoes button[data-theme-choice]:focus-visible{
-    outline:3px solid var(--brand)!important;
-    outline-offset:2px;
-}
-@media(max-width:380px){
-    .tema-config .tema-opcoes{gap:6px;padding:4px}
-    .tema-config .tema-opcoes button[data-theme-choice]{font-size:12px;padding:9px 6px}
-}
+.tema-config .tema-opcoes [data-theme-choice="light"]{background:#f1f4f2!important;color:#111!important}
+.tema-config .tema-opcoes [data-theme-choice="dark"]{background:#151817!important;color:#fff!important}
+.tema-config .tema-opcoes .icone-tema{width:42px;height:42px;color:#55b982!important}
+.tema-config .tema-opcoes button[data-theme-choice].tema-ativo{border-color:#55b982!important}
+.tema-config .tema-opcoes button[data-theme-choice]:active{transform:scale(.98)}
+.tema-config .tema-opcoes button[data-theme-choice]:focus-visible{outline:3px solid var(--brand)!important;outline-offset:3px}
+@media(max-width:380px){.tema-config .tema-opcoes{gap:8px}.tema-config .tema-opcoes button[data-theme-choice]{min-height:112px;font-size:14px;padding:12px 6px}}
