@@ -46,11 +46,16 @@
 
     <!-- Aparência: preferência visual isolada, sem tocar nos dados financeiros -->
     <section class="bloco tema-config">
-        <h2>🎨 Aparência</h2>
-        <p class="descricao">Escolha como você prefere visualizar o aplicativo.</p>
-        <div class="tema-opcoes" role="group" aria-label="Tema do aplicativo">
-            <button type="button" data-theme-choice="dark" aria-pressed="false">🌙 Modo escuro</button>
-            <button type="button" data-theme-choice="light" aria-pressed="false">☀️ Modo claro</button>
+        <h2>🎨 Aparência do aplicativo</h2>
+        <div class="tema-opcoes" role="group" aria-label="Escolher aparência">
+            <button type="button" data-theme-choice="light" aria-pressed="false">
+                <svg class="icone-tema" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.2 9.2l4.3 4.3m21 21 4.3 4.3m0-29.6-4.3 4.3m-21 21-4.3 4.3"/></svg>
+                <span>Modo claro</span>
+            </button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">
+                <svg class="icone-tema" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M37.5 29.5A17 17 0 0 1 18.5 10.5 17.5 17.5 0 1 0 37.5 29.5Z"/></svg>
+                <span>Modo escuro</span>
+            </button>
         </div>
     </section>
 
