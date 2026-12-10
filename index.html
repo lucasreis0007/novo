@@ -16,40 +16,40 @@
     <!-- Ajustes críticos do iPhone, direto no HTML: 16px evita o zoom
          automático ao tocar no campo, mesmo se o style.css estiver em cache -->
     <style>
-        /* Seletor de aparência disponível já na tela inicial/login. */
+        /* Seletor de aparência no mesmo visual dos cartões do app. */
         .seletor-tema-inicial {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            margin: 0 auto 22px;
-            padding: 5px;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: var(--surface-2);
+            width:100%; margin:0 auto 22px; padding:20px 18px 18px;
+            border:1px solid var(--border); border-radius:20px;
+            background:var(--surface); text-align:left;
         }
-        .seletor-tema-inicial button[data-theme-choice] {
-            flex: 1;
-            min-width: 0;
-            min-height: 40px;
-            padding: 9px 8px;
-            border: 1px solid transparent;
-            border-radius: 10px;
-            background: transparent;
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
+        .seletor-tema-inicial .titulo-tema {
+            display:block; margin:0 0 16px; color:var(--text);
+            font-size:20px; font-weight:700;
         }
-        .seletor-tema-inicial button[data-theme-choice].tema-ativo {
-            background: linear-gradient(135deg, var(--brand), var(--brand-strong));
-            color: #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,.14);
+        .seletor-tema-inicial .tema-opcoes {
+            display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
         }
-        .seletor-tema-inicial button[data-theme-choice]:focus-visible {
-            outline: 3px solid var(--brand);
-            outline-offset: 2px;
+        .seletor-tema-inicial button[data-theme-choice],
+        .tema-config .tema-opcoes button[data-theme-choice] {
+            appearance:none; -webkit-appearance:none; width:100%; min-width:0;
+            min-height:126px; margin:0; padding:16px 8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            gap:12px; border:2px solid transparent; border-radius:20px;
+            font-size:16px; line-height:1.2; font-weight:700; cursor:pointer;
+            transition:border-color .18s ease, transform .18s ease;
+        }
+        [data-theme-choice="light"] { background:#f1f4f2!important; color:#111!important; }
+        [data-theme-choice="dark"] { background:#151817!important; color:#fff!important; }
+        [data-theme-choice] .icone-tema { width:42px; height:42px; color:#55b982!important; }
+        [data-theme-choice].tema-ativo { border-color:#55b982!important; }
+        [data-theme-choice]:active { transform:scale(.98); }
+        .seletor-tema-inicial button[data-theme-choice]:focus-visible,
+        .tema-config .tema-opcoes button[data-theme-choice]:focus-visible {
+            outline:3px solid var(--brand); outline-offset:3px;
+        }
+        @media(max-width:380px){
+            .seletor-tema-inicial{padding:16px 12px}
+            .seletor-tema-inicial button[data-theme-choice]{min-height:112px;font-size:14px}
         }
         html[data-theme] body .container:has(> .tela) {
             background: var(--surface) !important;
@@ -73,10 +73,19 @@
 
         <img src="img/logo.png" alt="Finanças" class="logo-app">
 
-        <div class="seletor-tema-inicial" role="group" aria-label="Escolher aparência do aplicativo">
-            <button type="button" data-theme-choice="light" aria-pressed="false">☀️ Modo claro</button>
-            <button type="button" data-theme-choice="dark" aria-pressed="false">🌙 Modo escuro</button>
-        </div>
+        <section class="seletor-tema-inicial" aria-label="Aparência do aplicativo">
+            <strong class="titulo-tema">Aparência do aplicativo</strong>
+            <div class="tema-opcoes" role="group" aria-label="Escolher aparência">
+                <button type="button" data-theme-choice="light" aria-pressed="false">
+                    <svg class="icone-tema" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.2 9.2l4.3 4.3m21 21 4.3 4.3m0-29.6-4.3 4.3m-21 21-4.3 4.3"/></svg>
+                    <span>Modo claro</span>
+                </button>
+                <button type="button" data-theme-choice="dark" aria-pressed="false">
+                    <svg class="icone-tema" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M37.5 29.5A17 17 0 0 1 18.5 10.5 17.5 17.5 0 1 0 37.5 29.5Z"/></svg>
+                    <span>Modo escuro</span>
+                </button>
+            </div>
+        </section>
 
         <h1 class="oculto-visual">Finanças</h1>
 
