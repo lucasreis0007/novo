@@ -149,7 +149,13 @@
             <input
                 type="text"
                 id="devedor"
+                list="listaPessoasEmprestimo"
+                autocomplete="off"
                 placeholder="Nome da pessoa">
+
+            <datalist id="listaPessoasEmprestimo"></datalist>
+
+            <p id="avisoMesmaPessoa" style="display:none;margin-top:8px;font-size:12px;color:var(--muted);"></p>
 
             <label style="margin-top:12px;" id="rotuloDataEmprestimo">Quando ele vai pagar?</label>
 
