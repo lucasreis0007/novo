@@ -4,6 +4,8 @@ import {
     garantirCategoriaEmprestimo,
     listarEmprestimos,
     acharEmprestimo,
+    acharEmprestimoAbertoDaPessoa,
+    pessoasComEmprestimoAberto,
     ehMovEmprestimo,
     categoriaDoEmprestimo,
     categoriaDaDevolucao,
@@ -302,6 +304,51 @@ function textosDoCampoEmprestimo(direcao) {
         : "🔔 Vai aparecer um lembrete no Calendário e no Dashboard para você pagar.";
 }
 
+// Nomes com empréstimo em aberto ficam disponíveis para escolher; se o nome
+// digitado for de alguém que já tem empréstimo em aberto, o valor é somado.
+const listaPessoasEmprestimo = document.getElementById("listaPessoasEmprestimo");
+const avisoMesmaPessoa = document.getElementById("avisoMesmaPessoa");
+
+function atualizarPessoasEmprestimo() {
+
+    const direcao = direcaoNovoEmprestimo();
+
+    listaPessoasEmprestimo.innerHTML = "";
+
+    if (!direcao || idEdicao !== null) {
+        avisoMesmaPessoa.style.display = "none";
+        return;
+    }
+
+    pessoasComEmprestimoAberto(movimentacoesAtuais(), direcao).forEach(item => {
+        const opcao = document.createElement("option");
+        opcao.value = item.pessoa;
+        opcao.label = `${item.pessoa} (em aberto: ${moedaEmprestimo(item.saldo)})`;
+        listaPessoasEmprestimo.appendChild(opcao);
+    });
+
+    atualizarAvisoMesmaPessoa();
+}
+
+function atualizarAvisoMesmaPessoa() {
+
+    const direcao = direcaoNovoEmprestimo();
+    const existente = direcao && idEdicao === null
+        ? acharEmprestimoAbertoDaPessoa(movimentacoesAtuais(), direcao, devedorInput.value)
+        : null;
+
+    if (!existente) {
+        avisoMesmaPessoa.style.display = "none";
+        return;
+    }
+
+    avisoMesmaPessoa.style.display = "block";
+    avisoMesmaPessoa.textContent =
+        `${existente.pessoa} já tem ${moedaEmprestimo(existente.saldo)} em aberto. Este valor será somado ao empréstimo que já existe.`;
+}
+
+devedorInput.addEventListener("input", atualizarAvisoMesmaPessoa);
+
 function atualizarCampoEmprestimo() {
 
     const direcao = direcaoNovoEmprestimo();
@@ -321,6 +368,7 @@ function atualizarCampoEmprestimo() {
         dataPagamentoEmprestimo.value = somarDiasISO(document.getElementById("data").value, 30);
     }
 
+    atualizarPessoasEmprestimo();
     atualizarAvisoDevolucao();
 }
 
@@ -827,7 +875,10 @@ async function salvarEdicaoEmprestimo() {
 
         const jaAbatido = emprestimo ? emprestimo.devolvido + emprestimo.perdoado : 0;
 
-        if (valor < jaAbatido - 0.004) {
+        // o total do empréstimo muda só pela parte editada (pode haver valores somados)
+        const totalNovo = emprestimo ? emprestimo.valor - Number(mov.valor) + valor : valor;
+
+        if (totalNovo < jaAbatido - 0.004) {
             alert(`Esse empréstimo já teve ${moedaEmprestimo(jaAbatido)} devolvido ou perdoado. O valor não pode ser menor que isso.`);
             return;
         }
@@ -841,6 +892,10 @@ async function salvarEdicaoEmprestimo() {
         // devoluções e perdões carregam o nome da pessoa na categoria
         movimentacoes.forEach(m => {
             if (m.emprestimoId == null || String(m.emprestimoId) !== String(mov.emprestimoId)) return;
+            if (m.natureza === NATUREZA_EMPRESTIMO) {
+                m.pessoa = pessoa;
+                m.categoria = categoriaDoEmprestimo(direcao, pessoa);
+            }
             if (m.natureza === NATUREZA_DEVOLUCAO) m.categoria = categoriaDaDevolucao(direcao, pessoa);
             if (m.natureza === NATUREZA_PERDAO) m.categoria = categoriaDoPerdao(pessoa, m.direcao);
         });
@@ -908,16 +963,19 @@ async function salvarFluxoEmprestimo(direcaoNovo, devolucao) {
             return;
         }
 
+        // Mesma pessoa com empréstimo em aberto: soma no que já existe.
+        const existente = acharEmprestimoAbertoDaPessoa(movimentacoesAtuais(), direcaoNovo, pessoa);
+
         nova = {
             id,
             tipo: direcaoNovo === "dado" ? "Saída" : "Entrada",
             natureza: NATUREZA_EMPRESTIMO,
-            emprestimoId: id,
+            emprestimoId: existente ? existente.id : id,
             direcao: direcaoNovo,
-            pessoa,
+            pessoa: existente ? existente.pessoa : pessoa,
             dataPrevista: dataPagamentoEmprestimo.value,
             banco: banco.value,
-            categoria: categoriaDoEmprestimo(direcaoNovo, pessoa),
+            categoria: categoriaDoEmprestimo(direcaoNovo, existente ? existente.pessoa : pessoa),
             valor,
             data,
             descricao

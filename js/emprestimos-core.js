@@ -82,6 +82,17 @@ export function listarEmprestimos(movimentacoes) {
 
         const id = mov.emprestimoId != null ? mov.emprestimoId : mov.id;
 
+        // Mais um valor somado a um empréstimo já existente da mesma pessoa:
+        // aumenta o valor total, sem criar outro empréstimo.
+        const existente = mapa.get(String(id));
+
+        if (existente) {
+            existente.valor = arredondar(existente.valor + (Number(mov.valor) || 0));
+            if (mov.dataPrevista) existente.dataPrevista = mov.dataPrevista;
+            existente.reforcos.push(mov);
+            return;
+        }
+
         mapa.set(String(id), {
             id,
             movimentacaoId: mov.id,
@@ -94,7 +105,8 @@ export function listarEmprestimos(movimentacoes) {
             descricao: mov.descricao || "",
             devolvido: 0,
             perdoado: 0,
-            devolucoes: []
+            devolucoes: [],
+            reforcos: []
         });
     });
 
@@ -129,6 +141,31 @@ export function listarEmprestimos(movimentacoes) {
     });
 
     return lista;
+}
+
+// Nome comparável: sem acento, sem maiúsculas e sem espaços sobrando.
+export function normalizarPessoa(nome) {
+    return semAcento(nome).replace(/\s+/g, " ").trim();
+}
+
+// Pessoas com empréstimo em aberto na direção pedida
+// ("dado" = emprestei, "recebido" = peguei emprestado).
+export function pessoasComEmprestimoAberto(movimentacoes, direcao) {
+    return listarEmprestimos(movimentacoes)
+        .filter(e => e.saldo > 0 && e.direcao === direcao && e.pessoa)
+        .map(e => ({ pessoa: e.pessoa, saldo: e.saldo, id: e.id }));
+}
+
+// Empréstimo em aberto da mesma pessoa e direção (ou null).
+export function acharEmprestimoAbertoDaPessoa(movimentacoes, direcao, pessoa) {
+
+    const alvo = normalizarPessoa(pessoa);
+
+    if (!alvo) return null;
+
+    return listarEmprestimos(movimentacoes).find(e =>
+        e.saldo > 0 && e.direcao === direcao && normalizarPessoa(e.pessoa) === alvo
+    ) || null;
 }
 
 export function emprestimoEmAberto(emprestimo) {
@@ -174,6 +211,11 @@ export function categoriaDoPerdao(pessoa, direcao) {
 export function idsParaExcluir(mov, movimentacoes) {
 
     if (!mov) return [];
+
+    // Valor somado a um empréstimo existente: apagar leva só ele.
+    if (mov.natureza === NATUREZA_EMPRESTIMO && mov.emprestimoId != null && String(mov.emprestimoId) !== String(mov.id)) {
+        return [mov.id];
+    }
 
     if (mov.natureza === NATUREZA_EMPRESTIMO) {
 
