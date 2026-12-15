@@ -1204,6 +1204,11 @@ btnSalvarLembrete.addEventListener("click", async () => {
                 }
             } else {
                 lembrete.valor = valor;
+                // vira (ou já é) lembrete único: valores de lembrete mensal não valem mais
+                if (!recorrente) {
+                    delete lembrete.reajustes;
+                    delete lembrete.valoresPorMes;
+                }
             }
             lembrete.observacao = observacao;
             lembrete.recorrente = recorrente;

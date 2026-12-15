@@ -17,6 +17,9 @@ const DIA_MS = 86400000;
 // Valor do lembrete na ocorrência (mês) em questão: valor específico do mês,
 // senão o reajuste mais recente válido, senão o valor base.
 export function valorDoLembreteNaOcorrencia(lembrete, dataISO) {
+    // Lembrete único tem um valor só: reajustes e valores por mês são de
+    // lembrete mensal (podem sobrar de quando ele ainda era mensal).
+    if (lembrete && !lembrete.recorrente) return Number(lembrete.valor) || 0;
     const mes = String(dataISO || "").slice(0, 7);
     const especificos = (lembrete && lembrete.valoresPorMes) || {};
     if (Object.prototype.hasOwnProperty.call(especificos, mes)) return Number(especificos[mes]) || 0;

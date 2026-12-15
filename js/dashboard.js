@@ -902,7 +902,7 @@ function renderizarLembretesDashboard() {
                     <h3 class="titulo-com-icone">${lembrete.categoria ? iconeCategoria(lembrete.categoria, categoriasSalvas, 24) : ""}<span>${tituloComParcela(lembrete, lembrete.dataOcorrencia)}</span></h3>
                     <p>${rotuloData}</p>
                 </div>
-                ${lembrete.valor ? `<strong>${moeda(Number(lembrete.valor))}</strong>` : ""}
+                ${valorLembretePrevisaoDash(lembrete, lembrete.dataOcorrencia) ? `<strong>${moeda(valorLembretePrevisaoDash(lembrete, lembrete.dataOcorrencia))}</strong>` : ""}
             `;
 
             tornarClicavel(card, `calendario.html?data=${lembrete.dataOcorrencia}&lembrete=${encodeURIComponent(lembrete.id)}`);
@@ -1124,8 +1124,10 @@ function notificarLembretesPendentesDash(itens) {
 
         const atrasado = lembrete.dataOcorrencia < hojeDashISO;
 
-        const corpo = lembrete.valor
-            ? `${moeda(Number(lembrete.valor))} — ${atrasado ? "atrasado" : "vence hoje"}`
+        const valorOcorrencia = valorLembretePrevisaoDash(lembrete, lembrete.dataOcorrencia);
+
+        const corpo = valorOcorrencia
+            ? `${moeda(valorOcorrencia)} — ${atrasado ? "atrasado" : "vence hoje"}`
             : (atrasado ? "Atrasado" : "Vence hoje");
 
         const opcoes = {
