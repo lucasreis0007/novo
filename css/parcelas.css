@@ -186,6 +186,52 @@ input:disabled{
     color:#92400E;
 }
 
+/* O tema (theme.css) força cor herdada dentro do formulário; sem estas regras
+   o texto do resumo ficava branco sobre fundo claro. Cores seguem o tema. */
+html body .card-form .resumo,
+html body .resumo{
+    background:var(--brand-soft)!important;
+    color:var(--text)!important;
+    border:1px solid var(--border)!important;
+}
+
+html body .card-form .resumo *,
+html body .resumo *{
+    color:inherit!important;
+}
+
+html body .card-form .resumo strong,
+html body .resumo strong{
+    color:var(--brand)!important;
+}
+
+html body .card-form .resumo.aviso,
+html body .resumo.aviso{
+    background:var(--surface-2)!important;
+    color:var(--warning)!important;
+}
+
+/* Entrada (opcional) */
+
+.linha-check{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.linha-check input[type="checkbox"]{
+    width:20px;
+    height:20px;
+    flex:none;
+    accent-color:var(--brand-strong);
+}
+
+#blocoEntrada{
+    margin-top:14px;
+}
+
 /* Botões */
 
 .btnSalvar{
