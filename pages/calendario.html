@@ -96,6 +96,14 @@
         <!-- Formulário para criar/editar um lembrete de pagamento -->
         <div id="painelLembrete" class="painelLembrete oculto">
 
+            <div class="campoLembrete" id="campoLembreteTipo">
+                <label>Tipo do lembrete</label>
+                <select id="lembreteTipo">
+                    <option value="pagar">💸 Pagar (despesa)</option>
+                    <option value="receber">💵 Receber (entrada)</option>
+                </select>
+            </div>
+
             <div class="campoLembrete">
                 <label>Título</label>
                 <input type="text" id="lembreteTitulo" placeholder="Ex: Pagar aluguel">
@@ -116,14 +124,14 @@
             </div>
 
             <div class="campoLembrete" id="campoLembreteBanco">
-                <label>Conta (de onde sai quando pagar)</label>
+                <label id="rotuloLembreteBanco">Conta (de onde sai quando pagar)</label>
                 <select id="lembreteBanco">
                     <option value="">Selecione</option>
                 </select>
             </div>
 
             <div class="campoLembrete" id="campoLembreteCategoria">
-                <label>Categoria</label>
+                <label id="rotuloLembreteCategoria">Categoria</label>
                 <select id="lembreteCategoria">
                     <option value="">Selecione</option>
                 </select>

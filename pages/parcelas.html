@@ -17,7 +17,7 @@
 
     <link rel="icon" href="../img/icons/icon-192.png">
 
-    <link rel="stylesheet" href="../css/parcelas.css">
+    <link rel="stylesheet" href="../css/parcelas.css?v=3">
 <script src="../js/theme.js"></script>
 
     <link rel="stylesheet" href="../css/nav-lateral.css">
@@ -109,6 +109,35 @@
                         <button type="button" class="ativo" data-modo="parcela">Da parcela</button>
                         <button type="button" data-modo="total">Total da compra</button>
                     </div>
+                </div>
+
+                <div class="campo">
+                    <label class="linha-check" for="temEntrada">
+                        <input type="checkbox" id="temEntrada">
+                        Teve entrada (valor pago na hora)?
+                    </label>
+                </div>
+
+                <div id="blocoEntrada" style="display:none;">
+
+                    <div class="campo">
+                        <label for="entradaValor">Valor da entrada (R$)</label>
+                        <input type="number" id="entradaValor" step="0.01" min="0.01" inputmode="decimal" placeholder="0,00">
+                    </div>
+
+                    <div class="campo">
+                        <label for="entradaBanco">Conta de onde saiu a entrada</label>
+                        <select id="entradaBanco"></select>
+                    </div>
+
+                    <div class="campo">
+                        <label class="linha-check" for="entradaLancar">
+                            <input type="checkbox" id="entradaLancar" checked>
+                            Lançar a entrada como saída nessa conta
+                        </label>
+                        <p class="dica">Desmarque se você já lançou esse valor no app. As parcelas valem só o que sobra depois da entrada.</p>
+                    </div>
+
                 </div>
 
                 <div class="campo">
