@@ -36,6 +36,11 @@ const valorInput = document.getElementById("valor");
 const quantidadeInput = document.getElementById("quantidade");
 const ultimoMesInput = document.getElementById("ultimoMes");
 const resumoForm = document.getElementById("resumoForm");
+const temEntradaInput = document.getElementById("temEntrada");
+const blocoEntrada = document.getElementById("blocoEntrada");
+const entradaValorInput = document.getElementById("entradaValor");
+const entradaBancoSelect = document.getElementById("entradaBanco");
+const entradaLancarInput = document.getElementById("entradaLancar");
 
 const btnSalvar = document.getElementById("btnSalvar");
 const btnCancelarEdicao = document.getElementById("btnCancelarEdicao");
@@ -135,20 +140,46 @@ function popularCategorias(selecionada) {
     categoriaSelect.value = selecionada || "";
 }
 
-function popularBancos(selecionado) {
+function popularBancos(selecionado, select = bancoSelect) {
 
     const bancos = carregarBancos();
 
     if (bancos.length === 0) {
-        bancoSelect.innerHTML = '<option value="">Cadastre uma conta em Bancos</option>';
+        select.innerHTML = '<option value="">Cadastre uma conta em Bancos</option>';
         return;
     }
 
-    bancoSelect.innerHTML = '<option value="">Selecione</option>' +
+    select.innerHTML = '<option value="">Selecione</option>' +
         bancos.map(b => `<option value="${escapar(b.nome)}">${escapar(b.emoji || "")} ${escapar(b.nome)}</option>`).join("");
 
-    bancoSelect.value = bancos.some(b => b.nome === selecionado) ? selecionado : "";
+    select.value = bancos.some(b => b.nome === selecionado) ? selecionado : "";
 }
+
+// Entrada: só aparece o bloco quando a pessoa marca "Teve entrada".
+function valorDaEntrada() {
+    return temEntradaInput.checked ? arredondar(Number(entradaValorInput.value) || 0) : 0;
+}
+
+function atualizarBlocoEntrada() {
+
+    blocoEntrada.style.display = temEntradaInput.checked ? "block" : "none";
+
+    // primeira vez que abre: sugere a mesma conta que paga a fatura
+    if (temEntradaInput.checked && !entradaBancoSelect.value && bancoSelect.value) {
+        entradaBancoSelect.value = bancoSelect.value;
+    }
+
+    atualizarResumo();
+}
+
+temEntradaInput.addEventListener("change", () => {
+    atualizarBlocoEntrada();
+    definirModoValor(modoValor);
+});
+
+[entradaValorInput, entradaBancoSelect, entradaLancarInput].forEach(campo => {
+    campo.addEventListener("input", atualizarResumo);
+});
 
 function definirModoValor(modo) {
 
@@ -160,7 +191,7 @@ function definirModoValor(modo) {
 
     rotuloValor.textContent = modo === "parcela"
         ? "Valor de cada parcela (R$)"
-        : "Valor total da compra (R$)";
+        : (temEntradaInput.checked ? "Valor total da compra, com a entrada (R$)" : "Valor total da compra (R$)");
 
     atualizarResumo();
 }
@@ -176,9 +207,11 @@ alternadorValor.querySelectorAll("button").forEach(botao => {
         const quantidade = Number(quantidadeInput.value);
 
         if (valor > 0 && quantidade >= 2) {
+            const entrada = valorDaEntrada();
+
             valorInput.value = novo === "total"
-                ? arredondar(valor * quantidade)
-                : arredondar(valor / quantidade);
+                ? arredondar(valor * quantidade + entrada)
+                : arredondar(Math.max(valor - entrada, 0) / quantidade);
         }
 
         definirModoValor(novo);
@@ -255,15 +288,28 @@ function lerFormulario() {
         return resultado;
     }
 
+    const entrada = valorDaEntrada();
+
+    if (temEntradaInput.checked) {
+        if (!(entrada > 0)) { resultado.erro = "Digite o valor da entrada, ou desmarque \"Teve entrada\"."; return resultado; }
+        if (entradaLancarInput.checked && !entradaBancoSelect.value) { resultado.erro = "Escolha a conta de onde saiu a entrada."; return resultado; }
+    }
+
     let valorParcela;
     let valorTotal;
 
     if (modoValor === "parcela") {
         valorParcela = arredondar(valor);
-        valorTotal = arredondar(valorParcela * total);
+        valorTotal = arredondar(valorParcela * total + entrada);
     } else {
         valorTotal = arredondar(valor);
-        valorParcela = arredondar(valorTotal / total);
+
+        if (entrada >= valorTotal) {
+            resultado.erro = "A entrada precisa ser menor que o total da compra.";
+            return resultado;
+        }
+
+        valorParcela = arredondar((valorTotal - entrada) / total);
     }
 
     resultado.dados = {
@@ -276,7 +322,12 @@ function lerFormulario() {
         primeiroMes: primeiroMesInput.value,
         valorParcela,
         valorTotal,
-        total
+        total,
+        entrada: {
+            valor: entrada,
+            banco: entradaBancoSelect.value,
+            lancar: temEntradaInput.checked && entradaLancarInput.checked
+        }
     };
 
     return resultado;
@@ -300,15 +351,17 @@ function atualizarResumo() {
 
     const campos = camposDoLembrete(dados);
 
-    const diferenca = Math.abs(dados.valorParcela * dados.total - dados.valorTotal) > 0.005;
+    const entradaValor = Number(dados.entrada.valor) || 0;
+    const diferenca = Math.abs(dados.valorParcela * dados.total + entradaValor - dados.valorTotal) > 0.005;
 
     let html =
+        (entradaValor > 0 ? `Entrada <strong>${moeda(entradaValor)}</strong> + ` : "") +
         `<strong>${dados.total}× ${moeda(dados.valorParcela)}</strong> = ${moeda(dados.valorTotal)}<br>` +
         `1ª parcela vence em <strong>${dataBr(campos.dataInicio)}</strong> · ` +
         `última em <strong>${dataBr(campos.dataFim)}</strong>`;
 
     if (diferenca) {
-        html += `<br>A parcela foi arredondada: ${dados.total}× ${moeda(dados.valorParcela)} soma ${moeda(dados.valorParcela * dados.total)}.`;
+        html += `<br>A parcela foi arredondada: ${dados.total}× ${moeda(dados.valorParcela)} soma ${moeda(dados.valorParcela * dados.total)}${entradaValor > 0 ? " (fora a entrada)" : ""}.`;
     }
 
     resumoForm.className = "resumo";
@@ -377,6 +430,10 @@ function limparFormulario() {
 
     popularCategorias("");
     popularBancos(preferencias.banco);
+    popularBancos("", entradaBancoSelect);
+    temEntradaInput.checked = false;
+    entradaLancarInput.checked = true;
+    blocoEntrada.style.display = "none";
 
     dataCompraInput.value = hojeISO();
     dataCompraInput.disabled = false;
@@ -406,6 +463,14 @@ function iniciarEdicao(lembrete) {
 
     popularCategorias(lembrete.categoria);
     popularBancos(lembrete.banco);
+
+    const entradaSalva = info.entrada && Number(info.entrada.valor) > 0 ? info.entrada : null;
+
+    popularBancos(entradaSalva ? entradaSalva.banco : "", entradaBancoSelect);
+    temEntradaInput.checked = Boolean(entradaSalva);
+    entradaValorInput.value = entradaSalva ? entradaSalva.valor : "";
+    entradaLancarInput.checked = entradaSalva ? entradaSalva.movimentacaoId != null : true;
+    blocoEntrada.style.display = entradaSalva ? "block" : "none";
 
     nomeInput.value = lembrete.titulo || "";
     dataCompraInput.value = info.dataCompra || hojeISO();
@@ -447,11 +512,12 @@ formParcela.addEventListener("submit", async (evento) => {
     }
 
     const lembretes = carregarLembretes();
-    const campos = camposDoLembrete(dados);
+
+    let existente = null;
 
     if (compraEditandoId !== null) {
 
-        const existente = lembretes.find(l => l.id === compraEditandoId);
+        existente = lembretes.find(l => l.id === compraEditandoId);
 
         if (!existente) {
             alert("Essa compra não existe mais.");
@@ -459,16 +525,73 @@ formParcela.addEventListener("submit", async (evento) => {
             renderizarLista();
             return;
         }
+    }
+
+    const idLembrete = existente ? existente.id : Date.now();
+
+    // ---- entrada: lança, atualiza ou remove a saída na conta ----
+    const entradaAntiga = existente && existente.parcelamento ? existente.parcelamento.entrada : null;
+    const idMovAntiga = entradaAntiga ? entradaAntiga.movimentacaoId : null;
+    let movimentacoes = JSON.parse(localStorage.getItem("movimentacoes")) || [];
+    let idMovEntrada = null;
+
+    const movAntiga = idMovAntiga != null
+        ? movimentacoes.find(m => String(m.id) === String(idMovAntiga))
+        : null;
+
+    if (dados.entrada.valor > 0 && dados.entrada.lancar) {
+
+        const salvas = JSON.parse(localStorage.getItem("categorias"));
+        const achada = salvas && Array.isArray(salvas.saida)
+            ? salvas.saida.find(c => c && c.nome === dados.categoria)
+            : null;
+
+        const dadosMov = {
+            tipo: "Saída",
+            natureza: (achada && achada.natureza) || "Despesa",
+            banco: dados.entrada.banco,
+            categoria: dados.categoria,
+            valor: dados.entrada.valor,
+            data: dados.dataCompra,
+            descricao: `${dados.nome} (entrada)`,
+            lembreteId: idLembrete,
+            lembreteChave: "entrada"
+        };
+
+        if (movAntiga) {
+            Object.assign(movAntiga, dadosMov);
+            idMovEntrada = movAntiga.id;
+        } else {
+            idMovEntrada = Date.now() + 1;
+            movimentacoes.push({ id: idMovEntrada, ...dadosMov });
+        }
+
+    } else if (movAntiga) {
+
+        if (!confirm(`A entrada de ${moeda(movAntiga.valor)} já lançada na conta ${movAntiga.banco} será removida. Continuar?`)) return;
+
+        movimentacoes = movimentacoes.filter(m => m.id !== movAntiga.id);
+    }
+
+    dados.entrada.movimentacaoId = idMovEntrada;
+
+    const campos = camposDoLembrete(dados);
+
+    if (existente) {
 
         // mantém id, pagamentos já feitos e avisos personalizados
         Object.assign(existente, campos);
 
     } else {
 
-        lembretes.push({ id: Date.now(), pagamentos: {}, ...campos });
+        lembretes.push({ id: idLembrete, pagamentos: {}, ...campos });
     }
 
     btnSalvar.disabled = true;
+
+    if (dados.entrada.lancar || movAntiga) {
+        await localStorage.setItem("movimentacoes", JSON.stringify(movimentacoes));
+    }
 
     await salvarLembretes(lembretes);
 
@@ -542,6 +665,7 @@ function renderizarLista() {
                     <div class="progresso${resumo.quitada ? " completa" : ""}" style="width:${percentual}%"></div>
                 </div>
                 <div class="compra-detalhes">
+                    ${resumo.entrada > 0 ? `<span>Entrada: <strong>${moeda(resumo.entrada)}</strong>${info.entrada && info.entrada.movimentacaoId != null ? " (paga)" : ""}</span>` : ""}
                     ${linhaProxima}
                     <span>Última parcela: ${dataBr(resumo.ultimaISO)}${info.dataCompra ? ` · comprado em ${dataBr(info.dataCompra)}` : ""}</span>
                 </div>

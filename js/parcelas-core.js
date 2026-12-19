@@ -127,7 +127,15 @@ export function camposDoLembrete(dados) {
             dataCompra: dados.dataCompra,
             cartao: dados.cartao || "",
             diaVencimento,
-            primeiroMes: dados.primeiroMes
+            primeiroMes: dados.primeiroMes,
+            // entrada paga na hora da compra (opcional); fora das parcelas
+            ...(Number(dados.entrada && dados.entrada.valor) > 0
+                ? { entrada: {
+                    valor: arredondar(dados.entrada.valor),
+                    banco: dados.entrada.banco || "",
+                    ...(dados.entrada.movimentacaoId != null ? { movimentacaoId: dados.entrada.movimentacaoId } : {})
+                } }
+                : {})
         }
     };
 }
@@ -203,7 +211,8 @@ export function resumoDaCompra(lembrete) {
         pagas,
         restantes,
         valorParcela,
-        valorTotal: Number(info.valorTotal) || arredondar(valorParcela * total),
+        entrada: Number(info.entrada && info.entrada.valor) || 0,
+        valorTotal: Number(info.valorTotal) || arredondar(valorParcela * total + (Number(info.entrada && info.entrada.valor) || 0)),
         valorRestante: arredondar(valorParcela * restantes),
         proximaISO,
         ultimaISO: lembrete.dataFim || "",

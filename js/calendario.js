@@ -67,6 +67,10 @@ const lembreteCategoria = document.getElementById("lembreteCategoria");
 const campoLembreteBanco = document.getElementById("campoLembreteBanco");
 const campoLembreteCategoria = document.getElementById("campoLembreteCategoria");
 const dicaLembrete = document.getElementById("dicaLembrete");
+const lembreteTipo = document.getElementById("lembreteTipo");
+const campoLembreteTipo = document.getElementById("campoLembreteTipo");
+const rotuloLembreteBanco = document.getElementById("rotuloLembreteBanco");
+const rotuloLembreteCategoria = document.getElementById("rotuloLembreteCategoria");
 
 // ---------------- DADOS ----------------
 
@@ -365,19 +369,69 @@ function popularSelectBanco(select, valorAtual) {
     select.value = valorAtual || "";
 }
 
-function popularSelectCategoria(select, valorAtual) {
+function categoriasDeEntrada() {
+
+    categoriasSalvas = JSON.parse(localStorage.getItem("categorias")) || {};
+
+    const entrada = Array.isArray(categoriasSalvas.entrada) ? categoriasSalvas.entrada : [];
+
+    return entrada
+        .map(c => (typeof c === "string" ? c : c && c.nome))
+        .filter(Boolean);
+}
+
+function popularSelectCategoria(select, valorAtual, receber = false) {
 
     select.innerHTML = '<option value="">Selecione</option>';
 
-    categoriasDeSaida().forEach(item => {
+    const nomes = receber
+        ? categoriasDeEntrada()
+        : categoriasDeSaida().map(item => item.nome);
+
+    // categoria que já estava no lembrete continua aparecendo, mesmo se foi renomeada
+    if (valorAtual && !nomes.includes(valorAtual)) nomes.push(valorAtual);
+
+    nomes.forEach(nome => {
         const opcao = document.createElement("option");
-        opcao.value = item.nome;
-        opcao.textContent = item.nome;
+        opcao.value = nome;
+        opcao.textContent = nome;
         select.appendChild(opcao);
     });
 
     select.value = valorAtual || "";
 }
+
+// Lembrete de empréstimo (tem tela própria): não escolhe tipo, conta nem categoria.
+function ehLembreteDeEmprestimo(lembrete) {
+    return lembrete.emprestimoId != null || lembrete.movimentacaoId != null;
+}
+
+// Troca os textos do formulário entre "pagar" (despesa) e "receber" (entrada)
+// e refaz a lista de categorias do tipo escolhido.
+function aplicarTipoLembrete() {
+
+    const receber = lembreteTipo.value === "receber";
+
+    rotuloLembreteBanco.textContent = receber
+        ? "Conta (onde entra quando receber)"
+        : "Conta (de onde sai quando pagar)";
+
+    rotuloLembreteCategoria.textContent = receber ? "Categoria da entrada" : "Categoria";
+
+    dicaLembrete.textContent = receber
+        ? "💡 Ao marcar como recebido, o valor é lançado sozinho como entrada nessa conta e categoria."
+        : "💡 Ao marcar como pago, o valor é lançado sozinho nessa conta e categoria.";
+
+    lembreteTitulo.placeholder = receber ? "Ex: Receber salário" : "Ex: Pagar aluguel";
+
+    popularSelectCategoria(lembreteCategoria, lembreteCategoria.value, receber);
+}
+
+lembreteTipo.addEventListener("change", () => {
+    // categorias de despesa e de entrada são listas diferentes: não leva a escolha de uma pra outra
+    lembreteCategoria.value = "";
+    aplicarTipoLembrete();
+});
 
 // Pergunta só o que ficou faltando (valor, conta e/ou categoria) —
 // acontece com lembretes criados antes dessa função existir.
@@ -565,7 +619,7 @@ async function marcarComoPago(lembrete, dataISO) {
         );
 
         banco = banco || (movOrigem ? movOrigem.banco : "");
-        categoria = (movOrigem && movOrigem.categoria) || "Empréstimo";
+        categoria = (movOrigem && movOrigem.categoria) || categoria || (ehLembreteDeEmprestimo(lembrete) ? "Empréstimo" : "Outros");
     }
 
     if (banco && !carregarBancos().some(b => b.nome === banco)) {
@@ -926,8 +980,11 @@ function abrirPainelLembrete() {
     painelLembrete.classList.remove("oculto");
 
     if (lembreteEditandoId === null) {
+        lembreteTipo.value = "pagar";
+        campoLembreteTipo.style.display = "";
         popularSelectBanco(lembreteBanco, "");
         popularSelectCategoria(lembreteCategoria, "");
+        aplicarTipoLembrete();
         campoLembreteBanco.style.display = "";
         campoLembreteCategoria.style.display = "";
         dicaLembrete.style.display = "";
@@ -958,6 +1015,9 @@ function fecharPainelLembrete() {
     inicioLembreteOriginal = "";
     lembreteBanco.value = "";
     lembreteCategoria.value = "";
+    lembreteTipo.value = "pagar";
+    campoLembreteTipo.style.display = "";
+    aplicarTipoLembrete();
     btnSalvarLembrete.textContent = "💾 Salvar lembrete";
 }
 
@@ -989,15 +1049,21 @@ function abrirEdicaoLembrete(lembrete) {
 
     // Empréstimo (receber) usa a conta do empréstimo original, então não
     // pede conta/categoria. Conta minha (pagar) mostra os dois campos.
-    const receber = ehLembreteReceber(lembrete);
+    // Empréstimo usa a conta do empréstimo original, então não pede tipo, conta
+    // nem categoria. Lembrete comum (pagar ou receber) mostra os campos.
+    const deEmprestimo = ehLembreteReceber(lembrete) && ehLembreteDeEmprestimo(lembrete);
 
-    campoLembreteBanco.style.display = receber ? "none" : "";
-    campoLembreteCategoria.style.display = receber ? "none" : "";
-    dicaLembrete.style.display = receber ? "none" : "";
+    campoLembreteTipo.style.display = ehLembreteDeEmprestimo(lembrete) ? "none" : "";
+    campoLembreteBanco.style.display = deEmprestimo ? "none" : "";
+    campoLembreteCategoria.style.display = deEmprestimo ? "none" : "";
+    dicaLembrete.style.display = deEmprestimo ? "none" : "";
 
-    if (!receber) {
+    if (!deEmprestimo) {
+        lembreteTipo.value = ehLembreteReceber(lembrete) ? "receber" : "pagar";
         popularSelectBanco(lembreteBanco, lembrete.banco);
-        popularSelectCategoria(lembreteCategoria, lembrete.categoria);
+        popularSelectCategoria(lembreteCategoria, lembrete.categoria, ehLembreteReceber(lembrete));
+        aplicarTipoLembrete();
+        lembreteCategoria.value = lembrete.categoria || "";
     }
 }
 
@@ -1185,6 +1251,16 @@ btnSalvarLembrete.addEventListener("click", async () => {
             return;
         }
 
+        // mudar de pagar para receber (ou o contrário) com lançamento já feito deixaria o lançamento errado
+        if (
+            lembrete && !ehLembreteDeEmprestimo(lembrete) &&
+            (lembreteTipo.value === "receber") !== ehLembreteReceber(lembrete) &&
+            Object.keys(lembrete.pagamentos || {}).length > 0
+        ) {
+            alert("Esse lembrete já tem lançamento feito. Desfaça os pagamentos antes de mudar entre pagar e receber.");
+            return;
+        }
+
         if (lembrete) {
             lembrete.titulo = titulo;
             // Ao editar lembrete mensal já existente, salva o valor por ocorrência
@@ -1213,9 +1289,12 @@ btnSalvarLembrete.addEventListener("click", async () => {
             lembrete.observacao = observacao;
             lembrete.recorrente = recorrente;
 
-            if (!ehLembreteReceber(lembrete)) {
+            if (!ehLembreteDeEmprestimo(lembrete)) {
                 lembrete.banco = lembreteBanco.value;
                 lembrete.categoria = lembreteCategoria.value;
+
+                if (lembreteTipo.value === "receber") lembrete.tipoLembrete = "receber";
+                else delete lembrete.tipoLembrete;
             }
 
             if (recorrente) {
@@ -1252,6 +1331,8 @@ btnSalvarLembrete.addEventListener("click", async () => {
             categoria: lembreteCategoria.value,
             pagamentos: {}
         };
+
+        if (lembreteTipo.value === "receber") novoLembrete.tipoLembrete = "receber";
 
         if (recorrente) {
             novoLembrete.diaDoMes = diaDoInicio;
