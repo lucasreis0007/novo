@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto } from "./utils.js";
@@ -5,6 +6,7 @@ import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // ---------------- ELEMENTOS ----------------
@@ -756,6 +758,8 @@ btnCancelarEdicaoOrcamento.addEventListener("click", cancelarEdicaoOrcamento);
 function excluirOrcamento(id) {
 
     if (!confirm("Deseja realmente excluir este orçamento?")) return;
+
+    registrarDesfazer(localStorage, "Orçamento excluído");
 
     const orcamentos = carregarOrcamentos().filter(o => o.id !== id);
 

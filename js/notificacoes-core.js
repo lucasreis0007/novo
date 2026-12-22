@@ -119,6 +119,7 @@ function dataInicioLembrete(lembrete, fuso) {
 
 function ocorrenciaMensalValida(lembrete, iso, fuso) {
     const [ano, mes] = iso.split("-");
+    if (lembrete.ignorados && lembrete.ignorados[`${ano}-${mes}`]) return false;   // mês ignorado
     if (lembrete.pagamentos && lembrete.pagamentos[`${ano}-${mes}`]) return true;
     if (lembrete.dataFim && iso > lembrete.dataFim) return false;
     const inicio = dataInicioLembrete(lembrete, fuso);

@@ -1,6 +1,7 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeMovimentacao, iconeCategoriaTexto, ocorrenciaMensalValida, iconeCalendarioHTML } from "./utils.js";
-import { ehMovEmprestimo, ehDividaPerdoada, totaisEmprestimos, NATUREZA_PERDAO, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO } from "./emprestimos-core.js";
+import { ehMovEmprestimo, ehDividaPerdoada, totaisEmprestimos, idsParaExcluir, sincronizarLembretesEmprestimo, NATUREZA_PERDAO, NATUREZA_EMPRESTIMO, NATUREZA_DEVOLUCAO } from "./emprestimos-core.js";
 import { ehParcelado, tituloComParcela } from "./parcelas-core.js";
 import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 
@@ -28,6 +29,7 @@ function tornarClicavel(elemento, url) {
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // Carregado uma vez só pra resolver os ícones personalizados das categorias.
@@ -621,11 +623,60 @@ function renderizarUltimasMovimentacoes() {
 
             const id = Number(btn.dataset.id);
             let todasMovimentacoes = JSON.parse(localStorage.getItem("movimentacoes")) || [];
-            todasMovimentacoes = todasMovimentacoes.filter(mov => mov.id !== id);
+            const movExcluida = todasMovimentacoes.find(mov => mov.id === id);
+
+            // Excluir um empréstimo leva junto as devoluções e perdões dele.
+            const idsExcluir = idsParaExcluir(movExcluida, todasMovimentacoes).map(String);
+
+            if (idsExcluir.length > 1) {
+                const ligados = idsExcluir.length - 1;
+                if (!confirm(`Esse empréstimo tem ${ligados} devolução(ões)/perdão registrado(s). Eles também serão excluídos. Continuar?`)) return;
+            }
+
+            registrarDesfazer(localStorage, "Lançamento excluído");
+
+            // Excluir aporte/retirada/rendimento de meta acerta o valor da meta.
+            if (movExcluida && ["Transferência", "Meta", "RendimentoMeta"].includes(movExcluida.natureza)) {
+
+                const metas = JSON.parse(localStorage.getItem("metas")) || [];
+
+                let meta = movExcluida.metaId != null
+                    ? metas.find(m => String(m.id) === String(movExcluida.metaId))
+                    : null;
+
+                if (!meta) {
+                    const partes = /^(?:Retirada da meta|Meta|Rendimento da meta): (.+)$/.exec(movExcluida.categoria || "");
+                    if (partes) meta = metas.find(m => m.nome === partes[1]);
+                }
+
+                if (meta) {
+                    const sentido = ["Meta", "RendimentoMeta"].includes(movExcluida.natureza) ? -1 : 1;
+                    meta.valorAtual = Math.round((Number(meta.valorAtual) + sentido * Number(movExcluida.valor)) * 100) / 100;
+                    await localStorage.setItem("metas", JSON.stringify(metas));
+                }
+            }
+
+            todasMovimentacoes = todasMovimentacoes.filter(mov => !idsExcluir.includes(String(mov.id)));
 
             // espera o Firestore confirmar antes de recarregar a página,
             // senão o reload cancela o salvamento no meio do caminho
             await localStorage.setItem("movimentacoes", JSON.stringify(todasMovimentacoes));
+
+            // lembretes ligados ao lançamento (empréstimo, pagamento de lembrete)
+            let lembretes = JSON.parse(localStorage.getItem("lembretes")) || [];
+            lembretes = lembretes.filter(l => String(l.movimentacaoId) !== String(id));
+
+            if (movExcluida && movExcluida.lembreteId != null) {
+                const origem = lembretes.find(l => l.id === movExcluida.lembreteId);
+                if (origem && origem.pagamentos && origem.pagamentos[movExcluida.lembreteChave]) {
+                    delete origem.pagamentos[movExcluida.lembreteChave];
+                }
+            }
+
+            await localStorage.setItem(
+                "lembretes",
+                JSON.stringify(sincronizarLembretesEmprestimo(todasMovimentacoes, lembretes))
+            );
 
             window.location.reload();
         });

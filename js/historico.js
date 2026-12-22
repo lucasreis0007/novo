@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto, iconeMovimentacao } from "./utils.js";
@@ -6,6 +7,7 @@ import { ehDividaPerdoada, idsParaExcluir, sincronizarLembretesEmprestimo, NATUR
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // Carregado uma vez só pra resolver os ícones personalizados das categorias.
@@ -436,6 +438,8 @@ function carregarMovimentacoes(){
 
                 if(!confirm(`Esse empréstimo tem ${ligados} devolução(ões)/perdão registrado(s). Eles também serão excluídos. Continuar?`)) return;
             }
+
+            registrarDesfazer(localStorage, "Lançamento excluído");
 
             const resultadoMeta = await devolverValorParaMeta(movExcluida);
 

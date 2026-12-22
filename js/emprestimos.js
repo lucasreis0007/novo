@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair } from "./utils.js";
 import {
     listarEmprestimos,
@@ -16,6 +17,7 @@ import {
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // ---------------- ELEMENTOS ----------------
@@ -316,6 +318,8 @@ async function perdoar(id) {
 
     if (!confirmar) return;
 
+    registrarDesfazer(localStorage, `Empréstimo de ${emprestimo.pessoa} perdoado`);
+
     movimentacoes.push({
         id: Date.now(),
         tipo: "Saída",
@@ -351,6 +355,8 @@ btnMigrar.addEventListener("click", async () => {
     );
 
     if (!confirmar) return;
+
+    registrarDesfazer(localStorage, "Empréstimos antigos convertidos");
 
     const resultado = converterEmprestimosAntigos(movimentacoes, carregarLembretes());
 

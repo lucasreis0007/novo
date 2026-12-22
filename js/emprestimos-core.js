@@ -247,9 +247,14 @@ export function sincronizarLembretesEmprestimo(movimentacoes, lembretes) {
         (lembrete.emprestimoId != null && String(lembrete.emprestimoId) === String(emprestimo.id)) ||
         (lembrete.movimentacaoId != null && String(lembrete.movimentacaoId) === String(emprestimo.movimentacaoId));
 
-    // lembretes de empréstimos que não existem mais
+    const idsMovimentacoes = new Set((movimentacoes || []).map(m => String(m.id)));
+
+    // lembretes de empréstimos que não existem mais (inclui os que ficaram
+    // ligados a um lançamento já apagado)
     resultado = resultado.filter(lembrete =>
-        lembrete.emprestimoId == null || lista.some(e => doEmprestimo(lembrete, e))
+        lembrete.emprestimoId == null
+            ? (lembrete.movimentacaoId == null || idsMovimentacoes.has(String(lembrete.movimentacaoId)))
+            : lista.some(e => doEmprestimo(lembrete, e))
     );
 
     let contador = 0;

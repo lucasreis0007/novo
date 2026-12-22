@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { destacarItemDaUrl } from "./destaque.js";
 import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 import { moeda } from "./formatacao.js";
@@ -19,6 +20,7 @@ import {
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // Carregado uma vez só pra resolver os ícones personalizados das categorias.
@@ -886,6 +888,8 @@ function renderizarDia() {
                 if (!confirm(`Esse empréstimo tem ${ligados} devolução(ões)/perdão registrado(s). Eles também serão excluídos. Continuar?`)) return;
             }
 
+            registrarDesfazer(localStorage, "Lançamento excluído");
+
             const resultadoMeta = await devolverValorParaMeta(movExcluida);
 
             movimentacoes = movimentacoes.filter(mov => !idsExcluir.includes(String(mov.id)));
@@ -1071,6 +1075,34 @@ function abrirEdicaoLembrete(lembrete) {
 // lembrete mensal quando ele já passou e não foi pago (conta "atrasada" que
 // na verdade nem deveria existir, ex.: lembrete feito para 15/11 que apareceu
 // em 15/10).
+// "Ignorar este mês": o lembrete mensal não aparece nem avisa só nesse mês
+// (ex.: férias, pagamento adiantado, parcela que não vai existir).
+function podeIgnorarMes(lembrete, pago) {
+
+    if (!lembrete.recorrente || pago) return false;
+    if (ehParcelado(lembrete)) return false;
+    if (lembrete.emprestimoId != null) return false;
+
+    return true;
+}
+
+// Lembretes mensais que caem neste dia mas estão com o mês ignorado
+// (ficam visíveis, esmaecidos, para dar para voltar atrás).
+function lembretesIgnoradosDoDia(dataISO) {
+
+    const dataLocal = paraDataLocal(dataISO);
+    const ano = dataLocal.getFullYear();
+    const mesIndex = dataLocal.getMonth();
+    const dia = dataLocal.getDate();
+    const mes = dataISO.slice(0, 7);
+
+    return lembretes.filter(lembrete =>
+        lembrete.recorrente &&
+        lembrete.ignorados && lembrete.ignorados[mes] &&
+        diaEfetivoLembrete(lembrete, ano, mesIndex) === dia
+    );
+}
+
 function podePularPrimeiroMes(lembrete, pago) {
 
     if (!lembrete.recorrente || pago) return false;
@@ -1083,10 +1115,11 @@ function podePularPrimeiroMes(lembrete, pago) {
 function renderizarLembretesDia() {
 
     const lembretesHoje = lembretesDoDia(diaSelecionadoISO);
+    const ignoradosHoje = lembretesIgnoradosDoDia(diaSelecionadoISO);
 
     listaLembretesDia.innerHTML = "";
 
-    if (lembretesHoje.length === 0) return;
+    if (lembretesHoje.length === 0 && ignoradosHoje.length === 0) return;
 
     lembretesHoje.forEach(lembrete => {
 
@@ -1120,10 +1153,69 @@ function renderizarLembretesDia() {
                         : (lembrete.tipoLembrete === "receber" ? "✅ Marcar como recebido" : "✅ Marcar como pago"))}
                 </button>
                 ${podePularPrimeiroMes(lembrete, pago) ? `<button class="btnPularMes" data-id="${lembrete.id}">⏭️ Começar só no próximo mês</button>` : ""}
+                ${podeIgnorarMes(lembrete, pago) ? `<button class="btnIgnorarMes" data-id="${lembrete.id}">🚫 Ignorar este mês</button>` : ""}
             </div>
         `;
 
         listaLembretesDia.appendChild(card);
+    });
+
+    ignoradosHoje.forEach(lembrete => {
+
+        const card = document.createElement("div");
+        card.className = "cardLembrete pago cardLembreteIgnorado";
+        card.dataset.lembreteId = lembrete.id;
+
+        card.innerHTML = `
+            <div class="infoLembrete">
+                <h3 class="titulo-com-icone">${lembrete.categoria ? iconeCategoria(lembrete.categoria, categoriasSalvas, 24) : ""}<span>${lembrete.titulo}</span></h3>
+                <p>Ignorado neste mês: não aparece nos avisos nem nas contas a pagar.</p>
+            </div>
+            <div class="acoesLembreteCard">
+                <button class="btnVoltarMes" data-id="${lembrete.id}">↩️ Voltar a mostrar</button>
+            </div>
+        `;
+
+        listaLembretesDia.appendChild(card);
+    });
+
+    listaLembretesDia.querySelectorAll(".btnIgnorarMes").forEach(btn => {
+        btn.addEventListener("click", async () => {
+
+            const lembrete = lembretes.find(l => l.id === Number(btn.dataset.id));
+            if (!lembrete) return;
+
+            const mes = diaSelecionadoISO.slice(0, 7);
+
+            const confirmar = confirm(
+                `Ignorar "${lembrete.titulo}" em ${mes.split("-").reverse().join("/")}?\n\n` +
+                "Neste mês ele não aparece como pendente nem avisa. Os outros meses continuam normais."
+            );
+
+            if (!confirmar) return;
+
+            registrarDesfazer(localStorage, "Mês ignorado");
+
+            lembrete.ignorados = { ...(lembrete.ignorados || {}), [mes]: true };
+
+            await salvarLembretes();
+            atualizarTudo();
+        });
+    });
+
+    listaLembretesDia.querySelectorAll(".btnVoltarMes").forEach(btn => {
+        btn.addEventListener("click", async () => {
+
+            const lembrete = lembretes.find(l => l.id === Number(btn.dataset.id));
+            if (!lembrete || !lembrete.ignorados) return;
+
+            delete lembrete.ignorados[diaSelecionadoISO.slice(0, 7)];
+
+            if (Object.keys(lembrete.ignorados).length === 0) delete lembrete.ignorados;
+
+            await salvarLembretes();
+            atualizarTudo();
+        });
     });
 
     listaLembretesDia.querySelectorAll(".btnPagarLembrete").forEach(btn => {
@@ -1189,6 +1281,8 @@ function renderizarLembretesDia() {
                     : "Tem certeza que deseja excluir esse lembrete?"
             );
             if (!confirmar) return;
+
+            registrarDesfazer(localStorage, "Lembrete excluído");
 
             const id = Number(btn.dataset.id);
             lembretes = lembretes.filter(l => l.id !== id);
@@ -1408,6 +1502,17 @@ if (dataDaUrl) {
     const dataValida = paraDataLocal(dataDaUrl);
     referencia = new Date(dataValida.getFullYear(), dataValida.getMonth(), 1);
     diaSelecionadoISO = dataDaUrl;
+}
+
+// Lembrete de empréstimo que ficou sem empréstimo (apagado em outra tela):
+// some do calendário.
+{
+    const emDia = sincronizarLembretesEmprestimo(movimentacoes, lembretes);
+
+    if (JSON.stringify(emDia) !== JSON.stringify(lembretes)) {
+        lembretes = emDia;
+        salvarLembretes();
+    }
 }
 
 atualizarTudo();

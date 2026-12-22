@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair } from "./utils.js";
 import {
@@ -15,6 +16,7 @@ import {
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // ---------------- ELEMENTOS ----------------
@@ -570,6 +572,8 @@ formParcela.addEventListener("submit", async (evento) => {
 
         if (!confirm(`A entrada de ${moeda(movAntiga.valor)} já lançada na conta ${movAntiga.banco} será removida. Continuar?`)) return;
 
+        registrarDesfazer(localStorage, "Entrada removida");
+
         movimentacoes = movimentacoes.filter(m => m.id !== movAntiga.id);
     }
 
@@ -694,6 +698,8 @@ function renderizarLista() {
                 : `Excluir "${lembrete.titulo}"? As parcelas saem do Calendário e dos avisos.`;
 
             if (!confirm(aviso)) return;
+
+            registrarDesfazer(localStorage, `Compra "${lembrete.titulo}" excluída`);
 
             await salvarLembretes(lembretes.filter(l => l.id !== lembrete.id));
 

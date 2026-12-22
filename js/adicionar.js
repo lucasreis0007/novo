@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoriaTexto } from "./utils.js";
 import {
@@ -21,6 +22,7 @@ import {
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 const formulario = document.getElementById("formMovimentacao");
@@ -695,6 +697,21 @@ btnExcluirMov.addEventListener("click", async () => {
     const confirmar = confirm("Tem certeza que deseja excluir essa movimentação?");
     if (!confirmar) return;
 
+    let movimentacoes =
+        JSON.parse(localStorage.getItem("movimentacoes")) || [];
+
+    // Excluir um empréstimo leva junto as devoluções e perdões dele.
+    const idsExcluir = idsParaExcluir(movimentacaoEditando, movimentacoes).map(String);
+
+    if (idsExcluir.length > 1) {
+
+        const ligados = idsExcluir.length - 1;
+
+        if (!confirm(`Esse empréstimo tem ${ligados} devolução(ões)/perdão registrado(s). Eles também serão excluídos. Continuar?`)) return;
+    }
+
+    registrarDesfazer(localStorage, "Lançamento excluído");
+
     // Excluir uma retirada de meta devolve o valor para a meta.
     if (movimentacaoEditando.metaId) {
 
@@ -709,19 +726,6 @@ btnExcluirMov.addEventListener("click", async () => {
             );
             await salvarMetas(metasAtuais);
         }
-    }
-
-    let movimentacoes =
-        JSON.parse(localStorage.getItem("movimentacoes")) || [];
-
-    // Excluir um empréstimo leva junto as devoluções e perdões dele.
-    const idsExcluir = idsParaExcluir(movimentacaoEditando, movimentacoes).map(String);
-
-    if (idsExcluir.length > 1) {
-
-        const ligados = idsExcluir.length - 1;
-
-        if (!confirm(`Esse empréstimo tem ${ligados} devolução(ões)/perdão registrado(s). Eles também serão excluídos. Continuar?`)) return;
     }
 
     movimentacoes = movimentacoes.filter(

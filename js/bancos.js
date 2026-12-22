@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair } from "./utils.js";
@@ -5,6 +6,7 @@ import { protegerPagina, carregarDados, criarArmazenamento, sair } from "./utils
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // ---------------- ELEMENTOS ----------------
@@ -124,6 +126,8 @@ function renderizarBancos() {
 function excluirBanco(id) {
 
     if (!confirm("Deseja realmente excluir esta conta? As movimentações antigas não serão apagadas.")) return;
+
+    registrarDesfazer(localStorage, "Conta excluída");
 
     const bancos = carregarBancos().filter(banco => banco.id !== id);
 

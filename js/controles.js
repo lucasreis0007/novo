@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { valorDoLembreteNaOcorrencia } from "./notificacoes-core.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, iconeCategoriaTexto, ocorrenciaMensalValida } from "./utils.js";
@@ -6,6 +7,7 @@ import { tituloComParcela } from "./parcelas-core.js";
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // Carregado uma vez só pra resolver os ícones personalizados das categorias.
@@ -417,6 +419,7 @@ document.getElementById("btnSalvarMetaGasto").addEventListener("click", async ()
 document.getElementById("btnRemoverMetaGasto").addEventListener("click", async () => {
     const mes = elMetaMes.value || mesAtualGastoISO();
     if (carregarMetaGasto(mes) > 0 && !confirm(`Remover o limite de gastos de ${mes}?`)) return;
+    registrarDesfazer(localStorage, "Limite de gastos removido");
     const limites = carregarLimitesGasto();
     delete limites[mes];
     await localStorage.setItem("limitesGastoMensais", JSON.stringify(limites));

@@ -1,9 +1,11 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, iconeCategoria, idIconeCategoria, ICONES_DISPONIVEIS, renderizarIcone } from "./utils.js";
 import { garantirCategoriaEmprestimo } from "./emprestimos-core.js";
 
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // ---------------- ELEMENTOS ----------------
@@ -295,6 +297,8 @@ function renderizarCategorias() {
 function excluirCategoria(index) {
 
     if (!confirm("Deseja realmente excluir esta categoria?")) return;
+
+    registrarDesfazer(localStorage, "Categoria excluída");
 
     const categorias = carregarCategorias();
     const lista = tipoAtivo === "saida" ? categorias.saida : categorias.entrada;

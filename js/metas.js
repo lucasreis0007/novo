@@ -1,3 +1,4 @@
+import { registrarDesfazer, retomarDesfazer } from "./desfazer.js";
 import { destacarItemDaUrl } from "./destaque.js";
 import { moeda } from "./formatacao.js";
 import { protegerPagina, carregarDados, criarArmazenamento, sair, ICONES_DISPONIVEIS, renderizarIcone } from "./utils.js";
@@ -5,6 +6,7 @@ import { protegerPagina, carregarDados, criarArmazenamento, sair, ICONES_DISPONI
 const usuarioLogado = await protegerPagina();
 const dadosUsuario = await carregarDados(usuarioLogado.uid);
 const localStorage = criarArmazenamento(dadosUsuario, usuarioLogado.uid);
+retomarDesfazer(localStorage);
 window.sair = sair;
 
 // ---------------- ELEMENTOS ----------------
@@ -275,6 +277,8 @@ function excluirMeta(id) {
         : "Deseja realmente excluir esta meta?";
 
     if (!confirm(aviso)) return;
+
+    registrarDesfazer(localStorage, "Meta excluída");
 
     const metas = carregarMetas().filter(meta => meta.id !== id);
 

@@ -426,6 +426,9 @@ export function ocorrenciaMensalValida(lembrete, dataISO) {
 
     const [ano, mes] = dataISO.split("-");
 
+    // mês ignorado pela pessoa ("não vou pagar neste mês")
+    if (lembrete.ignorados && lembrete.ignorados[`${ano}-${mes}`]) return false;
+
     if (lembrete.pagamentos && lembrete.pagamentos[`${ano}-${mes}`]) return true;
 
     // depois do último vencimento o lembrete mensal deixa de aparecer
