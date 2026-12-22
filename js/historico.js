@@ -89,6 +89,94 @@ const filtroTipo = document.getElementById("filtroTipo");
 
 const filtroCategoria = document.getElementById("filtroCategoria");
 
+const filtroPeriodo = document.getElementById("filtroPeriodo");
+
+const filtroDataDe = document.getElementById("filtroDataDe");
+
+const filtroDataAte = document.getElementById("filtroDataAte");
+
+const campoDataDe = document.getElementById("campoDataDe");
+
+const campoDataAte = document.getElementById("campoDataAte");
+
+const rotuloDataDe = document.getElementById("rotuloDataDe");
+
+// ---------------- FILTRO POR DATA / PERÍODO ----------------
+
+function isoLocal(data){
+
+    return `${data.getFullYear()}-${String(data.getMonth()+1).padStart(2,"0")}-${String(data.getDate()).padStart(2,"0")}`;
+
+}
+
+// Devolve [inicio, fim] em AAAA-MM-DD; "" = sem limite daquele lado.
+function intervaloDoPeriodo(){
+
+    const hoje = new Date();
+
+    const tipo = filtroPeriodo.value;
+
+    if(tipo === "hoje") return [isoLocal(hoje), isoLocal(hoje)];
+
+    if(tipo === "7dias" || tipo === "30dias"){
+
+        const inicio = new Date(hoje);
+
+        inicio.setDate(inicio.getDate() - (tipo === "7dias" ? 6 : 29));
+
+        return [isoLocal(inicio), isoLocal(hoje)];
+
+    }
+
+    if(tipo === "mes"){
+
+        return [
+            isoLocal(new Date(hoje.getFullYear(), hoje.getMonth(), 1)),
+            isoLocal(new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0))
+        ];
+
+    }
+
+    if(tipo === "mesPassado"){
+
+        return [
+            isoLocal(new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1)),
+            isoLocal(new Date(hoje.getFullYear(), hoje.getMonth(), 0))
+        ];
+
+    }
+
+    if(tipo === "dia") return [filtroDataDe.value, filtroDataDe.value];
+
+    if(tipo === "intervalo"){
+
+        let inicio = filtroDataDe.value;
+
+        let fim = filtroDataAte.value;
+
+        // datas ao contrário: troca, em vez de não mostrar nada
+        if(inicio && fim && inicio > fim) [inicio, fim] = [fim, inicio];
+
+        return [inicio, fim];
+
+    }
+
+    return ["", ""];
+
+}
+
+function atualizarCamposPeriodo(){
+
+    const tipo = filtroPeriodo.value;
+
+    campoDataDe.hidden = !(tipo === "dia" || tipo === "intervalo");
+
+    campoDataAte.hidden = tipo !== "intervalo";
+
+    rotuloDataDe.textContent = tipo === "dia" ? "Dia" : "De";
+
+}
+
 // ---------------- BANCOS (para o filtro) ----------------
 
 function carregarBancos() {
@@ -158,6 +246,8 @@ function carregarMovimentacoes(){
 
     const categoriaSelecionada = filtroCategoria.value;
 
+    const [dataInicio, dataFim] = intervaloDoPeriodo();
+
     const resultado = movimentacoes.filter(mov =>{
 
         const descricao =
@@ -190,7 +280,13 @@ function carregarMovimentacoes(){
 
             mov.categoria === categoriaSelecionada;
 
-        return pesquisaOk && bancoOk && tipoOk && categoriaOk;
+        const dataOk =
+
+            (!dataInicio || (mov.data || "") >= dataInicio) &&
+
+            (!dataFim || (mov.data || "") <= dataFim);
+
+        return pesquisaOk && bancoOk && tipoOk && categoriaOk && dataOk;
 
     });
 
@@ -202,7 +298,7 @@ function carregarMovimentacoes(){
 
             <h2>Nenhuma movimentação encontrada.</h2>
 
-            <p>Cadastre uma movimentação para começar.</p>
+            <p>${movimentacoes.length > 0 ? "Nenhuma movimentação combina com os filtros escolhidos." : "Cadastre uma movimentação para começar."}</p>
 
         </div>`;
 
@@ -488,6 +584,20 @@ filtroBanco.addEventListener("change",carregarMovimentacoes);
 filtroTipo.addEventListener("change",carregarMovimentacoes);
 
 filtroCategoria.addEventListener("change",carregarMovimentacoes);
+
+filtroPeriodo.addEventListener("change",()=>{
+
+    atualizarCamposPeriodo();
+
+    carregarMovimentacoes();
+
+});
+
+filtroDataDe.addEventListener("change",carregarMovimentacoes);
+
+filtroDataAte.addEventListener("change",carregarMovimentacoes);
+
+atualizarCamposPeriodo();
 
 document
 .getElementById("voltarDashboard")
