@@ -1,4 +1,4 @@
-const CACHE_NOME = "financas-cache-v90";
+const CACHE_NOME = "financas-cache-v92";
 
 const ARQUIVOS_PARA_CACHE = [
     "./",
@@ -8,6 +8,7 @@ const ARQUIVOS_PARA_CACHE = [
     "./js/theme.js",
     "./js/script.js",
     "./js/utils.js",
+    "./js/desfazer.js",
     "./js/formatacao.js",
     "./js/firebase-config.js",
     "./js/pwa.js",
