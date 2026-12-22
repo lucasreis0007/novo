@@ -754,3 +754,22 @@ body .modalPagamento select option{
     color:var(--text) !important;
     background:var(--surface) !important;
 }
+
+
+/* Ignorar este mês / voltar a mostrar */
+html body .btnIgnorarMes,
+html body .btnVoltarMes{
+    background:var(--surface-2)!important;
+    color:var(--text)!important;
+    border:1px solid var(--border)!important;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:12px;
+    font-weight:bold;
+    white-space:normal;
+}
+
+html body .cardLembreteIgnorado{
+    opacity:.75;
+}
