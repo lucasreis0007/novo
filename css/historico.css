@@ -231,3 +231,45 @@ button:hover{
     }
 
 }
+
+/* ---------------- Filtro por data / período ---------------- */
+.filtros .filtroPeriodo{
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:15px;
+}
+
+.filtros .campoFiltro{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-width:0;
+}
+
+.filtros .campoFiltro[hidden]{
+    display:none;
+}
+
+.filtros .campoFiltro span{
+    font-size:13px;
+    font-weight:bold;
+    color:var(--muted);
+}
+
+.filtros .filtroPeriodo input,
+.filtros .filtroPeriodo select{
+    grid-column:auto;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+}
+
+@media (max-width:700px){
+    .filtros .filtroPeriodo{
+        grid-template-columns:1fr 1fr;
+    }
+    .filtros .filtroPeriodo .campoFiltro:first-child{
+        grid-column:1 / -1;
+    }
+}
