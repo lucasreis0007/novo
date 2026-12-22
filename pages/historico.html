@@ -74,6 +74,34 @@
 
         </select>
 
+        <div class="filtroPeriodo">
+
+            <label class="campoFiltro">
+                <span>Período</span>
+                <select id="filtroPeriodo">
+                    <option value="">Todo o período</option>
+                    <option value="hoje">Hoje</option>
+                    <option value="7dias">Últimos 7 dias</option>
+                    <option value="30dias">Últimos 30 dias</option>
+                    <option value="mes">Este mês</option>
+                    <option value="mesPassado">Mês passado</option>
+                    <option value="dia">Um dia específico</option>
+                    <option value="intervalo">Entre duas datas</option>
+                </select>
+            </label>
+
+            <label class="campoFiltro" id="campoDataDe" hidden>
+                <span id="rotuloDataDe">De</span>
+                <input type="date" id="filtroDataDe">
+            </label>
+
+            <label class="campoFiltro" id="campoDataAte" hidden>
+                <span>Até</span>
+                <input type="date" id="filtroDataAte">
+            </label>
+
+        </div>
+
     </section>
 
     <section id="listaMovimentacoes">
