@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caixinhas</title>
+
+    <link rel="manifest" href="../manifest.json">
+
+    <meta name="theme-color" content="var(--brand-strong)">
+
+    <link rel="apple-touch-icon" href="../img/icons/icon-192.png">
+
+    <link rel="icon" href="../img/icons/icon-192.png">
+
+    <link rel="stylesheet" href="../css/metas.css">
+    <link rel="stylesheet" href="../css/caixinhas.css">
+<script src="../js/theme.js"></script>
+
+    <link rel="stylesheet" href="../css/nav-lateral.css">
+
+    <link rel="stylesheet" href="../css/theme.css?v=25">
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <button class="voltar" onclick="window.location.href='dashboard.html'">←</button>
+
+    <div class="header-texto">
+
+        <h1>📦 Caixinhas</h1>
+
+        <p>Dinheiro separado, fora do seu saldo</p>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="card-form">
+
+        <h2 id="tituloFormCaixinha">Nova caixinha</h2>
+
+        <p class="explicacao-caixinha">
+            O dinheiro guardado numa caixinha sai do <strong>saldo disponível</strong>,
+            para você não gastar sem querer, mas continua contando no seu <strong>patrimônio</strong>.
+        </p>
+
+        <form id="formCaixinha">
+
+            <div class="campo">
+                <label for="emojiCaixinha">Ícone</label>
+                <select id="emojiCaixinha">
+                    <option value="📦">📦 Caixinha</option>
+                    <option value="💰">💰 Dinheiro</option>
+                    <option value="🐷">🐷 Cofrinho</option>
+                    <option value="🎁">🎁 Presente</option>
+                    <option value="🎉">🎉 Festa / lazer</option>
+                    <option value="✈️">✈️ Viagem</option>
+                    <option value="🏠">🏠 Casa</option>
+                    <option value="🚗">🚗 Carro</option>
+                    <option value="🛡️">🛡️ Imprevistos</option>
+                    <option value="📚">📚 Estudos</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="nomeCaixinha">Nome da caixinha</label>
+                <input type="text" id="nomeCaixinha" maxlength="40" placeholder="Ex: Dinheiro da viagem" required>
+            </div>
+
+            <button type="submit" id="btnSalvarCaixinha" class="btnSalvar">
+                💾 Criar caixinha
+            </button>
+
+            <button type="button" id="btnCancelarEdicaoCaixinha" class="btnCancelar" style="display:none;">
+                Cancelar edição
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="titulo">
+        <h2>Suas caixinhas</h2>
+    </section>
+
+    <p id="totalCaixinhasPagina" class="total-caixinhas"></p>
+
+    <section class="metas" id="listaCaixinhas">
+        <!-- Caixinhas aparecerão aqui -->
+    </section>
+
+</main>
+
+<script type="module" src="../js/caixinhas.js"></script>
+
+<script src="../js/pwa.js"></script>
+
+<script src="../js/nav-lateral.js"></script>
+
+</body>
+
+</html>
