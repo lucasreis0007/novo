@@ -27,7 +27,7 @@ function acharMetaDoLancamento(mov, metas) {
         : null;
 
     if (!meta) {
-        const partes = /^(?:Retirada da meta|Meta|Rendimento da meta): (.+)$/.exec(mov.categoria || "");
+        const partes = /^(?:Retirada da meta|Retirada da caixinha|Meta|Caixinha|Rendimento da meta): (.+)$/.exec(mov.categoria || "");
 
         if (partes) {
             meta = metas.find(m => m.nome === partes[1]);
@@ -64,7 +64,7 @@ function avisoMetaAtualizada(resultado, mov) {
 
         const pareceMeta = mov && (
             mov.metaId != null ||
-            /^(Retirada da meta|Meta|Rendimento da meta): /.test(mov.categoria || "")
+            /^(Retirada da meta|Retirada da caixinha|Meta|Caixinha|Rendimento da meta): /.test(mov.categoria || "")
         );
 
         if (pareceMeta) {
@@ -234,6 +234,13 @@ function formatarMoeda(valor){
     return moeda(valor);
 }
 
+// Lançamentos de caixinha (dinheiro separado) usam os mesmos mecanismos da meta.
+function ehCaixinhaMov(mov){
+
+    return /^(Retirada da caixinha|Caixinha): /.test(mov.categoria || "");
+
+}
+
 function carregarMovimentacoes(){
 
     lista.innerHTML = "";
@@ -325,10 +332,10 @@ function carregarMovimentacoes(){
 
             classe = mov.tipo==="Entrada" ? "entrada" : "despesa";
 
-            sinal = mov.metaId ? "🎯" : (mov.tipo==="Entrada" ? "⬇️" : "⬆️");
+            sinal = mov.metaId ? (ehCaixinhaMov(mov) ? "📦" : "🎯") : (mov.tipo==="Entrada" ? "⬇️" : "⬆️");
 
             textoNatureza = mov.metaId
-                ? "Retirada da meta"
+                ? (ehCaixinhaMov(mov) ? "Retirada da caixinha" : "Retirada da meta")
                 : (mov.tipo==="Entrada" ? "Transferência recebida" : "Transferência enviada");
 
         }
@@ -347,9 +354,9 @@ function carregarMovimentacoes(){
 
             classe="reserva";
 
-            sinal="🎯";
+            sinal=ehCaixinhaMov(mov) ? "📦" : "🎯";
 
-            textoNatureza="Aporte na meta";
+            textoNatureza=ehCaixinhaMov(mov) ? "Guardado na caixinha" : "Aporte na meta";
 
         }
 

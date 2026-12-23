@@ -141,7 +141,8 @@ function resultadoSimulacaoMeta(meta, aporteMensal) {
 
 function renderizarMetas() {
 
-    const metas = carregarMetas();
+    // caixinhas têm tela própria (Caixinhas)
+    const metas = carregarMetas().filter(m => m.tipo !== "caixinha");
 
     const movsParaPrevisao = JSON.parse(localStorage.getItem("movimentacoes")) || [];
 

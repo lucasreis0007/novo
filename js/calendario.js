@@ -122,7 +122,7 @@ function acharMetaDoLancamento(mov, metas) {
         : null;
 
     if (!meta) {
-        const partes = /^(?:Retirada da meta|Meta|Rendimento da meta): (.+)$/.exec(mov.categoria || "");
+        const partes = /^(?:Retirada da meta|Retirada da caixinha|Meta|Caixinha|Rendimento da meta): (.+)$/.exec(mov.categoria || "");
 
         if (partes) {
             meta = metas.find(m => m.nome === partes[1]);
@@ -159,7 +159,7 @@ function avisoMetaAtualizada(resultado, mov) {
 
         const pareceMeta = mov && (
             mov.metaId != null ||
-            /^(Retirada da meta|Meta|Rendimento da meta): /.test(mov.categoria || "")
+            /^(Retirada da meta|Retirada da caixinha|Meta|Caixinha|Rendimento da meta): /.test(mov.categoria || "")
         );
 
         if (pareceMeta) {
@@ -180,8 +180,12 @@ function avisoMetaAtualizada(resultado, mov) {
 // os rótulos e cores consistentes em todo o app.
 function classificarMovimentacao(mov) {
 
+    const ehCaixinha = /^(Retirada da caixinha|Caixinha): /.test(mov.categoria || "");
+
     if (mov.natureza === "Transferência" && mov.metaId) {
-        return { classe: "entrada", sinal: "🎯", texto: "Retirada da meta" };
+        return ehCaixinha
+            ? { classe: "entrada", sinal: "📦", texto: "Retirada da caixinha" }
+            : { classe: "entrada", sinal: "🎯", texto: "Retirada da meta" };
     }
 
     if (mov.natureza === "Transferência") {
@@ -196,7 +200,9 @@ function classificarMovimentacao(mov) {
     }
 
     if (mov.natureza === "Meta") {
-        return { classe: "reserva", sinal: "🎯", texto: "Aporte na meta" };
+        return ehCaixinha
+            ? { classe: "reserva", sinal: "📦", texto: "Guardado na caixinha" }
+            : { classe: "reserva", sinal: "🎯", texto: "Aporte na meta" };
     }
 
     if (mov.natureza === NATUREZA_EMPRESTIMO) {

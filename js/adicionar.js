@@ -434,22 +434,27 @@ function atualizarCategorias() {
     // na conta escolhida, sem contar como receita.
     if (tipo.value === "Entrada") {
 
-        const metas = carregarMetas();
+        const todasMetas = carregarMetas();
 
-        if (metas.length > 0) {
+        [
+            { rotulo: "Retirada da meta", lista: todasMetas.filter(m => m.tipo !== "caixinha"), icone: "🎯" },
+            { rotulo: "Retirada da caixinha", lista: todasMetas.filter(m => m.tipo === "caixinha"), icone: "📦" }
+        ].forEach(({ rotulo, lista, icone }) => {
+
+            if (lista.length === 0) return;
 
             const grupo = document.createElement("optgroup");
-            grupo.label = "Retirada da meta";
+            grupo.label = rotulo;
 
-            metas.forEach(meta => {
+            lista.forEach(meta => {
                 const opcao = document.createElement("option");
                 opcao.value = PREFIXO_META + meta.id;
-                opcao.textContent = `${meta.emoji || "🎯"} Retirada da meta: ${meta.nome}`;
+                opcao.textContent = `${meta.emoji || icone} ${rotulo}: ${meta.nome}`;
                 grupo.appendChild(opcao);
             });
 
             categoria.appendChild(grupo);
-        }
+        });
     }
 
     // Empréstimos: peguei emprestado / devoluções recebidas (Entrada) e
@@ -1175,7 +1180,7 @@ formulario.addEventListener("submit", async function (e) {
         : (metaDaCategoria ? metaDaCategoria.id : undefined);
 
     const categoriaSalva = metaSelecionada
-        ? `Retirada da meta: ${metaSelecionada.nome}`
+        ? `${metaSelecionada.tipo === "caixinha" ? "Retirada da caixinha" : "Retirada da meta"}: ${metaSelecionada.nome}`
         : metaDaCategoria
             ? `Meta: ${metaDaCategoria.nome}`
             : ehRendimento ? "Rendimento da Reserva" : categoria.value;

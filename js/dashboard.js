@@ -203,20 +203,38 @@ function atualizarResumo(inicio, fim) {
     // filtro, é quanto entrou (aportes) menos o que saiu (retiradas) no
     // período.
     const metasSalvasResumo = JSON.parse(localStorage.getItem("metas") || "[]");
+    const listaMetasResumo = Array.isArray(metasSalvasResumo) ? metasSalvasResumo : Object.values(metasSalvasResumo || {});
+
+    // Caixinhas (dinheiro separado) ficam à parte das metas, mas entram no patrimônio.
+    const ehCaixinhaLanc = mov => /^(Retirada da caixinha|Caixinha): /.test(mov.categoria || "");
+
+    const somarMetasDoPeriodo = (filtro) => lista.reduce((soma, mov) => {
+        if (!filtro(mov)) return soma;
+        if (mov.natureza === "Meta" || mov.natureza === "RendimentoMeta") return soma + Number(mov.valor || 0);
+        if (mov.natureza === "Transferência" && mov.metaId) return soma - Number(mov.valor || 0);
+        return soma;
+    }, 0);
+
+    const somarMetasGuardadas = (tipoCaixinha) => listaMetasResumo
+        .filter(meta => (meta?.tipo === "caixinha") === tipoCaixinha)
+        .reduce((soma, meta) => soma + (Number(meta?.valorAtual) || 0), 0);
+
+    // Metas: sem filtro, é o que está guardado hoje em cada meta. Com
+    // filtro, é quanto entrou (aportes) menos o que saiu (retiradas) no
+    // período.
     const totalMetas = filtrando
-        ? lista.reduce((soma, mov) => {
-            if (mov.natureza === "Meta" || mov.natureza === "RendimentoMeta") return soma + Number(mov.valor || 0);
-            if (mov.natureza === "Transferência" && mov.metaId) return soma - Number(mov.valor || 0);
-            return soma;
-        }, 0)
-        : (Array.isArray(metasSalvasResumo) ? metasSalvasResumo : Object.values(metasSalvasResumo || {}))
-            .reduce((soma, meta) => soma + (Number(meta?.valorAtual) || 0), 0);
+        ? somarMetasDoPeriodo(mov => !ehCaixinhaLanc(mov))
+        : somarMetasGuardadas(false);
+
+    const totalCaixinhas = filtrando
+        ? somarMetasDoPeriodo(ehCaixinhaLanc)
+        : somarMetasGuardadas(true);
 
     // Patrimônio inclui explicitamente o dinheiro guardado nas metas.
     // Aporte em meta já foi descontado do saldo disponível; somamos aqui
     // o saldo atual de cada meta para não deixar esse dinheiro de fora.
     patrimonioTotal =
-        saldoDisponivel + reservas + investimentos + totalMetas + emprestimosLiquido;
+        saldoDisponivel + reservas + investimentos + totalMetas + totalCaixinhas + emprestimosLiquido;
 
     const detalhePatrimonio = document.getElementById("detalhePatrimonio");
     if (detalhePatrimonio) {
@@ -257,6 +275,8 @@ function atualizarResumo(inicio, fim) {
     document.getElementById("totalDespesas").textContent = moeda(despesas);
     document.getElementById("totalReservas").textContent = moeda(reservas);
     document.getElementById("totalMetas").textContent = moeda(totalMetas);
+    const elTotalCaixinhas = document.getElementById("totalCaixinhas");
+    if (elTotalCaixinhas) elTotalCaixinhas.textContent = moeda(totalCaixinhas);
     document.getElementById("totalInvestimentos").textContent = moeda(investimentos);
 }
 
@@ -454,7 +474,8 @@ function carregarMetas() {
 
 function renderizarMetasDashboard() {
 
-    const metas = carregarMetas();
+    // caixinhas têm card próprio no resumo e tela própria
+    const metas = carregarMetas().filter(m => m.tipo !== "caixinha");
     const listaMetasDash = document.getElementById("listaMetasDash");
 
     listaMetasDash.innerHTML = "";
@@ -557,9 +578,10 @@ function renderizarUltimasMovimentacoes() {
             sinal = "🌱";
             textoNatureza = "Rendimento da meta";
         } else if (mov.natureza === "Meta") {
+            const ehCaixinha = /^Caixinha: /.test(mov.categoria || "");
             classe = "meta-aporte-cor";
-            sinal = "🎯";
-            textoNatureza = "Aporte na meta";
+            sinal = ehCaixinha ? "📦" : "🎯";
+            textoNatureza = ehCaixinha ? "Guardado na caixinha" : "Aporte na meta";
         } else if (mov.natureza === "Resgate") {
             classe = "entrada";
             sinal = "🏧";
@@ -645,7 +667,7 @@ function renderizarUltimasMovimentacoes() {
                     : null;
 
                 if (!meta) {
-                    const partes = /^(?:Retirada da meta|Meta|Rendimento da meta): (.+)$/.exec(movExcluida.categoria || "");
+                    const partes = /^(?:Retirada da meta|Retirada da caixinha|Meta|Caixinha|Rendimento da meta): (.+)$/.exec(movExcluida.categoria || "");
                     if (partes) meta = metas.find(m => m.nome === partes[1]);
                 }
 
@@ -1626,7 +1648,8 @@ import("./notificacoes-push.js")
     [".dash-resumo-completo .card.despesa", "historico.html"],
     [".dash-resumo-completo .card.reserva", "historico.html"],
     [".dash-resumo-completo .card.investimento", "historico.html"],
-    [".dash-resumo-completo .card.meta-card", "metas.html"]
+    [".dash-resumo-completo .card.meta-card:not(.caixinha-card)", "metas.html"],
+    [".dash-resumo-completo .card.caixinha-card", "caixinhas.html"]
 ].forEach(([seletor, destino]) => {
     const cartao = document.querySelector(seletor);
     if (cartao) tornarClicavel(cartao, destino);
