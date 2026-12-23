@@ -233,11 +233,17 @@ button:hover{
 }
 
 /* ---------------- Filtro por data / período ---------------- */
+.filtros{
+    min-width:0;
+    max-width:100%;
+}
+
 .filtros .filtroPeriodo{
     grid-column:1 / -1;
     display:grid;
-    grid-template-columns:repeat(3, 1fr);
+    grid-template-columns:repeat(3, minmax(0, 1fr));
     gap:15px;
+    min-width:0;
 }
 
 .filtros .campoFiltro{
@@ -245,6 +251,7 @@ button:hover{
     flex-direction:column;
     gap:6px;
     min-width:0;
+    max-width:100%;
 }
 
 .filtros .campoFiltro[hidden]{
@@ -260,14 +267,28 @@ button:hover{
 .filtros .filtroPeriodo input,
 .filtros .filtroPeriodo select{
     grid-column:auto;
+    display:block;
     width:100%;
     min-width:0;
+    max-width:100%;
     box-sizing:border-box;
+}
+
+/* iPhone: campo de data tem largura própria e estourava o cartão */
+.filtros .filtroPeriodo input[type="date"]{
+    -webkit-appearance:none;
+    appearance:none;
+    min-height:46px;
+    text-align:left;
+}
+
+.filtros .filtroPeriodo input[type="date"]::-webkit-date-and-time-value{
+    text-align:left;
 }
 
 @media (max-width:700px){
     .filtros .filtroPeriodo{
-        grid-template-columns:1fr 1fr;
+        grid-template-columns:repeat(2, minmax(0, 1fr));
     }
     .filtros .filtroPeriodo .campoFiltro:first-child{
         grid-column:1 / -1;

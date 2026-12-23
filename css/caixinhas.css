@@ -1,0 +1,57 @@
+/* Caixinhas: reaproveita os estilos de metas.css e acrescenta só o que é próprio */
+
+.explicacao-caixinha{
+    font-size:14px;
+    line-height:1.45;
+    margin-bottom:16px;
+    color:var(--muted);
+}
+
+.total-caixinhas{
+    font-size:15px;
+    margin:0 0 14px;
+    color:var(--muted);
+}
+
+.total-caixinhas strong{
+    color:var(--text);
+}
+
+.caixinha-valor{
+    font-size:26px;
+    font-weight:bold;
+    margin:10px 0 14px;
+}
+
+.caixinha-acao{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:10px;
+    margin-top:10px;
+}
+
+.caixinha-acao select,
+.caixinha-acao input{
+    width:100%;
+    min-width:0;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:15px;
+}
+
+.caixinha-botoes{
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.caixinha-botoes button{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
